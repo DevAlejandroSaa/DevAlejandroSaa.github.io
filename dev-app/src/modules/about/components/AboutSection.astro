@@ -187,12 +187,10 @@ const siteEn = SITE_LOCALE['en-US'];
     if (!cvLink) return;
     const locale = document.documentElement.getAttribute('data-locale') || 'es-CL';
     const isEs = locale === 'es-CL';
-    cvLink.href = isEs
-      ? cvLink.getAttribute('data-href-es') || '/cv/es-CL/CV_Alejandro_Saa_ES.pdf'
-      : cvLink.getAttribute('data-href-en') || '/cv/en-US/CV_Alejandro_Saa_EN.pdf';
-    cvLink.download = isEs
-      ? cvLink.getAttribute('data-download-es') || 'CV_Alejandro_Saa_ES.pdf'
-      : cvLink.getAttribute('data-download-en') || 'CV_Alejandro_Saa_EN.pdf';
+    const href = isEs ? cvLink.getAttribute('data-href-es') : cvLink.getAttribute('data-href-en');
+    const dlName = isEs ? cvLink.getAttribute('data-download-es') : cvLink.getAttribute('data-download-en');
+    if (href) cvLink.href = href;
+    if (dlName) cvLink.download = dlName;
   }
 
   syncCvDownload();

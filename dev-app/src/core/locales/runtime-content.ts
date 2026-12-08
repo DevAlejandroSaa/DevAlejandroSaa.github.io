@@ -44,6 +44,7 @@ import { getExperienceSectionIconMeta, getStackSectionIconMeta, getTechIconMeta 
 interface ContentManifest {
   config?: string[];
   site?: string[];
+  cv?: Record<string, string[]>;
   about: string[];
   contact: string[];
   experience: {
@@ -78,9 +79,44 @@ function escapeHtml(value: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
+function resolvePublicUrl(url: string): string {
+  const trimmed = String(url ?? '').trim();
+  if (!trimmed) return trimmed;
+  if (/^(https?:)?\/\//i.test(trimmed) || trimmed.startsWith('data:') || trimmed.startsWith('blob:') || trimmed.startsWith('./') || trimmed.startsWith('#')) {
+    return trimmed;
+  }
+  return trimmed.startsWith('/') ? `.${trimmed}` : trimmed;
+}
+
+function resolveCvEntry(
+  filePath?: string,
+  explicitName?: string,
+  manifestCv: Record<string, string[]> = {}
+): { href: string; fileName: string } {
+  const rawPath = String(filePath ?? '').trim();
+  if (!rawPath) return { href: '', fileName: explicitName?.trim() || '' };
+
+  if (rawPath.endsWith('/')) {
+    const folderKey = rawPath.replace(/^\/+|\/+$/g, '').split('/').pop() || '';
+    const files = manifestCv[folderKey] ?? [];
+    const detected =
+      explicitName?.trim() || files.find((f) => f.toLowerCase().endsWith('.pdf')) || files[0] || '';
+    return {
+      href: resolvePublicUrl(detected ? `${rawPath}${detected}` : rawPath),
+      fileName: detected,
+    };
+  }
+
+  const baseName = rawPath.split('/').pop() || '';
+  return {
+    href: resolvePublicUrl(rawPath),
+    fileName: explicitName?.trim() || baseName,
+  };
+}
+
 async function fetchJson<T>(url: string): Promise<T | null> {
   try {
-    const res = await fetch(url, { cache: 'no-store' });
+    const res = await fetch(resolvePublicUrl(url), { cache: 'no-store' });
     if (!res.ok) return null;
     return (await res.json()) as T;
   } catch {
@@ -115,7 +151,7 @@ function companyLogoHtml(
 ): string {
   const logoPath = resolveCompanyLogoPath(companyName, companyLogos, explicitLogo);
   if (logoPath) {
-    return `<img src="${escapeHtml(logoPath)}" alt="Logo ${escapeHtml(companyName)}" referrerpolicy="no-referrer" class="w-full h-full object-contain" loading="lazy" />`;
+    return `<img src="${escapeHtml(resolvePublicUrl(logoPath))}" alt="Logo ${escapeHtml(companyName)}" referrerpolicy="no-referrer" class="w-full h-full object-contain" loading="lazy" />`;
   }
   return '<i class="fa-solid fa-briefcase text-amber-500 text-xl" aria-hidden="true"></i>';
 }
@@ -179,7 +215,8 @@ function syncSeoForLocale(esSite: SiteLocaleJson, enSite: SiteLocaleJson) {
 }
 
 async function hydrateSite(
-  siteFiles: string[] = []
+  siteFiles: string[] = [],
+  manifestCv: Record<string, string[]> = {}
 ): Promise<{
   config: SiteConfigJson;
   esSite: SiteLocaleJson;
@@ -204,8 +241,14 @@ async function hydrateSite(
       },
     },
     cv: {
-      'es-CL': { ...DEFAULT_SITE_CONFIG.cv['es-CL'], ...(rawCfg?.cv?.['es-CL'] ?? {}) },
-      'en-US': { ...DEFAULT_SITE_CONFIG.cv['en-US'], ...(rawCfg?.cv?.['en-US'] ?? {}) },
+      'es-CL': {
+        filePath: rawCfg?.cv?.['es-CL']?.filePath ?? DEFAULT_SITE_CONFIG.cv['es-CL'].filePath,
+        ...(rawCfg?.cv?.['es-CL']?.fileName ? { fileName: rawCfg.cv['es-CL'].fileName } : {}),
+      },
+      'en-US': {
+        filePath: rawCfg?.cv?.['en-US']?.filePath ?? DEFAULT_SITE_CONFIG.cv['en-US'].filePath,
+        ...(rawCfg?.cv?.['en-US']?.fileName ? { fileName: rawCfg.cv['en-US'].fileName } : {}),
+      },
     },
   };
 
@@ -254,16 +297,18 @@ async function hydrateSite(
     el.setAttribute('title', esSite.social.githubLabel);
   });
 
-  // CV descargable por idioma
+  // CV descargable por idioma (descubierto desde carpeta en manifest.cv)
   const cvBtn = document.getElementById('download-cv-btn') as HTMLAnchorElement | null;
   if (cvBtn) {
-    cvBtn.setAttribute('data-href-es', config.cv['es-CL'].filePath);
-    cvBtn.setAttribute('data-href-en', config.cv['en-US'].filePath);
-    cvBtn.setAttribute('data-download-es', config.cv['es-CL'].fileName);
-    cvBtn.setAttribute('data-download-en', config.cv['en-US'].fileName);
+    const cvEs = resolveCvEntry(config.cv['es-CL'].filePath, config.cv['es-CL'].fileName, manifestCv);
+    const cvEn = resolveCvEntry(config.cv['en-US'].filePath, config.cv['en-US'].fileName, manifestCv);
+    cvBtn.setAttribute('data-href-es', cvEs.href);
+    cvBtn.setAttribute('data-href-en', cvEn.href);
+    cvBtn.setAttribute('data-download-es', cvEs.fileName);
+    cvBtn.setAttribute('data-download-en', cvEn.fileName);
     const isEs = (document.documentElement.getAttribute('data-locale') || 'es-CL') !== 'en-US';
-    cvBtn.href = isEs ? config.cv['es-CL'].filePath : config.cv['en-US'].filePath;
-    cvBtn.download = isEs ? config.cv['es-CL'].fileName : config.cv['en-US'].fileName;
+    cvBtn.href = isEs ? cvEs.href : cvEn.href;
+    cvBtn.download = isEs ? cvEs.fileName : cvEn.fileName;
   }
 
   // Endpoint API de contacto
@@ -371,8 +416,9 @@ async function hydrateAbout(files: string[], siteConfig: SiteConfigJson = DEFAUL
 
   const avatarImg = document.getElementById('profile-avatar-img') as HTMLImageElement | null;
   if (avatarImg) {
-    avatarImg.src =
-      esData.avatarImage || siteConfig.media.avatarImage || ABOUT_TRANSVERSAL['es-CL'].avatarImage;
+    avatarImg.src = resolvePublicUrl(
+      esData.avatarImage || siteConfig.media.avatarImage || ABOUT_TRANSVERSAL['es-CL'].avatarImage
+    );
     avatarImg.alt = esData.avatar.alt;
   }
 }
@@ -1025,8 +1071,8 @@ function renderRuntimeMediaList(
           </div>
           ${
             item.type === 'video'
-              ? `<div class="rounded-lg overflow-hidden bg-stone-950 border border-stone-200 dark:border-stone-800"><video src="${escapeHtml(item.url)}" controls playsinline preload="metadata" class="w-full max-h-[420px]"></video></div>`
-              : `<div class="rounded-lg overflow-hidden bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800"><img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.alt || item.title || fallbackAlt)}" referrerpolicy="no-referrer" loading="lazy" class="w-full max-h-[420px] object-contain mx-auto" /></div>`
+              ? `<div class="rounded-lg overflow-hidden bg-stone-950 border border-stone-200 dark:border-stone-800"><video src="${escapeHtml(resolvePublicUrl(item.url))}" controls playsinline preload="metadata" class="w-full max-h-[420px]"></video></div>`
+              : `<div class="rounded-lg overflow-hidden bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800"><img src="${escapeHtml(resolvePublicUrl(item.url))}" alt="${escapeHtml(item.alt || item.title || fallbackAlt)}" referrerpolicy="no-referrer" loading="lazy" class="w-full max-h-[420px] object-contain mx-auto" /></div>`
           }
           ${
             item.caption || itemEn.caption
@@ -1142,15 +1188,25 @@ async function hydrateProjects(manifestProj: ContentManifest['projects']) {
 
         for (const [projFolder, files] of Object.entries(info.projects)) {
           const base = `/site/content/projects/${encodeURIComponent(catFolder)}/${encodeURIComponent(projFolder)}`;
+          const pickTemplatePath = (subPath: string, legacyPath: string): string | null =>
+            files.includes(subPath) ? `${base}/${subPath}` : files.includes(legacyPath) ? `${base}/${legacyPath}` : null;
+
+          const dEsPath = pickTemplatePath('details/es-CL.json', 'details.es-CL.json');
+          const dEnPath = pickTemplatePath('details/en-US.json', 'details.en-US.json');
+          const tEsPath = pickTemplatePath('technical/es-CL.json', 'technical.es-CL.json');
+          const tEnPath = pickTemplatePath('technical/en-US.json', 'technical.en-US.json');
+          const sEsPath = pickTemplatePath('stack/es-CL.json', 'stack.es-CL.json');
+          const sEnPath = pickTemplatePath('stack/en-US.json', 'stack.en-US.json');
+
           const [pEs, pEn, dEs, dEn, tEs, tEn, sEs, sEn] = await Promise.all([
             files.includes('es-CL.json') ? fetchJson<LegacyProjectCard>(`${base}/es-CL.json`) : null,
             files.includes('en-US.json') ? fetchJson<LegacyProjectCard>(`${base}/en-US.json`) : null,
-            files.includes('details.es-CL.json') ? fetchJson<ProjectDetailsTemplate>(`${base}/details.es-CL.json`) : null,
-            files.includes('details.en-US.json') ? fetchJson<ProjectDetailsTemplate>(`${base}/details.en-US.json`) : null,
-            files.includes('technical.es-CL.json') ? fetchJson<ProjectTechnicalTemplate>(`${base}/technical.es-CL.json`) : null,
-            files.includes('technical.en-US.json') ? fetchJson<ProjectTechnicalTemplate>(`${base}/technical.en-US.json`) : null,
-            files.includes('stack.es-CL.json') ? fetchJson<ProjectStackTemplate>(`${base}/stack.es-CL.json`) : null,
-            files.includes('stack.en-US.json') ? fetchJson<ProjectStackTemplate>(`${base}/stack.en-US.json`) : null,
+            dEsPath ? fetchJson<ProjectDetailsTemplate>(dEsPath) : null,
+            dEnPath ? fetchJson<ProjectDetailsTemplate>(dEnPath) : null,
+            tEsPath ? fetchJson<ProjectTechnicalTemplate>(tEsPath) : null,
+            tEnPath ? fetchJson<ProjectTechnicalTemplate>(tEnPath) : null,
+            sEsPath ? fetchJson<ProjectStackTemplate>(sEsPath) : null,
+            sEnPath ? fetchJson<ProjectStackTemplate>(sEnPath) : null,
           ]);
           const resEs = pEs ?? pEn;
           const resEn = pEn ?? pEs;
@@ -1231,7 +1287,7 @@ async function hydrateProjects(manifestProj: ContentManifest['projects']) {
           return `<article data-proj-card data-category="${escapeHtml(project.category)}" data-open-project-modal="${escapeHtml(project.id)}" class="group text-left rounded-2xl overflow-hidden border border-stone-200/90 dark:border-amber-500/20 bg-white/95 dark:bg-stone-900/95 hover:border-amber-500 dark:hover:border-amber-400/60 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer">
             <div>
               <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-stone-100 dark:bg-stone-950">
-                <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <img src="${escapeHtml(resolvePublicUrl(project.image))}" alt="${escapeHtml(project.title)}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/15 to-transparent opacity-85 group-hover:opacity-70 transition-opacity"></div>
                 ${
                   isInDev
@@ -1313,7 +1369,7 @@ async function hydrateProjects(manifestProj: ContentManifest['projects']) {
           <div data-proj-scroll-pane class="order-1 flex-1 min-h-0 lg:col-span-8 lg:h-full overflow-y-auto scroll-smooth pr-1 sm:pr-3 space-y-6">
             <div data-proj-modal-pane="details" data-parent-project="${escapeHtml(project.id)}" class="proj-modal-pane space-y-5">
               <div class="relative w-full aspect-16/9 rounded-xl overflow-hidden border border-stone-200 dark:border-amber-500/20 bg-stone-100 dark:bg-stone-950">
-                <img src="${escapeHtml(project.details.heroImage || project.image)}" alt="${escapeHtml(project.details.title || project.title)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+                <img src="${escapeHtml(resolvePublicUrl(project.details.heroImage || project.image))}" alt="${escapeHtml(project.details.title || project.title)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
                 ${
                   isInDev
                     ? `<div class="pointer-events-none absolute top-6 -right-11 z-20 w-44 rotate-45 bg-amber-500 dark:bg-amber-400 text-stone-950 text-center py-1.5 shadow-lg border-y border-stone-950/20"><span class="text-xs font-extrabold uppercase tracking-wider"><span data-i18n-es>${escapeHtml(uiEs.sectionUI.card.inDevelopmentRibbon)}</span><span data-i18n-en>${escapeHtml(uiEn.sectionUI.card.inDevelopmentRibbon)}</span></span></div>`
@@ -1353,7 +1409,7 @@ async function hydrateProjects(manifestProj: ContentManifest['projects']) {
                             <div class="text-sm font-bold text-stone-900 dark:text-amber-300 font-heading"><span data-i18n-es>${escapeHtml(d.title)}</span><span data-i18n-en>${escapeHtml(dEn.title)}</span></div>
                             ${
                               d.image
-                                ? `<div class="rounded-lg overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800"><img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.imageAlt || d.title)}" referrerpolicy="no-referrer" loading="lazy" class="w-full max-h-[380px] object-contain mx-auto" /></div>`
+                                ? `<div class="rounded-lg overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800"><img src="${escapeHtml(resolvePublicUrl(d.image))}" alt="${escapeHtml(d.imageAlt || d.title)}" referrerpolicy="no-referrer" loading="lazy" class="w-full max-h-[380px] object-contain mx-auto" /></div>`
                                 : ''
                             }
                             ${
@@ -1532,7 +1588,8 @@ async function hydrateEducation(manifestEdu: ContentManifest['education']) {
       ${esItems
         .map((item, idx) => {
           const itemEn = enItems[idx] ?? item;
-          const dlHref = item.certificateUrl || item.certificateImage;
+          const dlHref = resolvePublicUrl(item.certificateUrl || item.certificateImage || '');
+          const certImgUrl = resolvePublicUrl(item.certificateImage || '');
           return `<div data-edu-card data-category="${escapeHtml(item.category)}" class="group relative p-6 sm:p-8 rounded-2xl border border-stone-200/90 dark:border-amber-500/20 bg-white/95 dark:bg-stone-900/95 hover:border-amber-500 dark:hover:border-amber-400/60 shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-4 pb-4 border-b border-stone-100 dark:border-stone-800">
@@ -1549,7 +1606,7 @@ async function hydrateEducation(manifestEdu: ContentManifest['education']) {
                   item.certificateImage || dlHref
                     ? `<div class="flex flex-wrap items-center gap-2 shrink-0">${
                         item.certificateImage
-                          ? `<button type="button" data-open-edu-doc data-doc-image="${escapeHtml(item.certificateImage)}" data-doc-download="${escapeHtml(dlHref || '')}" data-doc-title-es="${escapeHtml(item.degree)}" data-doc-title-en="${escapeHtml(itemEn.degree)}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer"><i class="fa-regular fa-file-image text-sm" aria-hidden="true"></i><span data-i18n-es>${escapeHtml(uiEs.sectionUI.card.viewDocument)}</span><span data-i18n-en>${escapeHtml(uiEn.sectionUI.card.viewDocument)}</span></button>`
+                          ? `<button type="button" data-open-edu-doc data-doc-image="${escapeHtml(certImgUrl)}" data-doc-download="${escapeHtml(dlHref || '')}" data-doc-title-es="${escapeHtml(item.degree)}" data-doc-title-en="${escapeHtml(itemEn.degree)}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer"><i class="fa-regular fa-file-image text-sm" aria-hidden="true"></i><span data-i18n-es>${escapeHtml(uiEs.sectionUI.card.viewDocument)}</span><span data-i18n-en>${escapeHtml(uiEn.sectionUI.card.viewDocument)}</span></button>`
                           : `<a href="${escapeHtml(dlHref)}" download target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors"><i class="fa-solid fa-download text-sm" aria-hidden="true"></i><span data-i18n-es>${escapeHtml(uiEs.sectionUI.card.downloadDocument)}</span><span data-i18n-en>${escapeHtml(uiEn.sectionUI.card.downloadDocument)}</span></a>`
                       }</div>`
                     : ''
@@ -1826,16 +1883,17 @@ async function hydrateMoreAboutMe(manifestMore: ContentManifest['moreAboutMe']) 
 
   esItems.forEach((item) => {
     if (!item.image) return;
-    if (!document.head.querySelector(`link[rel="preload"][as="image"][href="${item.image}"]`)) {
+    const resolvedImg = resolvePublicUrl(item.image);
+    if (!document.head.querySelector(`link[rel="preload"][as="image"][href="${resolvedImg}"]`)) {
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'image';
-      link.href = item.image;
+      link.href = resolvedImg;
       document.head.appendChild(link);
     }
     const preloader = new Image();
     preloader.decoding = 'async';
-    preloader.src = item.image;
+    preloader.src = resolvedImg;
   });
 
   cardsBox.innerHTML = esItems
@@ -1858,7 +1916,7 @@ async function hydrateMoreAboutMe(manifestMore: ContentManifest['moreAboutMe']) 
           </div>
           <div class="lg:col-span-5 flex flex-col lg:h-full min-w-0">
             <div class="relative flex-1 min-h-[270px] sm:min-h-[340px] lg:min-h-[450px] rounded-2xl overflow-hidden border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-950 shadow-md">
-              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || item.title)}" referrerpolicy="no-referrer" loading="eager" decoding="async" class="w-full h-full object-cover hover:scale-103 transition-transform duration-500" />
+              <img src="${escapeHtml(resolvePublicUrl(item.image))}" alt="${escapeHtml(item.imageAlt || item.title)}" referrerpolicy="no-referrer" loading="eager" decoding="async" class="w-full h-full object-cover hover:scale-103 transition-transform duration-500" />
             </div>
           </div>
         </div>
@@ -1872,7 +1930,7 @@ export async function hydrateRuntimeContent(): Promise<void> {
   const manifest = await fetchJson<ContentManifest>('/site/content/manifest.json');
   if (!manifest) return;
 
-  const siteData = await hydrateSite(manifest.config ?? manifest.site ?? []);
+  const siteData = await hydrateSite(manifest.config ?? manifest.site ?? [], manifest.cv ?? {});
 
   await Promise.all([
     hydrateAbout(manifest.about, siteData.config),

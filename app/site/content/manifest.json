@@ -5,6 +5,14 @@
     "es-CL.json",
     "periods.json"
   ],
+  "cv": {
+    "en-US": [
+      "CV_Alejandro_Saa_FullStack_Java_Spring_Boot.pdf"
+    ],
+    "es-CL": [
+      "CV_Alejandro_Saa_FullStack_Java_Spring_Boot.pdf"
+    ]
+  },
   "about": [
     "en-US.json",
     "es-CL.json"
@@ -111,14 +119,14 @@
         "hasMeta": true,
         "projects": {
           "student-performance-analyzer": [
-            "details.en-US.json",
-            "details.es-CL.json",
+            "details/en-US.json",
+            "details/es-CL.json",
             "en-US.json",
             "es-CL.json",
-            "stack.en-US.json",
-            "stack.es-CL.json",
-            "technical.en-US.json",
-            "technical.es-CL.json"
+            "stack/en-US.json",
+            "stack/es-CL.json",
+            "technical/en-US.json",
+            "technical/es-CL.json"
           ]
         }
       }
