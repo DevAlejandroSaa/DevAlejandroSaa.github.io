@@ -79,13 +79,21 @@ function escapeHtml(value: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
+function getAssetBasePrefix(): string {
+  if (typeof document === 'undefined') return './';
+  const meta = document.querySelector('meta[name="portfolio-asset-base"]');
+  const content = meta?.getAttribute('content')?.trim();
+  if (!content) return './';
+  return content.endsWith('/') ? content : `${content}/`;
+}
+
 function resolvePublicUrl(url: string): string {
   const trimmed = String(url ?? '').trim();
   if (!trimmed) return trimmed;
   if (/^(https?:)?\/\//i.test(trimmed) || trimmed.startsWith('data:') || trimmed.startsWith('blob:') || trimmed.startsWith('./') || trimmed.startsWith('#')) {
     return trimmed;
   }
-  return trimmed.startsWith('/') ? `.${trimmed}` : trimmed;
+  return trimmed.startsWith('/') ? `${getAssetBasePrefix()}${trimmed.slice(1)}` : trimmed;
 }
 
 function resolveCvEntry(
@@ -205,12 +213,22 @@ function syncSeoForLocale(esSite: SiteLocaleJson, enSite: SiteLocaleJson) {
     document.title = active.seo.title;
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', active.seo.title);
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute('content', active.seo.title);
   }
   if (active.seo?.description) {
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', active.seo.description);
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', active.seo.description);
+    const twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute('content', active.seo.description);
+  }
+  if (active.seo?.ogImageAlt) {
+    const ogImgAlt = document.querySelector('meta[property="og:image:alt"]');
+    if (ogImgAlt) ogImgAlt.setAttribute('content', active.seo.ogImageAlt);
+    const twImgAlt = document.querySelector('meta[name="twitter:image:alt"]');
+    if (twImgAlt) twImgAlt.setAttribute('content', active.seo.ogImageAlt);
   }
 }
 
@@ -1366,7 +1384,7 @@ async function hydrateProjects(manifestProj: ContentManifest['projects']) {
       const canDemo = !isInDev && Boolean(project.liveUrl && project.liveUrl.trim().length > 0);
       return `<div data-project-modal-item="${escapeHtml(project.id)}" data-title-es="${escapeHtml(project.title)}" data-title-en="${escapeHtml(projectEn.title)}" data-desc-es="${escapeHtml(project.categoryLabel || project.category)}" data-desc-en="${escapeHtml(projectEn.categoryLabel || projectEn.category)}" class="project-modal-item hidden h-full min-h-0">
         <div class="flex flex-col lg:grid lg:grid-cols-12 gap-4 lg:gap-7 h-full min-h-0">
-          <div data-proj-scroll-pane class="order-1 flex-1 min-h-0 lg:col-span-8 lg:h-full overflow-y-auto scroll-smooth pr-1 sm:pr-3 space-y-6">
+          <div data-proj-scroll-pane class="order-1 flex-1 min-h-0 lg:col-span-8 lg:h-full overflow-y-auto scroll-smooth scrollbar-none pr-1 sm:pr-3 space-y-6">
             <div data-proj-modal-pane="details" data-parent-project="${escapeHtml(project.id)}" class="proj-modal-pane space-y-5">
               <div class="relative w-full aspect-16/9 rounded-xl overflow-hidden border border-stone-200 dark:border-amber-500/20 bg-stone-100 dark:bg-stone-950">
                 <img src="${escapeHtml(resolvePublicUrl(project.details.heroImage || project.image))}" alt="${escapeHtml(project.details.title || project.title)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />

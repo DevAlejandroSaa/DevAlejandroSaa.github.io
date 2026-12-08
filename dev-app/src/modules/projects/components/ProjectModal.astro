@@ -20,7 +20,7 @@ const allStackLabelEn = projLocaleEn.modalUI.allStackSectionsLabel ?? 'All';
   role="dialog"
   aria-modal="true"
   aria-labelledby="project-modal-title"
-  class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 overflow-y-auto"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 overflow-y-auto scrollbar-none"
 >
   <!-- Backdrop -->
   <div
@@ -74,7 +74,7 @@ const allStackLabelEn = projLocaleEn.modalUI.allStackSectionsLabel ?? 'All';
           >
             <div class="flex flex-col lg:grid lg:grid-cols-12 gap-4 lg:gap-7 h-full min-h-0">
               <!-- LADO IZQUIERDO: Único contenedor con desplazamiento vertical suave -->
-              <div data-proj-scroll-pane class="order-1 flex-1 min-h-0 lg:col-span-8 lg:h-full overflow-y-auto scroll-smooth pr-1 sm:pr-3 space-y-6">
+              <div data-proj-scroll-pane class="order-1 flex-1 min-h-0 lg:col-span-8 lg:h-full overflow-y-auto scroll-smooth scrollbar-none pr-1 sm:pr-3 space-y-6">
                 <!-- Vista 1 (Seleccionada por defecto): DETALLES (Plantilla 1: Imagen + Nombre + Descripción completa + Multimedia) -->
                 <div data-proj-modal-pane="details" data-parent-project={project.id} class="proj-modal-pane space-y-5">
                   <div class="relative w-full aspect-16/9 rounded-xl overflow-hidden border border-stone-200 dark:border-amber-500/20 bg-stone-100 dark:bg-stone-950">

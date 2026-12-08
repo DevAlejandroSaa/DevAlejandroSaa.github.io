@@ -1,7 +1,8 @@
 {
   "seo": {
     "title": "Alejandro Saa - Desarrollador Fullstack Java | Spring Boot",
-    "description": "Portafolio profesional de Alejandro Saa, Desarrollador Fullstack Java con enfoque en backend con Spring Boot, microservicios, migraciones JBoss y Screaming Architecture."
+    "description": "Portafolio de Alejandro Saa, Desarrollador Fullstack Java experto en Spring Boot, microservicios, migraciones JBoss y arquitectura modular.",
+    "ogImageAlt": "Alejandro Saa — Portafolio de Ingeniería de Software Fullstack Java & Spring Boot"
   },
   "identity": {
     "brandName": "Alejandro Saa",

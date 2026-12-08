@@ -13,8 +13,8 @@ export const ABOUT_TRANSVERSAL: Record<Locale, AboutTransversalConfig> = {
       githubAriaLabel: 'Perfil de GitHub',
       downloadCv: 'Descargar CV',
       downloadCvAriaLabel: 'Descargar CV',
-      cvFilePath: '/cv/es-CL/CV_Alejandro_Saa_ES.pdf',
-      cvFileName: 'CV_Alejandro_Saa_ES.pdf',
+      cvFilePath: '/cv/es-CL/',
+      cvFileName: '',
     },
   },
   'en-US': {
@@ -28,8 +28,8 @@ export const ABOUT_TRANSVERSAL: Record<Locale, AboutTransversalConfig> = {
       githubAriaLabel: 'GitHub Profile',
       downloadCv: 'Download CV',
       downloadCvAriaLabel: 'Download CV',
-      cvFilePath: '/cv/en-US/CV_Alejandro_Saa_EN.pdf',
-      cvFileName: 'CV_Alejandro_Saa_EN.pdf',
+      cvFilePath: '/cv/en-US/',
+      cvFileName: '',
     },
   },
 };

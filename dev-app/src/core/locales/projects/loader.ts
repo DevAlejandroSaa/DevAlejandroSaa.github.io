@@ -37,7 +37,7 @@ interface CategoryLabelJson {
   en?: string;
 }
 
-const PREFERRED_PROJECT_ORDER = ['student-performance-analyzer', 'tech-store'];
+const PREFERRED_PROJECT_ORDER = ['personal-property-manager', 'tech-store'];
 
 function formatCategoryFallback(slug: string): string {
   return slug
@@ -256,12 +256,24 @@ export function loadProjectsLocale(
       const resolvedEnCard = enValid ?? esValid;
 
       if (resolvedEsCard && resolvedEnCard) {
-        const esDetails = readJsonFileSync<ProjectDetailsTemplate>(path.join(projectPath, 'details.es-CL.json'));
-        const enDetails = readJsonFileSync<ProjectDetailsTemplate>(path.join(projectPath, 'details.en-US.json'));
-        const esTechnical = readJsonFileSync<ProjectTechnicalTemplate>(path.join(projectPath, 'technical.es-CL.json'));
-        const enTechnical = readJsonFileSync<ProjectTechnicalTemplate>(path.join(projectPath, 'technical.en-US.json'));
-        const esStack = readJsonFileSync<ProjectStackTemplate>(path.join(projectPath, 'stack.es-CL.json'));
-        const enStack = readJsonFileSync<ProjectStackTemplate>(path.join(projectPath, 'stack.en-US.json'));
+        const esDetails =
+          readJsonFileSync<ProjectDetailsTemplate>(path.join(projectPath, 'details', 'es-CL.json')) ??
+          readJsonFileSync<ProjectDetailsTemplate>(path.join(projectPath, 'details.es-CL.json'));
+        const enDetails =
+          readJsonFileSync<ProjectDetailsTemplate>(path.join(projectPath, 'details', 'en-US.json')) ??
+          readJsonFileSync<ProjectDetailsTemplate>(path.join(projectPath, 'details.en-US.json'));
+        const esTechnical =
+          readJsonFileSync<ProjectTechnicalTemplate>(path.join(projectPath, 'technical', 'es-CL.json')) ??
+          readJsonFileSync<ProjectTechnicalTemplate>(path.join(projectPath, 'technical.es-CL.json'));
+        const enTechnical =
+          readJsonFileSync<ProjectTechnicalTemplate>(path.join(projectPath, 'technical', 'en-US.json')) ??
+          readJsonFileSync<ProjectTechnicalTemplate>(path.join(projectPath, 'technical.en-US.json'));
+        const esStack =
+          readJsonFileSync<ProjectStackTemplate>(path.join(projectPath, 'stack', 'es-CL.json')) ??
+          readJsonFileSync<ProjectStackTemplate>(path.join(projectPath, 'stack.es-CL.json'));
+        const enStack =
+          readJsonFileSync<ProjectStackTemplate>(path.join(projectPath, 'stack', 'en-US.json')) ??
+          readJsonFileSync<ProjectStackTemplate>(path.join(projectPath, 'stack.en-US.json'));
 
         const key = `${categoryFolder}/${projectFolder}`;
         esMap.set(

@@ -1,8 +1,9 @@
 ---
+import path from 'node:path';
 import Header from '@shared/components/Header.astro';
 import Footer from '@shared/components/Footer.astro';
 import ToastContainer from '@shared/components/ToastContainer.astro';
-import { SITE_LOCALE } from '@core/locales/site';
+import { SITE_CONFIG, SITE_LOCALE } from '@core/locales/site';
 import '../index.css';
 
 interface Props {
@@ -10,12 +11,49 @@ interface Props {
   description?: string;
 }
 
+const siteConfig = SITE_CONFIG;
 const siteEs = SITE_LOCALE['es-CL'];
 
 const {
   title = siteEs.seo.title,
   description = siteEs.seo.description,
 } = Astro.props;
+
+const canonicalOrigin = (siteConfig.urls.siteUrl || 'https://devalejandrosaa.github.io/').replace(/\/+$/, '');
+const canonicalUrl = `${canonicalOrigin}/`;
+const isDevAppCwd = path.basename(process.cwd()) === 'dev-app';
+const ogAssetPrefix = isDevAppCwd ? '/app' : '';
+const ogImageRel = siteConfig.media.ogImage || '/assets/images/og-preview.jpg';
+const ogImageUrl = /^https?:\/\//i.test(ogImageRel)
+  ? ogImageRel
+  : `${canonicalOrigin}${ogAssetPrefix}${ogImageRel.startsWith('/') ? ogImageRel : `/${ogImageRel}`}`;
+const ogImageAlt = siteEs.seo.ogImageAlt || title;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonicalUrl,
+  mainEntity: {
+    '@type': 'Person',
+    name: siteEs.identity.fullName,
+    alternateName: siteEs.identity.brandName,
+    jobTitle: 'Desarrollador Fullstack Java | Spring Boot',
+    url: canonicalUrl,
+    image: ogImageUrl,
+    sameAs: [siteConfig.urls.github, siteConfig.urls.linkedin].filter(Boolean),
+    knowsAbout: [
+      'Java',
+      'Spring Boot',
+      'Microservicios',
+      'APIs REST',
+      'PostgreSQL',
+      'Docker',
+      'Vue.js',
+      'Astro',
+      'TypeScript',
+    ],
+  },
+};
 ---
 
 <!doctype html>
@@ -25,10 +63,34 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/jpeg" href={siteConfig.media.avatarImage || '/assets/images/profile-avatar.jpg'} />
+
+    <!-- OpenGraph / Social Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteEs.identity.brandName} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <!-- Twitter / X Social Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -1,0 +1,29 @@
+{
+  "sections": [
+    {
+      "section": "Backend & API",
+      "technologies": ["Java 27", "Spring Boot 4.2", "JPA / Hibernate", "Blaze-Persistence", "Drools Engine", "MapStruct", "OpenAPI / Swagger"]
+    },
+    {
+      "section": "Frontend",
+      "technologies": ["Vue.js 3.5", "TypeScript", "Vite", "Pinia", "Vue Router", "Chart.js", "Zod"]
+    },
+    {
+      "section": "Database",
+      "technologies": ["PostgreSQL 18.6", "Advanced SQL", "UUIDv7"]
+    },
+    {
+      "section": "Security & Configuration",
+      "technologies": ["Spring Security", "OAuth2 / JWT", "Spring Cloud Config", "HashiCorp Vault"]
+    },
+    {
+      "section": "Testing & Quality",
+      "technologies": ["JUnit", "Testcontainers", "Playwright", "Vitest", "SonarQube", "Bruno"]
+    },
+    {
+      "section": "Observability & DevOps",
+      "technologies": ["Docker Compose", "Prometheus", "Grafana", "Loki", "Spring Actuator", "GitHub"]
+    }
+  ],
+  "multimedia": []
+}

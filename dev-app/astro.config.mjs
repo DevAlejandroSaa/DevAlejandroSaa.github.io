@@ -178,70 +178,26 @@ try {
 
 const isRepoDevApp = path.basename(__dirname) === 'dev-app';
 
-function escapeHtmlAttr(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-function buildRootRedirectHtml(title, description) {
-  const safeTitle = escapeHtmlAttr(title);
-  const safeDesc = escapeHtmlAttr(description);
-  return `<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${safeTitle}</title>
-    <meta name="description" content="${safeDesc}" />
-    <meta property="og:title" content="${safeTitle}" />
-    <meta property="og:description" content="${safeDesc}" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta http-equiv="refresh" content="0; url=./app/" />
-  </head>
-  <body>
-    <script>
-      window.location.replace('./app/');
-    </script>
-    <noscript>
-      <p><a href="./app/">Ir al portafolio / Open portfolio</a></p>
-    </noscript>
-  </body>
-</html>
-`;
-}
-
-function syncRootRedirectHtml(outDir) {
+function syncRootPortfolioHtml(outDir) {
   if (!isRepoDevApp) return;
   const rootIndexPath = path.resolve(__dirname, '..', 'index.html');
   const builtIndexPath = path.join(outDir, 'index.html');
   if (!fs.existsSync(builtIndexPath)) return;
 
-  let title = 'Alejandro Saa - Desarrollador Fullstack Java | Spring Boot';
-  let description =
-    'Portafolio profesional de Alejandro Saa, Desarrollador Fullstack Java con enfoque en backend con Spring Boot, microservicios, migraciones JBoss y Screaming Architecture.';
+  const builtHtml = fs.readFileSync(builtIndexPath, 'utf-8');
+  let rootHtml = builtHtml.replace(
+    /(href|src|data-href-es|data-href-en|data-doc-image|data-doc-download)="\.\/(_astro|assets|cv|site)\//g,
+    '$1="./app/$2/'
+  );
 
-  try {
-    const esConfigPath = path.resolve(__dirname, 'public', 'site', 'config', 'es-CL.json');
-    if (fs.existsSync(esConfigPath)) {
-      const esJson = JSON.parse(fs.readFileSync(esConfigPath, 'utf-8'));
-      if (esJson?.seo?.title) title = esJson.seo.title;
-      if (esJson?.seo?.description) description = esJson.seo.description;
-    }
-  } catch {
-    // usa fallback si falla la lectura JSON
+  if (!rootHtml.includes('name="portfolio-asset-base"')) {
+    rootHtml = rootHtml.replace(
+      /(<meta\s+name="viewport"[^>]*>)/i,
+      '$1\n    <meta name="portfolio-asset-base" content="./app/" />'
+    );
   }
 
-  const builtHtml = fs.readFileSync(builtIndexPath, 'utf-8');
-  const titleMatch = builtHtml.match(/<title>([^<]*)<\/title>/i);
-  const descMatch = builtHtml.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
-  if (titleMatch?.[1]) title = titleMatch[1];
-  if (descMatch?.[1]) description = descMatch[1];
-
-  fs.writeFileSync(rootIndexPath, buildRootRedirectHtml(title, description), 'utf-8');
+  fs.writeFileSync(rootIndexPath, rootHtml, 'utf-8');
 }
 
 function relativeBuildPathsIntegration() {
@@ -269,7 +225,7 @@ function relativeBuildPathsIntegration() {
           }
         };
         rewriteHtmlFiles(outDir);
-        syncRootRedirectHtml(outDir);
+        syncRootPortfolioHtml(outDir);
       },
     },
   };
@@ -277,7 +233,7 @@ function relativeBuildPathsIntegration() {
 
 // Configuración de alias y plugins para Astro y Vite
 export default defineConfig({
-  site: 'https://alejandrosaa.dev',
+  site: 'https://devalejandrosaa.github.io',
   ...(isRepoDevApp ? { outDir: '../app/' } : {}),
   integrations: [relativeBuildPathsIntegration()],
   server: {

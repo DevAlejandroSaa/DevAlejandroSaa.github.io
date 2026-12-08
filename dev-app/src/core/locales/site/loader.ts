@@ -20,6 +20,7 @@ export function loadSiteConfig(customContentRoot?: string): SiteConfigJson {
     },
     media: {
       avatarImage: raw.media?.avatarImage ?? DEFAULT_SITE_CONFIG.media.avatarImage,
+      ogImage: raw.media?.ogImage ?? DEFAULT_SITE_CONFIG.media.ogImage,
       companyLogos: {
         ...DEFAULT_SITE_CONFIG.media.companyLogos,
         ...(raw.media?.companyLogos ?? {}),
@@ -27,12 +28,12 @@ export function loadSiteConfig(customContentRoot?: string): SiteConfigJson {
     },
     cv: {
       'es-CL': {
-        ...DEFAULT_SITE_CONFIG.cv['es-CL'],
-        ...(raw.cv?.['es-CL'] ?? {}),
+        filePath: raw.cv?.['es-CL']?.filePath ?? DEFAULT_SITE_CONFIG.cv['es-CL'].filePath,
+        ...(raw.cv?.['es-CL']?.fileName ? { fileName: raw.cv['es-CL'].fileName } : {}),
       },
       'en-US': {
-        ...DEFAULT_SITE_CONFIG.cv['en-US'],
-        ...(raw.cv?.['en-US'] ?? {}),
+        filePath: raw.cv?.['en-US']?.filePath ?? DEFAULT_SITE_CONFIG.cv['en-US'].filePath,
+        ...(raw.cv?.['en-US']?.fileName ? { fileName: raw.cv['en-US'].fileName } : {}),
       },
     },
   };

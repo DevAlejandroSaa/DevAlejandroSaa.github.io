@@ -2,6 +2,7 @@ import type { Locale } from '@core/types/portfolio.types';
 
 export interface SiteConfigJson {
   urls: {
+    siteUrl?: string;
     linkedin: string;
     github: string;
     contactApiBaseUrl: string;
@@ -12,13 +13,14 @@ export interface SiteConfigJson {
   };
   media: {
     avatarImage: string;
+    ogImage?: string;
     companyLogos: Record<string, string>;
   };
   cv: Record<
     Locale,
     {
       filePath: string;
-      fileName: string;
+      fileName?: string;
     }
   >;
 }
@@ -32,6 +34,7 @@ export interface SiteLocaleJson {
   seo: {
     title: string;
     description: string;
+    ogImageAlt?: string;
   };
   identity: {
     brandName: string;

@@ -106,6 +106,15 @@ export function getTechIconMeta(techName: string): TechIconMeta {
   if (techLower.includes('lógica de negocio') || techLower.includes('business logic')) {
     return { icon: 'fa-solid fa-sitemap', color: 'text-[#F59E0B]' };
   }
+  if (techLower.includes('vite')) return { icon: 'fa-solid fa-bolt', color: 'text-[#646CFF]' };
+  if (techLower.includes('pinia')) return { icon: 'fa-solid fa-database', color: 'text-[#FFD859]' };
+  if (techLower.includes('vault')) return { icon: 'fa-solid fa-vault', color: 'text-[#FFEC6E]' };
+  if (techLower.includes('mapstruct')) return { icon: 'fa-solid fa-right-left', color: 'text-[#10B981]' };
+  if (techLower.includes('blaze')) return { icon: 'fa-solid fa-filter', color: 'text-[#F97316]' };
+  if (techLower.includes('chart')) return { icon: 'fa-solid fa-chart-line', color: 'text-[#FF6384]' };
+  if (techLower.includes('zod')) return { icon: 'fa-solid fa-shield-check', color: 'text-[#3E67B1]' };
+  if (techLower.includes('bruno')) return { icon: 'fa-solid fa-flask', color: 'text-[#F59E0B]' };
+  if (techLower.includes('uuid')) return { icon: 'fa-solid fa-fingerprint', color: 'text-[#0EA5E9]' };
   if (techLower.includes('astro')) return { icon: 'fa-solid fa-rocket', color: 'text-[#BC52EE]' };
   if (techLower.includes('svelte')) return { icon: 'fa-solid fa-fire', color: 'text-[#FF3E00]' };
   if (techLower.includes('bootstrap')) return { icon: 'fa-brands fa-bootstrap', color: 'text-[#7952B3]' };

@@ -1,5 +1,6 @@
 {
   "urls": {
+    "siteUrl": "https://devalejandrosaa.github.io/",
     "linkedin": "https://www.linkedin.com/in/alejandro-saa-1228b8177/",
     "github": "https://github.com/DevAlejandroSaa",
     "contactApiBaseUrl": "https://portfolio-contact-api-gy64.onrender.com",
@@ -7,6 +8,7 @@
   },
   "media": {
     "avatarImage": "/assets/images/profile-avatar.jpg",
+    "ogImage": "/assets/images/og-preview.jpg",
     "companyLogos": {
       "actis": "/assets/images/companies/actis.svg",
       "everis": "/assets/images/companies/everis.svg",

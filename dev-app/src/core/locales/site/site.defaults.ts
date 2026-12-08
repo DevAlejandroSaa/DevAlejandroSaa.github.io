@@ -3,6 +3,7 @@ import type { SiteConfigJson, SiteLocaleJson } from './site.interface';
 
 export const DEFAULT_SITE_CONFIG: SiteConfigJson = {
   urls: {
+    siteUrl: 'https://devalejandrosaa.github.io/',
     linkedin: 'https://www.linkedin.com/in/alejandro-saa-1228b8177/',
     github: 'https://github.com/DevAlejandroSaa',
     contactApiBaseUrl: 'https://portfolio-contact-api-gy64.onrender.com',
@@ -13,6 +14,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigJson = {
   },
   media: {
     avatarImage: '/assets/images/profile-avatar.jpg',
+    ogImage: '/assets/images/og-preview.jpg',
     companyLogos: {
       actis: '/assets/images/companies/actis.svg',
       everis: '/assets/images/companies/everis.svg',
@@ -21,12 +23,10 @@ export const DEFAULT_SITE_CONFIG: SiteConfigJson = {
   },
   cv: {
     'es-CL': {
-      filePath: '/cv/es-CL/CV_Alejandro_Saa_ES.pdf',
-      fileName: 'CV_Alejandro_Saa_ES.pdf',
+      filePath: '/cv/es-CL/',
     },
     'en-US': {
-      filePath: '/cv/en-US/CV_Alejandro_Saa_EN.pdf',
-      fileName: 'CV_Alejandro_Saa_EN.pdf',
+      filePath: '/cv/en-US/',
     },
   },
 };
@@ -36,7 +36,8 @@ export const DEFAULT_SITE_LOCALE: Record<Locale, SiteLocaleJson> = {
     seo: {
       title: 'Alejandro Saa - Desarrollador Fullstack Java | Spring Boot',
       description:
-        'Portafolio profesional de Alejandro Saa, Desarrollador Fullstack Java con enfoque en backend con Spring Boot, microservicios, migraciones JBoss y Screaming Architecture.',
+        'Portafolio de Alejandro Saa, Desarrollador Fullstack Java experto en Spring Boot, microservicios, migraciones JBoss y arquitectura modular.',
+      ogImageAlt: 'Alejandro Saa — Portafolio de Ingeniería de Software Fullstack Java & Spring Boot',
     },
     identity: {
       brandName: 'Alejandro Saa',
@@ -86,7 +87,8 @@ export const DEFAULT_SITE_LOCALE: Record<Locale, SiteLocaleJson> = {
     seo: {
       title: 'Alejandro Saa - Fullstack Java Developer | Spring Boot',
       description:
-        'Professional portfolio of Alejandro Saa, Fullstack Java Developer focused on Spring Boot backend, microservices, JBoss migrations, and Screaming Architecture.',
+        'Portfolio of Alejandro Saa, Fullstack Java Developer specializing in Spring Boot, microservices, JBoss migrations, and modular architecture.',
+      ogImageAlt: 'Alejandro Saa — Fullstack Java & Spring Boot Software Engineering Portfolio',
     },
     identity: {
       brandName: 'Alejandro Saa',

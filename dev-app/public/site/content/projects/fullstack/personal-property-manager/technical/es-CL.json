@@ -1,0 +1,30 @@
+{
+  "paragraphs": [
+    "El backend está construido con Java 27 y Spring Boot 4.2.0 bajo una arquitectura modular por dominio y contratos genéricos reutilizables (CrudComposition, ReadComposition y WriteComposition), separando controladores REST versionados (/v1), servicios, validaciones por grupo (CreateValidation, UpdateValidation, PatchValidation) y mapeos DTO con MapStruct y Lombok.",
+    "La capa de consulta y reglas combina Blaze-Persistence sobre JPA/Hibernate para filtros dinámicos paginados, Drools Engine 10.2 para reglas de negocio y PostgreSQL 18.6 con claves UUIDv7 sobre 12 tablas normalizadas (states, roles, users, user_roles, auth, tokens, assets, record, acquisitions, tracking, documents y tracking_documents). La seguridad integra Spring Security con OAuth2 Resource Server (JWT) y gestión de secretos mediante Spring Cloud Config y HashiCorp Vault.",
+    "El frontend se desarrolla en Vue 3.5 con TypeScript, Vite, Pinia, Vue Router, Vee-Validate + Zod y Chart.js. Todo el ecosistema se orquesta mediante Docker Compose modular (docker/services/ + scripts start.sh/stop.sh) incorporando observabilidad con Prometheus, Grafana y Loki, además de pruebas con Testcontainers, Playwright, colección Bruno API y análisis con SonarQube."
+  ],
+  "diagrams": [
+    {
+      "title": "Arquitectura Fullstack & Contratos Modulares",
+      "nodes": [
+        "Vue 3 + Pinia SPA",
+        "Spring Security JWT + API v1",
+        "Blaze-Persistence + Drools",
+        "PostgreSQL 18.6 (UUIDv7)"
+      ],
+      "caption": "Flujo desacoplado desde la SPA en Vue 3 hacia contratos REST versionados, reglas de negocio y persistencia relacional."
+    },
+    {
+      "title": "Topología Docker, Secretos & Observabilidad",
+      "nodes": [
+        "Docker Compose Modular",
+        "Spring Boot + Vault Config",
+        "Prometheus + Loki + Grafana",
+        "Testcontainers + Playwright"
+      ],
+      "caption": "Orquestación por servicios con gestión centralizada de secretos, telemetría de logs/métricas y verificación automatizada."
+    }
+  ],
+  "multimedia": []
+}

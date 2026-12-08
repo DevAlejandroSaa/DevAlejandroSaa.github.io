@@ -61,8 +61,13 @@ describe('Core Locales & public/site JSON Loader Integrity', () => {
     expect(ABOUT_LOCALE['en-US'].greeting).toBe('Hello, I am');
     expect(ABOUT_LOCALE['es-CL'].fullName).toBe('Alejandro Saa Silva');
     expect(ABOUT_LOCALE['es-CL'].avatarImage).toBe('/assets/images/profile-avatar.jpg');
-    expect(ABOUT_LOCALE['es-CL'].social.cvFilePath).toContain('/cv/es-CL/');
-    expect(ABOUT_LOCALE['en-US'].social.cvFilePath).toContain('/cv/en-US/');
+    expect(SITE_CONFIG.cv['es-CL'].filePath).toBe('/cv/es-CL/');
+    expect(SITE_CONFIG.cv['en-US'].filePath).toBe('/cv/en-US/');
+    expect(SITE_CONFIG.cv['es-CL'].fileName).toBeUndefined();
+    expect(SITE_CONFIG.cv['en-US'].fileName).toBeUndefined();
+    expect(ABOUT_LOCALE['es-CL'].social.cvFilePath).toMatch(/^\/cv\/es-CL\/.+\.pdf$/);
+    expect(ABOUT_LOCALE['en-US'].social.cvFilePath).toMatch(/^\/cv\/en-US\/.+\.pdf$/);
+    expect(ABOUT_LOCALE['es-CL'].social.cvFileName).toBe(ABOUT_LOCALE['en-US'].social.cvFileName);
     expect(ABOUT_LOCALE['es-CL'].kicker).toBe('Acerca de mí');
     expect(ABOUT_LOCALE['es-CL'].bio).toContain('más de dos años');
     expect(ABOUT_LOCALE['es-CL'].highlights).toHaveLength(3);
@@ -195,7 +200,15 @@ describe('Core Locales & public/site JSON Loader Integrity', () => {
     const en = PROJECTS_LOCALE['en-US'];
     expect(es.items.length).toBe(en.items.length);
     expect(es.sectionUI.tabs.map((t) => t.id)).toContain('fullstack');
-    expect(es.sectionUI.tabs.map((t) => t.id)).toContain('microservicios');
+    const ppm = es.items.find((p) => p.id === 'personal-property-manager');
+    expect(ppm).toBeDefined();
+    expect(ppm?.details.fullDescription).toBeTruthy();
+    expect(ppm?.technicalBreakdown.paragraphs.length).toBeGreaterThan(0);
+    expect(ppm?.stackTemplate.sections.length).toBeGreaterThan(0);
+    expect(SITE_CONFIG.urls.siteUrl).toBe('https://devalejandrosaa.github.io/');
+    expect(SITE_CONFIG.media.ogImage).toBe('/assets/images/og-preview.jpg');
+    expect(fs.existsSync(path.resolve(process.cwd(), 'public', 'assets/images/og-preview.jpg'))).toBe(true);
+    expect(fs.existsSync(path.resolve(process.cwd(), 'public', 'assets/images/projects/personal-property-manager.jpg'))).toBe(true);
 
     const tmpRoot = makeTempContentRoot();
     const customCat = path.join(tmpRoot, 'projects', 'ia-rag', 'rag-engine');

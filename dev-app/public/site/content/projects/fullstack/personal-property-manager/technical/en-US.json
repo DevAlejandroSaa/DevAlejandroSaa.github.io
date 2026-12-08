@@ -1,0 +1,30 @@
+{
+  "paragraphs": [
+    "The backend is built with Java 27 and Spring Boot 4.2.0 following a domain-modular architecture and reusable generic contracts (CrudComposition, ReadComposition, and WriteComposition), separating versioned REST controllers (/v1), services, validation groups (CreateValidation, UpdateValidation, PatchValidation), and DTO mappings powered by MapStruct and Lombok.",
+    "The query and business-rules layer combines Blaze-Persistence over JPA/Hibernate for dynamic paginated filtering, Drools Engine 10.2 for rule evaluation, and PostgreSQL 18.6 with UUIDv7 primary keys across 12 normalized tables (states, roles, users, user_roles, auth, tokens, assets, record, acquisitions, tracking, documents, and tracking_documents). Security leverages Spring Security with OAuth2 Resource Server (JWT), Spring Cloud Config, and HashiCorp Vault.",
+    "The frontend is engineered with Vue 3.5, TypeScript, Vite, Pinia, Vue Router, Vee-Validate + Zod, and Chart.js. The entire ecosystem is orchestrated through modular Docker Compose files (docker/services/ with start.sh/stop.sh) integrating observability via Prometheus, Grafana, and Loki alongside automated testing with Testcontainers, Playwright, Bruno API collections, and SonarQube."
+  ],
+  "diagrams": [
+    {
+      "title": "Fullstack Architecture & Modular Contracts",
+      "nodes": [
+        "Vue 3 + Pinia SPA",
+        "Spring Security JWT + API v1",
+        "Blaze-Persistence + Drools",
+        "PostgreSQL 18.6 (UUIDv7)"
+      ],
+      "caption": "Decoupled request pipeline from the Vue 3 SPA through versioned REST contracts, rule engine, and relational storage."
+    },
+    {
+      "title": "Docker Topology, Secrets & Observability",
+      "nodes": [
+        "Modular Docker Compose",
+        "Spring Boot + Vault Config",
+        "Prometheus + Loki + Grafana",
+        "Testcontainers + Playwright"
+      ],
+      "caption": "Per-service container orchestration with centralized secret configuration, logs/metrics telemetry, and end-to-end verification."
+    }
+  ],
+  "multimedia": []
+}

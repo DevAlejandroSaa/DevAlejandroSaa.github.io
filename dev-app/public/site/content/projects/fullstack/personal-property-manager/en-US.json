@@ -1,0 +1,10 @@
+{
+  "id": "personal-property-manager",
+  "status": "in-development",
+  "image": "/assets/images/projects/personal-property-manager.jpg",
+  "title": "Personal Property Manager",
+  "description": "Fullstack web platform for managing personal property and assets, centralizing item records, locations, warranties, expiration dates, documents, and maintenance logs.",
+  "stack": ["Java", "Spring Boot", "Vue.js", "PostgreSQL"],
+  "githubUrl": "https://github.com/DevAlejandroSaa/personal-property-manager",
+  "liveUrl": ""
+}

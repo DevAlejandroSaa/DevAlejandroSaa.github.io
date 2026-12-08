@@ -199,4 +199,32 @@ describe('PROJECTS Data & Dynamic Category Folder Loader', () => {
     expect(getTechIconMeta('OpenTelemetry').icon).not.toBe('fa-solid fa-code');
     expect(getTechIconMeta('AWS').icon).toBe('fa-brands fa-aws');
   });
+
+  it('carga plantillas de proyecto desde subcarpetas ordenadas details/, technical/ y stack/', () => {
+    const tmpRoot = createTempProjectsRoot();
+    const projDir = path.join(tmpRoot, 'projects', 'fullstack', 'ordered-proj');
+    fs.mkdirSync(path.join(projDir, 'details'), { recursive: true });
+    fs.mkdirSync(path.join(projDir, 'technical'), { recursive: true });
+    fs.mkdirSync(path.join(projDir, 'stack'), { recursive: true });
+
+    fs.writeFileSync(path.join(projDir, 'es-CL.json'), JSON.stringify(createSampleCard('ordered-proj', 'fullstack')));
+    fs.writeFileSync(
+      path.join(projDir, 'details', 'es-CL.json'),
+      JSON.stringify({ fullDescription: 'Detalle desde subcarpeta details/', multimedia: [] })
+    );
+    fs.writeFileSync(
+      path.join(projDir, 'technical', 'es-CL.json'),
+      JSON.stringify({ paragraphs: ['Arquitectura desde subcarpeta technical/'], diagrams: [], multimedia: [] })
+    );
+    fs.writeFileSync(
+      path.join(projDir, 'stack', 'es-CL.json'),
+      JSON.stringify({ sections: [{ section: 'Backend', technologies: ['Java', 'Spring Boot'] }], multimedia: [] })
+    );
+
+    const loaded = loadProjectsLocale(tmpRoot);
+    const item = loaded['es-CL'].items[0];
+    expect(item.details.fullDescription).toBe('Detalle desde subcarpeta details/');
+    expect(item.technicalBreakdown.paragraphs).toEqual(['Arquitectura desde subcarpeta technical/']);
+    expect(item.stackTemplate.sections[0].section).toBe('Backend');
+  });
 });
