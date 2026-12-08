@@ -1,0 +1,8 @@
+{
+  "id": "astro",
+  "name": "Astro",
+  "category": "frontend",
+  "categoryLabel": "Framework Web & Contenido",
+  "icon": "fa-solid fa-rocket",
+  "iconColor": "#BC52EE"
+}

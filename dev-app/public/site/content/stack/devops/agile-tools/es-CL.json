@@ -1,0 +1,15 @@
+{
+  "id": "agile-tools",
+  "name": "Jira, Trello & Metodologías",
+  "category": "devops",
+  "categoryLabel": "Gestión & Flujo Ágil",
+  "icon": "fa-solid fa-diagram-next",
+  "iconColor": "#0052CC",
+  "complements": [
+    "Jira",
+    "Trello",
+    "Scrum",
+    "Kanban",
+    "Microsoft 365"
+  ]
+}

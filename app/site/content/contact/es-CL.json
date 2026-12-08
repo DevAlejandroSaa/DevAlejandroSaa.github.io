@@ -1,0 +1,36 @@
+{
+  "infoCard": {
+    "title": "¿Tienes una oportunidad o proyecto?",
+    "description": "Si buscas sumar un desarrollador a tu equipo o tienes una propuesta en mente, escríbeme a través de este formulario o por LinkedIn.",
+    "directChannelTitle": "Disponibilidad y Modalidad",
+    "directChannelDescription": "Disponible para trabajo remoto, híbrido o presencial, con disposición para reubicación.",
+    "responseTime": "Respuesta habitual en menos de 24 horas",
+    "privacyNotice": "Tu información se utilizará únicamente para responder tu consulta"
+  },
+  "form": {
+    "nameLabel": "Tu Nombre *",
+    "namePlaceholder": "Ej. Juan Pérez",
+    "emailLabel": "Correo Electrónico *",
+    "emailPlaceholder": "juan@empresa.com",
+    "subjectLabel": "Asunto",
+    "subjectPlaceholder": "Oportunidad laboral / Consultoría técnica",
+    "messageLabel": "Mensaje *",
+    "messagePlaceholder": "Describe tu proyecto, requerimientos técnicos o propuesta...",
+    "submitButton": "Enviar Mensaje",
+    "submittingButton": "Enviando Mensaje..."
+  },
+  "successView": {
+    "title": "¡Mensaje Enviado con Éxito!",
+    "description": "Gracias por contactarme. He recibido tu mensaje y te responderé a la brevedad posible.",
+    "sendAnotherButton": "Enviar otro mensaje"
+  },
+  "messages": {
+    "requiredFieldsError": "Por favor completa todos los campos requeridos (*).",
+    "invalidEmailError": "Ingresa un correo electrónico válido.",
+    "toastSuccessMessage": "Tu mensaje ha sido enviado correctamente y recibido por el servidor.",
+    "toastSuccessTitle": "¡Mensaje Enviado!",
+    "timeoutError": "Tiempo de espera agotado al conectar con el servidor.",
+    "networkError": "Hubo un error de conexión al enviar el mensaje. Intenta nuevamente.",
+    "toastErrorTitle": "Error al Enviar"
+  }
+}

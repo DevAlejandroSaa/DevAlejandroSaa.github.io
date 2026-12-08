@@ -1,0 +1,20 @@
+{
+  "id": "spring-boot",
+  "name": "Spring Boot",
+  "category": "backend",
+  "categoryLabel": "Framework Backend",
+  "icon": "fa-solid fa-leaf",
+  "iconColor": "#6DB33F",
+  "versions": [
+    "2.x",
+    "3.x"
+  ],
+  "complements": [
+    "Spring Cloud",
+    "Spring WebFlux",
+    "JPA",
+    "Hibernate",
+    "R2DBC",
+    "MVC"
+  ]
+}

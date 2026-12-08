@@ -1,0 +1,12 @@
+{
+  "id": "edu-analista-java",
+  "category": "diplomas-certifications",
+  "degree": "Software Applications Developer Analyst",
+  "institution": "SENCE, Futuro K-Paz & Yale University",
+  "location": "",
+  "period": "September 2018 - March 2019",
+  "status": "Theoretical and practical training in object-oriented programming with Java.",
+  "badge": "Diplomas & Certifications",
+  "icon": "fa-brands fa-java",
+  "iconColor": "text-[#E11D48]"
+}

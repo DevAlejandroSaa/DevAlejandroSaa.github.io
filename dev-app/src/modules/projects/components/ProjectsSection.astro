@@ -1,0 +1,261 @@
+---
+import SectionLayout from '@layouts/SectionLayout.astro';
+import TechBadge from '@shared/components/TechBadge.astro';
+import ProjectModal from './ProjectModal.astro';
+import { PROJECTS_LOCALE } from '@core/locales/projects';
+import { SITE_LOCALE } from '@core/locales/site';
+
+const projLocaleEs = PROJECTS_LOCALE['es-CL'];
+const projLocaleEn = PROJECTS_LOCALE['en-US'];
+const siteEs = SITE_LOCALE['es-CL'];
+const siteEn = SITE_LOCALE['en-US'];
+
+const projectsEs = projLocaleEs.items;
+const projectsEn = projLocaleEn.items;
+
+const tabs = projLocaleEs.sectionUI.tabs.map((tab, idx) => ({
+  id: tab.id,
+  es: tab.label,
+  en: projLocaleEn.sectionUI.tabs[idx]?.label ?? tab.label,
+}));
+
+function getCategoryIcon(cat: string) {
+  const lower = cat.toLowerCase();
+  if (lower.includes('saas') || lower.includes('cloud')) return 'fa-solid fa-cloud text-[#38BDF8]';
+  if (lower.includes('fullstack')) return 'fa-solid fa-laptop-code text-[#A78BFA]';
+  if (lower.includes('micro')) return 'fa-solid fa-network-wired text-[#34D399]';
+  if (lower.includes('api')) return 'fa-solid fa-server text-[#FBBF24]';
+  if (lower.includes('ia') || lower.includes('ai') || lower.includes('rag')) return 'fa-solid fa-brain text-[#C084FC]';
+  return 'fa-solid fa-folder-open text-amber-400';
+}
+---
+
+<SectionLayout
+  id="proyectos"
+  sectionKey="projects"
+  kicker={siteEs.sections.projects.kicker}
+  kickerEn={siteEn.sections.projects.kicker}
+  title={siteEs.sections.projects.title}
+  titleEn={siteEn.sections.projects.title}
+>
+  <div id="projects-section-content">
+    {projectsEs.length === 0 ? (
+      <div class="rounded-2xl border border-dashed border-stone-300 dark:border-amber-500/30 bg-white/60 dark:bg-stone-900/60 p-10 text-center space-y-2">
+        <i class="fa-solid fa-folder-open text-3xl text-amber-500 dark:text-amber-400" aria-hidden="true"></i>
+        <h3 class="text-lg font-bold text-stone-900 dark:text-amber-300 font-heading">
+          <span data-i18n-es>{projLocaleEs.sectionUI.emptyState.title}</span>
+          <span data-i18n-en>{projLocaleEn.sectionUI.emptyState.title}</span>
+        </h3>
+        <p class="text-sm text-stone-600 dark:text-stone-200 max-w-md mx-auto">
+          <span data-i18n-es>{projLocaleEs.sectionUI.emptyState.description}</span>
+          <span data-i18n-en>{projLocaleEn.sectionUI.emptyState.description}</span>
+        </p>
+      </div>
+    ) : (
+      <>
+        <!-- Tabs generados dinámicamente por cada carpeta de categoría -->
+        <div class="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <div
+            id="projects-tabs-list"
+            role="tablist"
+            aria-label={projLocaleEs.sectionUI.filterAriaLabel}
+            class="inline-flex flex-wrap items-center p-1.5 rounded-xl bg-stone-200/80 dark:bg-stone-900 border border-stone-300/80 dark:border-amber-500/20 gap-1.5"
+          >
+            {tabs.map((tab, idx) => (
+              <button
+                type="button"
+                data-proj-filter={tab.id}
+                class={`whitespace-nowrap shrink-0 rounded-lg transition-all duration-150 cursor-pointer px-4 py-2.5 text-sm proj-tab-btn ${
+                  idx === 0
+                    ? 'bg-white text-stone-900 shadow-xs dark:bg-amber-400 dark:text-stone-950 font-bold'
+                    : 'font-medium text-stone-600 hover:text-stone-950 dark:text-amber-200/80 dark:hover:text-amber-300 hover:bg-stone-100/60 dark:hover:bg-stone-800/60'
+                }`}
+              >
+                <span data-i18n-es>{tab.es}</span>
+                <span data-i18n-en>{tab.en}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Grid de Cards de proyectos -->
+        <div id="projects-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
+          {projectsEs.map((project, idx) => {
+            const projectEn = projectsEn[idx] ?? project;
+            const isInDev = project.status === 'in-development';
+            const canOpenDemo = !isInDev && Boolean(project.liveUrl && project.liveUrl.trim().length > 0);
+            return (
+              <article
+                data-proj-card
+                data-category={project.category}
+                data-open-project-modal={project.id}
+                class="group text-left rounded-2xl overflow-hidden border border-stone-200/90 dark:border-amber-500/20 bg-white/95 dark:bg-stone-900/95 hover:border-amber-500 dark:hover:border-amber-400/60 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer"
+              >
+                <div>
+                  <!-- 1. Imagen del proyecto + Cinta diagonal si está en desarrollo -->
+                  <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-stone-100 dark:bg-stone-950">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/15 to-transparent opacity-85 group-hover:opacity-70 transition-opacity"></div>
+
+                    <!-- Cinta en diagonal sobre la imagen para proyectos en desarrollo -->
+                    {isInDev && (
+                      <div
+                        class="pointer-events-none absolute top-5 -right-11 z-20 w-42 rotate-45 bg-amber-500 dark:bg-amber-400 text-stone-950 text-center py-1 shadow-lg border-y border-stone-950/20"
+                        aria-label={projLocaleEs.sectionUI.card.inDevelopmentRibbon}
+                      >
+                        <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">
+                          <span data-i18n-es>{projLocaleEs.sectionUI.card.inDevelopmentRibbon}</span>
+                          <span data-i18n-en>{projLocaleEn.sectionUI.card.inDevelopmentRibbon}</span>
+                        </span>
+                      </div>
+                    )}
+
+                    <!-- Category label sobre la imagen -->
+                    <div class="absolute bottom-3 left-4 text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-amber-300 drop-shadow-sm flex items-center gap-2">
+                      <i class={`${getCategoryIcon(project.category)} text-sm sm:text-base`} aria-hidden="true"></i>
+                      <span data-i18n-es>{project.categoryLabel || project.category}</span>
+                      <span data-i18n-en>{projectEn.categoryLabel || projectEn.category}</span>
+                    </div>
+                  </div>
+
+                  <!-- 2. Título + 3. Descripción breve -->
+                  <div class="p-5 pb-3.5">
+                    <h3 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-amber-300 font-heading group-hover:text-amber-600 dark:group-hover:text-amber-200 transition-colors leading-snug">
+                      <span data-i18n-es>{project.title}</span>
+                      <span data-i18n-en>{projectEn.title}</span>
+                    </h3>
+                    <p class="mt-2 text-sm text-stone-600 dark:text-stone-200 leading-relaxed line-clamp-3">
+                      <span data-i18n-es>{project.description}</span>
+                      <span data-i18n-en>{projectEn.description}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 4. Stack (icono auto-detectado + nombre) + 5. Botones Repo y Demo -->
+                <div class="px-5 pb-5 pt-3 border-t border-stone-100 dark:border-stone-800/80 space-y-4">
+                  <div>
+                    <div class="flex items-center gap-2 text-xs font-medium text-stone-600 dark:text-amber-300/80 mb-2">
+                      <i class="fa-solid fa-layer-group text-[#8B5CF6] text-xs" aria-hidden="true"></i>
+                      <span data-i18n-es>{projLocaleEs.sectionUI.card.stackLabel}</span>
+                      <span data-i18n-en>{projLocaleEn.sectionUI.card.stackLabel}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      {project.stack.map((tech) => (
+                        <TechBadge name={tech} size="sm" />
+                      ))}
+                    </div>
+                  </div>
+
+                  <!-- Botones inferiores: Detalles, Repo y Demo -->
+                  <div class="flex flex-wrap items-center justify-between gap-2.5 pt-0.5">
+                    <button
+                      type="button"
+                      data-open-project-modal={project.id}
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/35 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      <i class="fa-solid fa-circle-info text-sm" aria-hidden="true"></i>
+                      <span data-i18n-es>{projLocaleEs.sectionUI.card.detailsButton}</span>
+                      <span data-i18n-en>{projLocaleEn.sectionUI.card.detailsButton}</span>
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-stop-card-click
+                          class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl border border-stone-300 dark:border-amber-500/30 bg-white dark:bg-stone-950 text-stone-800 dark:text-amber-200 hover:border-stone-500 dark:hover:border-amber-400 text-xs sm:text-sm font-semibold transition-colors"
+                        >
+                          <i class="fa-brands fa-github text-[#24292E] dark:text-[#F3F4F6] text-sm" aria-hidden="true"></i>
+                          <span data-i18n-es>{projLocaleEs.sectionUI.card.repoButton}</span>
+                          <span data-i18n-en>{projLocaleEn.sectionUI.card.repoButton}</span>
+                        </a>
+                      )}
+
+                      {canOpenDemo ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-stop-card-click
+                          class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-amber-500 hover:bg-amber-600 dark:bg-amber-400 dark:hover:bg-amber-300 text-stone-950 text-xs sm:text-sm font-bold transition-colors shadow-xs"
+                        >
+                          <i class="fa-solid fa-arrow-up-right-from-square text-xs sm:text-sm" aria-hidden="true"></i>
+                          <span data-i18n-es>{projLocaleEs.sectionUI.card.demoButton}</span>
+                          <span data-i18n-en>{projLocaleEn.sectionUI.card.demoButton}</span>
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled
+                          aria-disabled="true"
+                          data-stop-card-click
+                          title={projLocaleEs.sectionUI.card.demoDisabledTitle}
+                          class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800/70 text-stone-400 dark:text-stone-500 text-xs sm:text-sm font-semibold opacity-60 cursor-not-allowed"
+                        >
+                          <i class="fa-solid fa-lock text-xs sm:text-sm" aria-hidden="true"></i>
+                          <span data-i18n-es>{projLocaleEs.sectionUI.card.demoButton}</span>
+                          <span data-i18n-en>{projLocaleEn.sectionUI.card.demoButton}</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </>
+    )}
+  </div>
+
+  <!-- Modal del proyecto -->
+  <ProjectModal />
+</SectionLayout>
+
+<script>
+  function setupProjectsFiltering() {
+    const root = document.getElementById('projects-section-content');
+    if (!root || root.dataset.projBound === '1') return;
+    root.dataset.projBound = '1';
+
+    root.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+
+      if (target.closest('[data-stop-card-click]')) {
+        e.stopPropagation();
+        return;
+      }
+
+      const btn = target.closest('[data-proj-filter]') as HTMLElement | null;
+      if (!btn) return;
+      const cat = btn.getAttribute('data-proj-filter');
+
+      root.querySelectorAll('[data-proj-filter]').forEach((b) => {
+        b.className =
+          'whitespace-nowrap shrink-0 font-medium rounded-lg transition-all duration-150 cursor-pointer px-4 py-2.5 text-sm proj-tab-btn text-stone-600 hover:text-stone-950 dark:text-amber-200/80 dark:hover:text-amber-300 hover:bg-stone-100/60 dark:hover:bg-stone-800/60';
+      });
+      btn.className =
+        'whitespace-nowrap shrink-0 rounded-lg transition-all duration-150 cursor-pointer px-4 py-2.5 text-sm proj-tab-btn bg-white text-stone-900 shadow-xs dark:bg-amber-400 dark:text-stone-950 font-bold';
+
+      root.querySelectorAll('[data-proj-card]').forEach((card) => {
+        const cardCat = card.getAttribute('data-category');
+        if (cat === 'all' || cardCat === cat) {
+          (card as HTMLElement).classList.remove('hidden');
+        } else {
+          (card as HTMLElement).classList.add('hidden');
+        }
+      });
+    });
+  }
+
+  setupProjectsFiltering();
+  document.addEventListener('astro:page-load', setupProjectsFiltering);
+</script>

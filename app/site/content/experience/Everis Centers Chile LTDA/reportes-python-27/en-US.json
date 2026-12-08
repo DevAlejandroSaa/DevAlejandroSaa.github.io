@@ -1,0 +1,54 @@
+{
+  "id": "internship-p1-linux-automation",
+  "periodId": "2020-2021",
+  "order": 1,
+  "tabLabel": "Reports & Python 2.7",
+  "title": "Daily Report Generation & Email Dispatch Automation",
+  "roleContext": "Internship · Linux Automation",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Details",
+      "kind": "details",
+      "title": "Project Details",
+      "summary": "Automate daily report generation by consolidating the workflow into a single script and automate email distribution within server version constraints.",
+      "bullets": [
+        "Automated daily report generation by consolidating into a single script a process that previously depended on two separate scripts.",
+        "Developed a Python 2.7 script to automate email distribution of generated reports."
+      ]
+    },
+    {
+      "id": "blockers",
+      "label": "Constraints & Solutions",
+      "kind": "blockers",
+      "title": "Server Constraints & Applied Solution",
+      "bullets": [
+        "Corporate server environment constraints restricted the available runtime to Python 2.7.",
+        "Targeted Python 2.7 specifically to comply with runtime constraints and run reliably on the corporate server.",
+        "Merged two separate scripts into a unified daily reporting pipeline."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements & Metrics",
+      "kind": "achievements",
+      "title": "Outcomes",
+      "metrics": [
+        { "label": "Consolidation", "value": "2 ➔ 1", "context": "Two scripts merged into one" },
+        { "label": "Email Delivery", "value": "Python 2.7", "context": "Due to server constraints" },
+        { "label": "Environment", "value": "Linux", "context": "Corporate server" }
+      ],
+      "bullets": [
+        "Streamlined a two-script workflow into one unified script for daily report generation.",
+        "Automated report email delivery in Python 2.7 compliant with server constraints."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Technology Stack",
+      "technologies": ["Python 2.7", "Linux", "Bash Scripting"]
+    }
+  ]
+}

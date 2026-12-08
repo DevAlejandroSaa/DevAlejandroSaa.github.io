@@ -1,0 +1,15 @@
+{
+  "id": "maven",
+  "name": "Maven & Java EE",
+  "category": "backend",
+  "categoryLabel": "Build Tool & Enterprise Platform",
+  "icon": "fa-solid fa-feather-pointed",
+  "iconColor": "#C71A36",
+  "complements": [
+    "Maven",
+    "JBoss 6/7",
+    "Java EE",
+    "JSP",
+    "Servlets"
+  ]
+}

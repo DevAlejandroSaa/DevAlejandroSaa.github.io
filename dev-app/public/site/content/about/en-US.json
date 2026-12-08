@@ -1,0 +1,16 @@
+{
+  "kicker": "About Me",
+  "role": "Fullstack Java Developer | Spring Boot",
+  "location": "Temuco, Chile · Available for relocation",
+  "bio": "Fullstack Developer focused on Java and Spring Boot, with more than two years of experience in REST API development, microservices, and migrations from JBoss 6/7, frontend with Angular, Vue, and React. I distinguish myself by developing high-quality solutions, quickly identifying the causes of problems, and applying effective solutions that yield concrete results.",
+  "highlights": [
+    { "value": "2+ years", "label": "Years Experience" },
+    { "value": "Spring Boot", "label": "Backend Specialty" },
+    { "value": "100%", "label": "Quality Craftsmanship" }
+  ],
+  "avatar": {
+    "alt": "Alejandro Saa - Fullstack Java Developer | Spring Boot",
+    "caption": "Spring Boot & Microservices",
+    "cityTag": "Temuco, CL"
+  }
+}

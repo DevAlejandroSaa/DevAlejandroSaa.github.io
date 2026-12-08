@@ -1,0 +1,11 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "category": "frontend",
+  "categoryLabel": "Frontend Language",
+  "icon": "fa-brands fa-js",
+  "iconColor": "#F7DF1E",
+  "versions": [
+    "ES6"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "resilience-config",
+  "name": "Resiliencia, Idempotencia & Config",
+  "category": "architecture-testing",
+  "categoryLabel": "Confiabilidad & Configuración por Ambientes",
+  "icon": "fa-solid fa-sliders",
+  "iconColor": "#0EA5E9",
+  "complements": [
+    "Idempotencia en APIs",
+    "Spring Profiles",
+    "application.yml / .properties",
+    "Manejo de excepciones",
+    "DTOs & Validaciones",
+    "Variables de entorno"
+  ]
+}

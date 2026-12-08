@@ -1,0 +1,41 @@
+{
+  "id": "everis-p3-telecom-migration",
+  "periodId": "2021-2022",
+  "order": 3,
+  "tabLabel": "Phone Lookup App",
+  "title": "Migration of Phone Number Information Lookup Application",
+  "roleContext": "Fullstack · Telecom Migration",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Details",
+      "kind": "details",
+      "title": "Migration Details",
+      "summary": "Migrate an application dedicated to querying telephone number records, including mobile network type, owner, and technical line attributes.",
+      "bullets": [
+        "Contributed to migrating the corporate application dedicated to telephone number lookups.",
+        "Handled data processing involving line ownership, mobile network types, and technical line specifications.",
+        "Transitioned existing lookup functionality to the target environment while preserving service continuity."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements & Metrics",
+      "kind": "achievements",
+      "title": "Outcomes",
+      "metrics": [
+        { "label": "Scope", "value": "Migration", "context": "Mobile network & owner lookup" }
+      ],
+      "bullets": [
+        "Completed migration while maintaining telephone lookup capabilities across network type, ownership, and line attributes."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Technology Stack",
+      "technologies": ["Java", "Spring Boot", "Angular", "REST APIs"]
+    }
+  ]
+}

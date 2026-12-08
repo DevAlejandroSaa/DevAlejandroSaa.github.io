@@ -1,0 +1,12 @@
+{
+  "id": "edu-analista-java",
+  "category": "diplomas-certifications",
+  "degree": "Analista Desarrollador de Aplicaciones de Software",
+  "institution": "SENCE, Futuro K-Paz y Universidad de Yale",
+  "location": "",
+  "period": "Septiembre 2018 - Marzo 2019",
+  "status": "Formación teórico-práctica en programación orientada a objetos con Java.",
+  "badge": "Diplomados & Certificaciones",
+  "icon": "fa-brands fa-java",
+  "iconColor": "text-[#E11D48]"
+}

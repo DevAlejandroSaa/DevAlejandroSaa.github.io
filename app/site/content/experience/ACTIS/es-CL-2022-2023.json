@@ -1,0 +1,12 @@
+{
+  "id": "exp-actis",
+  "periodId": "2022-2023",
+  "periodLabel": "Septiembre 2022 – Diciembre 2023",
+  "companyName": "ACTIS",
+  "role": "Desarrollador Fullstack",
+  "location": "Santiago, Chile – Remoto",
+  "cardSummary": "Microservicio SII en Java y Spring Boot (entrega en 1 mes vs 6, +60 tickets), 2 migraciones desde JBoss hacia Cloud con Angular y Vue, y recuperación en <2 semanas de una API crítica con 3 meses de atraso.",
+  "mainLabor": "Desarrollo de un microservicio para el proceso de devolución de impuestos del SII con Java 11, Spring Boot y OpenFeign, resolviendo más de 60 tickets y completando en 1 mes una entrega planificada para 6 meses, desplegada en producción. Participación en 2 migraciones desde JBoss 6/7 hacia Spring Boot y entornos Cloud, desempeñando labores fullstack con Angular y Vue.",
+  "mainAchievement": "Recuperación de un proyecto en Spring Boot y Angular que presentaba 3 meses de retraso y riesgo de cancelación; tras diagnosticar y exponer la deuda técnica, el servicio quedó operativo en menos de 2 semanas incorporando 2 bases de datos PostgreSQL, inyección de dependencias, Screaming Architecture y configuración por ambientes.",
+  "mainStack": ["Java", "Spring Boot", "OpenFeign", "PostgreSQL", "Angular", "Vue"]
+}

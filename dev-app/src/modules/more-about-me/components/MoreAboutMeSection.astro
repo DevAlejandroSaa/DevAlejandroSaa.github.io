@@ -1,0 +1,240 @@
+---
+import SectionLayout from '@layouts/SectionLayout.astro';
+import { MORE_ABOUT_ME_LOCALE } from '@core/locales/more-about-me';
+import { SITE_LOCALE } from '@core/locales/site';
+
+const moreEs = MORE_ABOUT_ME_LOCALE['es-CL'];
+const moreEn = MORE_ABOUT_ME_LOCALE['en-US'];
+const siteEs = SITE_LOCALE['es-CL'];
+const siteEn = SITE_LOCALE['en-US'];
+
+const itemsEs = moreEs.items;
+const itemsEn = moreEn.items;
+
+const tabs = moreEs.sectionUI.tabs.map((tab, idx) => ({
+  id: tab.id,
+  es: tab.label,
+  en: moreEn.sectionUI.tabs[idx]?.label ?? tab.label,
+}));
+
+function getCategoryIcon(cat: string) {
+  switch (cat) {
+    case 'learning':
+      return 'fa-solid fa-graduation-cap text-[#0284C7]';
+    case 'problem-solving':
+      return 'fa-solid fa-brain text-[#8B5CF6]';
+    case 'philosophy':
+      return 'fa-solid fa-users-gear text-[#F59E0B]';
+    case 'collaboration':
+      return 'fa-solid fa-handshake-angle text-[#10B981]';
+    case 'ai-rag':
+      return 'fa-solid fa-microchip text-[#A855F7]';
+    default:
+      return 'fa-solid fa-circle-info text-amber-500';
+  }
+}
+
+function splitMoreParagraphs(text: string): string[] {
+  return text
+    .split(/\n\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+---
+
+<SectionLayout
+  id="mas-sobre-mi"
+  sectionKey="moreAboutMe"
+  kicker={siteEs.sections.moreAboutMe.kicker}
+  kickerEn={siteEn.sections.moreAboutMe.kicker}
+  title={siteEs.sections.moreAboutMe.title}
+  titleEn={siteEn.sections.moreAboutMe.title}
+>
+  <div id="more-about-section-content">
+    <!-- Tabs -->
+    <div class="mb-6 sm:mb-7 flex flex-wrap items-center justify-between gap-4">
+      <div
+        id="more-about-tabs-list"
+        role="tablist"
+        aria-label={moreEs.sectionUI.filterAriaLabel}
+        class="inline-flex flex-wrap items-center p-1.5 rounded-xl bg-stone-200/80 dark:bg-stone-900 border border-stone-300/80 dark:border-amber-500/20 gap-1.5"
+      >
+        {tabs.map((tab, idx) => (
+          <button
+            type="button"
+            data-more-filter={tab.id}
+            class={`whitespace-nowrap shrink-0 rounded-lg transition-all duration-150 cursor-pointer px-4 py-2 text-sm more-tab-btn ${
+              idx === 0
+                ? 'bg-white text-stone-900 shadow-xs dark:bg-amber-400 dark:text-stone-950 font-bold'
+                : 'font-medium text-stone-600 hover:text-stone-950 dark:text-stone-300 dark:hover:text-amber-300 hover:bg-stone-100/60 dark:hover:bg-stone-800/60'
+            }`}
+          >
+            <span data-i18n-es>{tab.es}</span>
+            <span data-i18n-en>{tab.en}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Featured Monograph Cards -->
+    <div id="more-about-cards-container" class="rounded-2xl border border-stone-200/90 dark:border-amber-500/20 bg-white/95 dark:bg-stone-900/95 px-6 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8 shadow-xs lg:grid lg:grid-cols-1">
+      {itemsEs.map((item, idx) => {
+        const itemEn = itemsEn[idx] ?? item;
+        const paragraphsEs = splitMoreParagraphs(item.description);
+        const paragraphsEn = splitMoreParagraphs(itemEn.description);
+        return (
+          <div
+            data-more-view={item.category}
+            aria-hidden={idx !== 0 ? 'true' : 'false'}
+            class={`w-full lg:h-full more-card-view lg:col-start-1 lg:row-start-1 ${
+              idx === 0
+                ? 'lg:z-10'
+                : 'hidden lg:block lg:invisible lg:pointer-events-none lg:opacity-0 lg:z-0'
+            }`}
+          >
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-stretch lg:h-full">
+              <!-- Columna Texto -->
+              <div class="lg:col-span-7 flex flex-col justify-start gap-6 min-w-0">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-xl bg-stone-100 dark:bg-stone-950 border border-stone-200 dark:border-amber-500/25 flex items-center justify-center shrink-0 shadow-2xs">
+                    <i class={`${getCategoryIcon(item.category)} text-xl`} aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="text-xl sm:text-2xl font-bold text-stone-900 dark:text-amber-200 font-heading leading-tight">
+                      <span data-i18n-es>{item.title}</span>
+                      <span data-i18n-en>{itemEn.title}</span>
+                    </h3>
+                    <p class="text-sm sm:text-[15px] font-medium text-stone-500 dark:text-stone-400 mt-1 leading-snug">
+                      <span data-i18n-es>{item.subtitle}</span>
+                      <span data-i18n-en>{itemEn.subtitle}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div data-i18n-es class="space-y-4">
+                  {paragraphsEs.map((paragraph, pIdx) => (
+                    <p
+                      class={
+                        pIdx === 0
+                          ? 'text-[15px] sm:text-[16px] font-medium text-stone-900 dark:text-stone-50 leading-relaxed border-l-2 border-amber-500/70 dark:border-amber-400/60 pl-4'
+                          : 'text-[14.5px] sm:text-[15px] text-stone-600 dark:text-stone-300 leading-relaxed pl-4'
+                      }
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                  {item.bulletPoints && item.bulletPoints.length > 0 && (
+                    <ul class="pt-4 mt-4 border-t border-stone-200/75 dark:border-stone-800/80 space-y-2.5 pl-1">
+                      {item.bulletPoints.map((point) => (
+                        <li class="flex items-start gap-2.5 text-[14px] sm:text-[14.5px] text-stone-700 dark:text-stone-200 leading-relaxed">
+                          <i class="fa-solid fa-check text-amber-600 dark:text-amber-400 text-xs mt-1.5 shrink-0" aria-hidden="true"></i>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                <div data-i18n-en class="space-y-4">
+                  {paragraphsEn.map((paragraph, pIdx) => (
+                    <p
+                      class={
+                        pIdx === 0
+                          ? 'text-[15px] sm:text-[16px] font-medium text-stone-900 dark:text-stone-50 leading-relaxed border-l-2 border-amber-500/70 dark:border-amber-400/60 pl-4'
+                          : 'text-[14.5px] sm:text-[15px] text-stone-600 dark:text-stone-300 leading-relaxed pl-4'
+                      }
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                  {itemEn.bulletPoints && itemEn.bulletPoints.length > 0 && (
+                    <ul class="pt-4 mt-4 border-t border-stone-200/75 dark:border-stone-800/80 space-y-2.5 pl-1">
+                      {itemEn.bulletPoints.map((point) => (
+                        <li class="flex items-start gap-2.5 text-[14px] sm:text-[14.5px] text-stone-700 dark:text-stone-200 leading-relaxed">
+                          <i class="fa-solid fa-check text-amber-600 dark:text-amber-400 text-xs mt-1.5 shrink-0" aria-hidden="true"></i>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+
+              <!-- Columna Imagen Representativa -->
+              <div class="lg:col-span-5 flex flex-col lg:h-full min-w-0">
+                <div class="relative flex-1 min-h-[270px] sm:min-h-[340px] lg:min-h-[450px] rounded-2xl overflow-hidden border border-stone-200/80 dark:border-stone-800 bg-stone-100 dark:bg-stone-950 shadow-md">
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt || item.title}
+                    referrerpolicy="no-referrer"
+                    loading="eager"
+                    decoding="async"
+                    class="w-full h-full object-cover hover:scale-103 transition-transform duration-500"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</SectionLayout>
+
+<script>
+  const preloadedMoreImages = new Set<string>();
+
+  function preloadMoreAboutImages(root: HTMLElement) {
+    root.querySelectorAll<HTMLImageElement>('.more-card-view img[src]').forEach((imgEl) => {
+      const src = imgEl.getAttribute('src');
+      if (!src || preloadedMoreImages.has(src)) return;
+      preloadedMoreImages.add(src);
+      if (!document.head.querySelector(`link[rel="preload"][as="image"][href="${src}"]`)) {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = src;
+        document.head.appendChild(link);
+      }
+      const preloader = new Image();
+      preloader.decoding = 'async';
+      preloader.src = src;
+    });
+  }
+
+  function setupMoreAboutMe() {
+    const root = document.getElementById('more-about-section-content');
+    if (!root) return;
+    preloadMoreAboutImages(root);
+    if (root.dataset.moreBound === '1') return;
+    root.dataset.moreBound = '1';
+
+    root.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('[data-more-filter]') as HTMLElement | null;
+      if (!btn) return;
+      const cat = btn.getAttribute('data-more-filter');
+
+      root.querySelectorAll('[data-more-filter]').forEach((b) => {
+        b.className =
+          'whitespace-nowrap shrink-0 font-medium rounded-lg transition-all duration-150 cursor-pointer px-4 py-2 text-sm more-tab-btn text-stone-600 hover:text-stone-950 dark:text-stone-300 dark:hover:text-amber-300 hover:bg-stone-100/60 dark:hover:bg-stone-800/60';
+      });
+      btn.className =
+        'whitespace-nowrap shrink-0 rounded-lg transition-all duration-150 cursor-pointer px-4 py-2 text-sm more-tab-btn bg-white text-stone-900 shadow-xs dark:bg-amber-400 dark:text-stone-950 font-bold';
+
+      root.querySelectorAll('.more-card-view').forEach((v) => {
+        const vCat = v.getAttribute('data-more-view');
+        if (vCat === cat) {
+          v.setAttribute('aria-hidden', 'false');
+          v.classList.remove('hidden', 'lg:block', 'lg:invisible', 'lg:pointer-events-none', 'lg:opacity-0', 'lg:z-0');
+          v.classList.add('lg:z-10');
+        } else {
+          v.setAttribute('aria-hidden', 'true');
+          v.classList.remove('lg:z-10');
+          v.classList.add('hidden', 'lg:block', 'lg:invisible', 'lg:pointer-events-none', 'lg:opacity-0', 'lg:z-0');
+        }
+      });
+    });
+  }
+
+  setupMoreAboutMe();
+  document.addEventListener('astro:page-load', setupMoreAboutMe);
+</script>

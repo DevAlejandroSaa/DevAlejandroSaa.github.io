@@ -1,0 +1,53 @@
+{
+  "sectionUI": {
+    "filterAriaLabel": "Filter projects by category",
+    "allTabLabel": "All",
+    "categoryLabels": {
+      "fullstack": "Fullstack",
+      "microservicios": "Microservices",
+      "microservices": "Microservices",
+      "api-rest": "REST APIs",
+      "saas": "SaaS",
+      "ia-rag": "AI & RAG"
+    },
+    "emptyState": {
+      "title": "No projects published",
+      "description": "There are currently no projects registered in this section."
+    },
+    "card": {
+      "inDevelopmentRibbon": "In development",
+      "stackLabel": "Core Stack",
+      "detailsButton": "Details",
+      "repoButton": "Repo",
+      "demoButton": "Demo",
+      "demoDisabledTitle": "Demo unavailable while project is in development"
+    }
+  },
+  "modalUI": {
+    "defaultTitle": "Project Details",
+    "defaultDescription": "Overview, technical breakdown, and full stack",
+    "closeAriaLabel": "Close modal",
+    "navTitle": "Project Views",
+    "tabs": {
+      "details": "Details",
+      "technical": "Technical Breakdown",
+      "stack": "Stack"
+    },
+    "fullDescriptionTitle": "Project Description",
+    "technicalParagraphsTitle": "Architecture & Technical Decisions",
+    "diagramsTitle": "Architecture & Flow Diagrams",
+    "stackSectionsTitle": "Complete Project Stack",
+    "allStackSectionsLabel": "All",
+    "multimediaTitle": "Images, Schemas & Multimedia",
+    "mediaTypeLabels": {
+      "image": "Image",
+      "diagram": "Diagram",
+      "schema": "Schema",
+      "video": "Video"
+    },
+    "linksTitle": "Project Links",
+    "repoButton": "Open Repository",
+    "demoButton": "View Live Demo",
+    "demoUnavailable": "Demo unavailable (in development)"
+  }
+}

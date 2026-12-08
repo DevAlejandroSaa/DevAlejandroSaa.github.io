@@ -1,0 +1,8 @@
+{
+  "id": "mongodb",
+  "name": "MongoDB",
+  "category": "databases",
+  "categoryLabel": "Document NoSQL Database",
+  "icon": "fa-solid fa-cubes-stacked",
+  "iconColor": "#47A248"
+}

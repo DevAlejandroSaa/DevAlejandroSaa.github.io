@@ -1,0 +1,26 @@
+{
+  "urls": {
+    "linkedin": "https://www.linkedin.com/in/alejandro-saa-1228b8177/",
+    "github": "https://github.com/DevAlejandroSaa",
+    "contactApiBaseUrl": "https://portfolio-contact-api-gy64.onrender.com",
+    "contactApiEndpoint": "/api/contact"
+  },
+  "media": {
+    "avatarImage": "/assets/images/profile-avatar.jpg",
+    "companyLogos": {
+      "actis": "/assets/images/companies/actis.svg",
+      "everis": "/assets/images/companies/everis.svg",
+      "ntt": "/assets/images/companies/everis.svg"
+    }
+  },
+  "cv": {
+    "es-CL": {
+      "filePath": "/cv/es-CL/",
+      "fileName": "CV_Alejandro_Saa_FullStack_Java_Spring_Boot.pdf"
+    },
+    "en-US": {
+      "filePath": "/cv/en-US/",
+      "fileName": "CV_Alejandro_Saa_FullStack_Java_Spring_Boot.pdf"
+    }
+  }
+}

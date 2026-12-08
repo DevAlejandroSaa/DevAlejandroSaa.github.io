@@ -1,0 +1,30 @@
+{
+  "sectionUI": {
+    "filterAriaLabel": "Filter experience by time period",
+    "allPeriodsLabel": "All Periods",
+    "card": {
+      "roleLabel": "Role",
+      "mainLaborLabel": "Summary",
+      "mainAchievementLabel": "Key Achievement",
+      "mainStackLabel": "Core Stack",
+      "projectSingular": "project",
+      "projectPlural": "projects",
+      "viewDetails": "View details"
+    }
+  },
+  "modalUI": {
+    "defaultTitle": "Experience Breakdown",
+    "defaultSubtitle": "Select a project to explore its sections",
+    "closeAriaLabel": "Close modal",
+    "projectsNavTitle": "Projects",
+    "selectProjectHint": "Selecting a project expands its sections underneath.",
+    "emptySectionsTitle": "This project has no configured sections yet.",
+    "projectSingular": "project",
+    "projectPlural": "projects",
+    "objectiveTitle": "Objective",
+    "activitiesTitle": "Activities",
+    "achievementsTitle": "Achievements & Metrics",
+    "stackTitle": "Technology Stack",
+    "multimediaTitle": "Images, Schemas & Multimedia"
+  }
+}

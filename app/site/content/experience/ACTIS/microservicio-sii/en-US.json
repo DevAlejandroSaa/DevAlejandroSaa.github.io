@@ -1,0 +1,97 @@
+{
+  "id": "actis-p1-sii",
+  "periodId": "2022-2023",
+  "order": 1,
+  "tabLabel": "SII Microservice",
+  "title": "Chilean Tax Agency (SII) Tax Refund Microservice",
+  "roleContext": "Backend · Java 11 & Spring Boot",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Details",
+      "kind": "details",
+      "title": "Project Details",
+      "summary": "Develop a microservice responsible for processing tax refund data, enforcing applicable business rules, and generating reports consumed by a downstream system.",
+      "bullets": [
+        "Engineered the microservice using Java 11 and Spring Boot.",
+        "Integrated two internal APIs via OpenFeign: one service to retrieve applicable refund rules and another for beneficiary information and amounts.",
+        "Implemented core business logic to process incoming records and execute monetary calculations.",
+        "Implemented structured report generation for downstream system consumption.",
+        "Participated in the production deployment and rollout of the microservice."
+      ]
+    },
+    {
+      "id": "blockers",
+      "label": "Problems & Blockers",
+      "kind": "blockers",
+      "title": "Constraints, Workload & Critical Risks",
+      "bullets": [
+        "Operated without a standalone database, sourcing all required data from two separate internal APIs.",
+        "Risk of monetary rounding inaccuracies if handled with standard floating-point primitives (float/double).",
+        "Sudden absence of a teammate due to an accident, leaving an accumulated backlog of 60+ pending client tickets."
+      ],
+      "callout": {
+        "title": "Context regarding the 60+ resolved tickets",
+        "description": "Beyond developing new functionality, I assumed the pending backlog of the absent teammate. Absorbing that additional operational workload and prioritizing backlog closure enabled delivery in 1 month rather than the 6 months originally scheduled.",
+        "tone": "amber"
+      }
+    },
+    {
+      "id": "solutions",
+      "label": "Solutions",
+      "kind": "solutions",
+      "title": "Technical Solutions Applied",
+      "bullets": [
+        "Applied BigDecimal across all financial arithmetic operations (safely handling zero values via BigDecimal.ZERO) to prevent floating-point inaccuracies.",
+        "Integrated both internal APIs cleanly through declarative OpenFeign clients.",
+        "Systematically analyzed, patched, and internally tested fixes prior to release to resolve 60+ client-reported tickets."
+      ],
+      "diagrams": [
+        {
+          "title": "Integration & Reporting Flow (Stateless)",
+          "nodes": [
+            "Refund Rules API",
+            "OpenFeign",
+            "SII Microservice (Java 11 / BigDecimal)",
+            "Beneficiaries & Amounts API",
+            "Downstream Project Reports"
+          ],
+          "caption": "Stateless integration combining internal APIs and deterministic financial precision for downstream reporting."
+        }
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements & Metrics",
+      "kind": "achievements",
+      "title": "Key Achievements & Metrics",
+      "metrics": [
+        { "label": "Delivery Time", "value": "1 mo vs 6", "context": "Completed in 1 month out of 6 planned" },
+        { "label": "Tickets Resolved", "value": "60+ tickets", "context": "Project tickets and assumed backlog" },
+        { "label": "Deployment", "value": "Production", "context": "Deployed and operational" }
+      ],
+      "bullets": [
+        "Resolved over 60 client-reported tickets and change requests.",
+        "Completed delivery in 1 month against an initial 6-month schedule.",
+        "Successfully deployed and launched in production.",
+        "Ensured financial calculation accuracy with BigDecimal and integrated two internal APIs via OpenFeign."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Technology Stack",
+      "stackGroups": [
+        {
+          "section": "Backend & Integration",
+          "technologies": ["Java 11", "Spring Boot", "OpenFeign", "Internal REST APIs", "BigDecimal"]
+        },
+        {
+          "section": "Quality & Output",
+          "technologies": ["Internal Testing", "Reporting"]
+        }
+      ]
+    }
+  ]
+}

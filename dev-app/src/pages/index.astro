@@ -1,14 +1,33 @@
 ---
-import Layout from "../layouts/layout.astro";
-import About from "../sections/about.astro";
-import Stack from "../sections/stack.astro";
-import Projects from "../sections/projects.astro";
-import Contact from "../sections/contact.astro";
+import MainLayout from '@layouts/MainLayout.astro';
+import AboutSection from '@modules/about/components/AboutSection.astro';
+import ExperienceSection from '@modules/experience/components/ExperienceSection.astro';
+import EducationSection from '@modules/education/components/EducationSection.astro';
+import ProjectsSection from '@modules/projects/components/ProjectsSection.astro';
+import StackSection from '@modules/stack/components/StackSection.astro';
+import MoreAboutMeSection from '@modules/more-about-me/components/MoreAboutMeSection.astro';
+import ContactSection from '@modules/contact/components/ContactSection.astro';
 ---
 
-<Layout>
-	<About />
-	<Projects />
-	<Stack />
-	<Contact />
-</Layout>
+<MainLayout>
+  <!-- 1. Acerca de mí -->
+  <AboutSection />
+
+  <!-- 2. Experiencia Laboral -->
+  <ExperienceSection />
+
+  <!-- 3. Educación -->
+  <EducationSection />
+
+  <!-- 4. Proyectos -->
+  <ProjectsSection />
+
+  <!-- 5. Stack -->
+  <StackSection />
+
+  <!-- 6. Más sobre mí -->
+  <MoreAboutMeSection />
+
+  <!-- 7. Contacto -->
+  <ContactSection />
+</MainLayout>

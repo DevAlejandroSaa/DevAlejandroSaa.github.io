@@ -1,0 +1,413 @@
+---
+import SectionLayout from '@layouts/SectionLayout.astro';
+import { SITE_CONFIG, SITE_LOCALE } from '@core/locales/site';
+import { CONTACT_LOCALE } from '@core/locales/contact';
+
+const contactEs = CONTACT_LOCALE['es-CL'];
+const contactEn = CONTACT_LOCALE['en-US'];
+const siteEs = SITE_LOCALE['es-CL'];
+const siteEn = SITE_LOCALE['en-US'];
+---
+
+<SectionLayout
+  id="contacto"
+  sectionKey="contact"
+  kicker={siteEs.sections.contact.kicker}
+  kickerEn={siteEn.sections.contact.kicker}
+  title={siteEs.sections.contact.title}
+  titleEn={siteEn.sections.contact.title}
+>
+  <div id="contact-section-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+    <!-- Columna Izquierda: Información Directa con mismo largo vertical -->
+    <div class="lg:col-span-5 flex flex-col">
+      <div class="h-full flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-white/95 dark:bg-stone-900/95 border border-stone-200/90 dark:border-amber-500/20 shadow-xs space-y-6">
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-stone-900 dark:text-amber-300 font-heading">
+              <span data-contact-info-title-es data-i18n-es>{contactEs.infoCard.title}</span>
+              <span data-contact-info-title-en data-i18n-en>{contactEn.infoCard.title}</span>
+            </h3>
+            <p class="text-sm sm:text-[15px] text-stone-600 dark:text-stone-200 mt-2.5 leading-relaxed">
+              <span data-contact-info-desc-es data-i18n-es>{contactEs.infoCard.description}</span>
+              <span data-contact-info-desc-en data-i18n-en>{contactEn.infoCard.description}</span>
+            </p>
+          </div>
+
+          <!-- Tarjeta de disponibilidad y modalidad -->
+          <div class="p-4 sm:p-5 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 space-y-2.5">
+            <div class="flex items-center gap-2.5 text-sm font-semibold text-stone-900 dark:text-amber-300">
+              <i class="fa-solid fa-briefcase text-[#3B82F6] text-base" aria-hidden="true"></i>
+              <span data-contact-direct-title-es data-i18n-es>{contactEs.infoCard.directChannelTitle}</span>
+              <span data-contact-direct-title-en data-i18n-en>{contactEn.infoCard.directChannelTitle}</span>
+            </div>
+            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              <span data-contact-direct-desc-es data-i18n-es>{contactEs.infoCard.directChannelDescription}</span>
+              <span data-contact-direct-desc-en data-i18n-en>{contactEn.infoCard.directChannelDescription}</span>
+            </p>
+          </div>
+
+          <!-- Tiempo de respuesta -->
+          <div class="space-y-3.5">
+            <div class="flex items-center gap-3 text-sm text-stone-700 dark:text-stone-200">
+              <i class="fa-solid fa-clock-rotate-left text-[#F59E0B] text-lg shrink-0" aria-hidden="true"></i>
+              <span data-contact-response-es data-i18n-es>{contactEs.infoCard.responseTime}</span>
+              <span data-contact-response-en data-i18n-en>{contactEn.infoCard.responseTime}</span>
+            </div>
+
+            <!-- Aviso de privacidad -->
+            <div class="flex items-center gap-3 text-sm text-stone-700 dark:text-stone-200">
+              <i class="fa-solid fa-shield-halved text-[#10B981] text-lg shrink-0" aria-hidden="true"></i>
+              <span data-contact-privacy-es data-i18n-es>{contactEs.infoCard.privacyNotice}</span>
+              <span data-contact-privacy-en data-i18n-en>{contactEn.infoCard.privacyNotice}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enlaces directos a perfiles profesionales (anclados abajo) -->
+        <div class="pt-5 border-t border-stone-200 dark:border-stone-800 flex flex-wrap items-center gap-3">
+          <a
+            data-social-href="linkedin"
+            href={SITE_CONFIG.urls.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl border border-stone-300 dark:border-amber-500/30 text-sm font-semibold text-stone-800 dark:text-amber-300 hover:border-[#0A66C2] transition-colors"
+          >
+            <i class="fa-brands fa-linkedin text-[#0A66C2] text-lg" aria-hidden="true"></i>
+            <span data-site-linkedin-label-es data-i18n-es>{siteEs.social.linkedinLabel}</span>
+            <span data-site-linkedin-label-en data-i18n-en>{siteEn.social.linkedinLabel}</span>
+          </a>
+          <a
+            data-social-href="github"
+            href={SITE_CONFIG.urls.github}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl border border-stone-300 dark:border-amber-500/30 text-sm font-semibold text-stone-800 dark:text-amber-300 hover:border-stone-500 transition-colors"
+          >
+            <i class="fa-brands fa-github text-[#24292E] dark:text-[#F3F4F6] text-lg" aria-hidden="true"></i>
+            <span data-site-github-label-es data-i18n-es>{siteEs.social.githubLabel}</span>
+            <span data-site-github-label-en data-i18n-en>{siteEn.social.githubLabel}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna Derecha: Formulario de Contacto con mismo largo vertical -->
+    <div class="lg:col-span-7 flex flex-col">
+      <div class="h-full flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-white/95 dark:bg-stone-900/95 border border-stone-200/90 dark:border-amber-500/20 shadow-xs">
+        <!-- Estado Exitoso (Oculto inicialmente) -->
+        <div id="contact-success-view" class="hidden my-auto py-8 text-center space-y-4 animate-in fade-in duration-200">
+          <div class="w-16 h-16 rounded-full bg-green-100 dark:bg-amber-400/20 text-green-600 dark:text-amber-300 flex items-center justify-center mx-auto">
+            <i class="fa-solid fa-circle-check text-[#10B981] text-3xl" aria-hidden="true"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-stone-900 dark:text-amber-300 font-heading">
+            <span data-contact-success-title-es data-i18n-es>{contactEs.successView.title}</span>
+            <span data-contact-success-title-en data-i18n-en>{contactEn.successView.title}</span>
+          </h3>
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-200 max-w-md mx-auto">
+            <span data-contact-success-desc-es data-i18n-es>{contactEs.successView.description}</span>
+            <span data-contact-success-desc-en data-i18n-en>{contactEn.successView.description}</span>
+          </p>
+          <div class="pt-4">
+            <button
+              type="button"
+              id="contact-reset-btn"
+              class="px-5 py-2.5 text-sm font-semibold rounded-xl border border-stone-300 dark:border-amber-500/30 text-stone-700 dark:text-amber-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+            >
+              <span data-contact-success-reset-es data-i18n-es>{contactEs.successView.sendAnotherButton}</span>
+              <span data-contact-success-reset-en data-i18n-en>{contactEn.successView.sendAnotherButton}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <form
+          id="contact-form"
+          class="flex flex-col justify-between h-full space-y-5"
+          novalidate
+          data-api-base={SITE_CONFIG.urls.contactApiBaseUrl}
+          data-api-endpoint={SITE_CONFIG.urls.contactApiEndpoint}
+          data-messages-es={JSON.stringify(contactEs.messages)}
+          data-messages-en={JSON.stringify(contactEn.messages)}
+        >
+          <div class="space-y-5">
+            <!-- Mensaje de error general -->
+            <div id="contact-error-box" class="hidden p-3.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-sm text-red-700 dark:text-red-300 flex items-center gap-2.5">
+              <i class="fa-solid fa-triangle-exclamation text-[#EF4444] text-base shrink-0" aria-hidden="true"></i>
+              <span id="contact-error-text">{contactEs.messages.requiredFieldsError}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Nombre -->
+              <div class="space-y-1.5">
+                <label for="name" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-700 dark:text-amber-300/90">
+                  <span data-contact-name-label-es data-i18n-es>{contactEs.form.nameLabel}</span>
+                  <span data-contact-name-label-en data-i18n-en>{contactEn.form.nameLabel}</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder={contactEs.form.namePlaceholder}
+                  data-placeholder-es={contactEs.form.namePlaceholder}
+                  data-placeholder-en={contactEn.form.namePlaceholder}
+                  required
+                  class="w-full px-4 py-3 rounded-xl text-sm sm:text-[15px] border border-stone-300 dark:border-stone-700 bg-stone-50/50 dark:bg-stone-950 text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500 dark:focus:ring-amber-400 transition-all disabled:opacity-50"
+                />
+              </div>
+
+              <!-- Correo Electrónico -->
+              <div class="space-y-1.5">
+                <label for="email" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-700 dark:text-amber-300/90">
+                  <span data-contact-email-label-es data-i18n-es>{contactEs.form.emailLabel}</span>
+                  <span data-contact-email-label-en data-i18n-en>{contactEn.form.emailLabel}</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder={contactEs.form.emailPlaceholder}
+                  data-placeholder-es={contactEs.form.emailPlaceholder}
+                  data-placeholder-en={contactEn.form.emailPlaceholder}
+                  required
+                  class="w-full px-4 py-3 rounded-xl text-sm sm:text-[15px] border border-stone-300 dark:border-stone-700 bg-stone-50/50 dark:bg-stone-950 text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500 dark:focus:ring-amber-400 transition-all disabled:opacity-50"
+                />
+              </div>
+            </div>
+
+            <!-- Asunto -->
+            <div class="space-y-1.5">
+              <label for="subject" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-700 dark:text-amber-300/90">
+                <span data-contact-subject-label-es data-i18n-es>{contactEs.form.subjectLabel}</span>
+                <span data-contact-subject-label-en data-i18n-en>{contactEn.form.subjectLabel}</span>
+              </label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder={contactEs.form.subjectPlaceholder}
+                data-placeholder-es={contactEs.form.subjectPlaceholder}
+                data-placeholder-en={contactEn.form.subjectPlaceholder}
+                class="w-full px-4 py-3 rounded-xl text-sm sm:text-[15px] border border-stone-300 dark:border-stone-700 bg-stone-50/50 dark:bg-stone-950 text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500 dark:focus:ring-amber-400 transition-all disabled:opacity-50"
+              />
+            </div>
+
+            <!-- Mensaje -->
+            <div class="space-y-1.5">
+              <label for="message" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-700 dark:text-amber-300/90">
+                <span data-contact-message-label-es data-i18n-es>{contactEs.form.messageLabel}</span>
+                <span data-contact-message-label-en data-i18n-en>{contactEn.form.messageLabel}</span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder={contactEs.form.messagePlaceholder}
+                data-placeholder-es={contactEs.form.messagePlaceholder}
+                data-placeholder-en={contactEn.form.messagePlaceholder}
+                required
+                class="w-full px-4 py-3 rounded-xl text-sm sm:text-[15px] border border-stone-300 dark:border-stone-700 bg-stone-50/50 dark:bg-stone-950 text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-amber-500 dark:focus:ring-amber-400 transition-all resize-y disabled:opacity-50"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Botón de envío -->
+          <div class="pt-1">
+            <button
+              type="submit"
+              id="contact-submit-btn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[46px] rounded-xl bg-amber-500 hover:bg-amber-600 dark:bg-amber-400 dark:hover:bg-amber-300 text-stone-950 font-bold text-sm sm:text-base shadow-md transition-all duration-150 cursor-pointer disabled:opacity-50"
+            >
+              <span id="btn-idle" class="flex items-center gap-2.5">
+                <i class="fa-solid fa-paper-plane text-stone-950 text-sm" aria-hidden="true"></i>
+                <span data-contact-submit-es data-i18n-es>{contactEs.form.submitButton}</span>
+                <span data-contact-submit-en data-i18n-en>{contactEn.form.submitButton}</span>
+              </span>
+              <span id="btn-loading" class="hidden items-center gap-2.5">
+                <i class="fa-solid fa-spinner fa-spin text-stone-950 text-base" aria-hidden="true"></i>
+                <span data-contact-submitting-es data-i18n-es>{contactEs.form.submittingButton}</span>
+                <span data-contact-submitting-en data-i18n-en>{contactEn.form.submittingButton}</span>
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</SectionLayout>
+
+<script>
+  import { toast } from '@core/toast/toast.store';
+  import { API_CONFIG } from '@core/api';
+  import type { ContactSectionLocale } from '@core/locales/contact';
+
+  function syncContactPlaceholders(form: HTMLFormElement, locale: string) {
+    const isEs = locale !== 'en-US';
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-placeholder-es][data-placeholder-en]').forEach((field) => {
+      const next = isEs ? field.getAttribute('data-placeholder-es') : field.getAttribute('data-placeholder-en');
+      if (next !== null) {
+        field.placeholder = next;
+      }
+    });
+  }
+
+  function getContactMessages(form: HTMLFormElement, isEs: boolean): ContactSectionLocale['messages'] {
+    const raw = form.getAttribute(isEs ? 'data-messages-es' : 'data-messages-en');
+    if (raw) {
+      try {
+        return JSON.parse(raw) as ContactSectionLocale['messages'];
+      } catch {
+        // Fallback below
+      }
+    }
+    return isEs
+      ? {
+          requiredFieldsError: 'Por favor completa todos los campos requeridos (*).',
+          invalidEmailError: 'Ingresa un correo electrónico válido.',
+          toastSuccessMessage: 'Tu mensaje ha sido enviado correctamente y recibido por el servidor.',
+          toastSuccessTitle: '¡Mensaje Enviado!',
+          timeoutError: 'Tiempo de espera agotado al conectar con el servidor.',
+          networkError: 'Hubo un error de conexión al enviar el mensaje. Intenta nuevamente.',
+          toastErrorTitle: 'Error al Enviar',
+        }
+      : {
+          requiredFieldsError: 'Please complete all required fields (*).',
+          invalidEmailError: 'Please enter a valid email address.',
+          toastSuccessMessage: 'Your message has been sent successfully.',
+          toastSuccessTitle: 'Message Sent!',
+          timeoutError: 'Connection timeout with the server.',
+          networkError: 'Failed to send message. Please try again.',
+          toastErrorTitle: 'Sending Failed',
+        };
+  }
+
+  function setupContactForm() {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const successView = document.getElementById('contact-success-view');
+    const resetBtn = document.getElementById('contact-reset-btn');
+    const errorBox = document.getElementById('contact-error-box');
+    const errorText = document.getElementById('contact-error-text');
+    const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
+    const btnIdle = document.getElementById('btn-idle');
+    const btnLoading = document.getElementById('btn-loading');
+
+    if (!form) return;
+
+    const currentLocale = document.documentElement.getAttribute('data-locale') || 'es-CL';
+    syncContactPlaceholders(form, currentLocale);
+
+    window.addEventListener('portfolio:locale-change', (e: Event) => {
+      const nextLocale = (e as CustomEvent<string>).detail || 'es-CL';
+      syncContactPlaceholders(form, nextLocale);
+    });
+
+    function showError(msg: string) {
+      if (errorBox && errorText) {
+        errorText.textContent = msg;
+        errorBox.classList.remove('hidden');
+      }
+    }
+
+    function clearError() {
+      if (errorBox) {
+        errorBox.classList.add('hidden');
+      }
+    }
+
+    function setLoading(loading: boolean) {
+      if (submitBtn && btnIdle && btnLoading) {
+        submitBtn.disabled = loading;
+        if (loading) {
+          btnIdle.classList.add('hidden');
+          btnLoading.classList.remove('hidden');
+          btnLoading.classList.add('flex');
+        } else {
+          btnLoading.classList.add('hidden');
+          btnLoading.classList.remove('flex');
+          btnIdle.classList.remove('hidden');
+        }
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const nameInput = form.querySelector('#name') as HTMLInputElement;
+      const emailInput = form.querySelector('#email') as HTMLInputElement;
+      const subjectInput = form.querySelector('#subject') as HTMLInputElement;
+      const messageInput = form.querySelector('#message') as HTMLTextAreaElement;
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const subject = subjectInput.value.trim();
+      const message = messageInput.value.trim();
+
+      const isEs = document.documentElement.getAttribute('data-locale') !== 'en-US';
+      const messages = getContactMessages(form, isEs);
+
+      if (!name || !email || !message) {
+        showError(messages.requiredFieldsError);
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showError(messages.invalidEmailError);
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        const apiBase = (form.dataset.apiBase || API_CONFIG.BASE_URL).replace(/\/+$/, '');
+        const apiEndpoint = form.dataset.apiEndpoint || API_CONFIG.ENDPOINTS.CONTACT;
+        const url = `${apiBase}${apiEndpoint.startsWith('/') ? apiEndpoint : `/${apiEndpoint}`}`;
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ name, email, subject, message }),
+          signal: controller.signal,
+        });
+
+        clearTimeout(timeoutId);
+
+        if (res.ok) {
+          form.classList.add('hidden');
+          successView?.classList.remove('hidden');
+          form.reset();
+          toast.success(messages.toastSuccessMessage, messages.toastSuccessTitle);
+        } else {
+          let errDetail = '';
+          try {
+            const data = await res.json();
+            errDetail = data.message || '';
+          } catch {}
+          throw new Error(errDetail || `Error ${res.status}`);
+        }
+      } catch (err: any) {
+        const isTimeout = err?.name === 'AbortError';
+        const msg = isTimeout ? messages.timeoutError : messages.networkError;
+
+        showError(msg);
+        toast.error(msg, messages.toastErrorTitle);
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      clearError();
+      form.reset();
+      successView?.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+  }
+
+  setupContactForm();
+  document.addEventListener('astro:page-load', setupContactForm);
+</script>

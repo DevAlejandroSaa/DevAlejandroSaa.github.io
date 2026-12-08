@@ -1,0 +1,99 @@
+{
+  "id": "actis-p5-api-recovery",
+  "periodId": "2022-2023",
+  "order": 5,
+  "tabLabel": "Recuperación API REST",
+  "title": "Recuperación de proyecto Spring Boot y Angular con deuda técnica",
+  "roleContext": "Fullstack & Arquitectura · Saneamiento",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Detalles",
+      "kind": "details",
+      "title": "Contexto & Objetivo",
+      "summary": "Recuperar un proyecto en Spring Boot y Angular que acumulaba aproximadamente 3 meses de retraso y se encontraba bajo riesgo de cancelación.",
+      "bullets": [
+        "Resolución de 11 tickets pendientes durante la primera jornada de incorporación al proyecto.",
+        "Auditoría integral del código para evaluar el estado real del sistema, detectar defectos estructurales y definir los requerimientos pendientes para su puesta en marcha."
+      ]
+    },
+    {
+      "id": "problems",
+      "label": "Problemas",
+      "kind": "problems",
+      "title": "Problemas y Deuda Técnica Detectada",
+      "bullets": [
+        "El proyecto acumulaba ~3 meses de atraso y enfrentaba riesgo directo de cancelación.",
+        "Falta de separación por dominios, acoplamiento entre componentes y ausencia de inyección de dependencias adecuada.",
+        "Falta de estandarización en DTOs, validaciones de entrada, manejo centralizado de excepciones, logging y configuración por ambientes."
+      ]
+    },
+    {
+      "id": "blockers",
+      "label": "Bloqueos",
+      "kind": "blockers",
+      "title": "Bloqueos Técnicos & Operativos",
+      "bullets": [
+        "La atención aislada de tickets resultaba insuficiente debido a defectos estructurales en la base del proyecto.",
+        "Necesidad de intervenir la arquitectura sin interrumpir el flujo paralelo de trabajo del resto del equipo.",
+        "Requerimiento del negocio de operar simultáneamente sobre 2 bases de datos PostgreSQL."
+      ],
+      "callout": {
+        "title": "Decisión técnica consensuada",
+        "description": "Se solicitó y condujo una reunión técnica para exponer la deuda técnica de fondo y acordar la reorganización estructural sobre una rama independiente.",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "solutions",
+      "label": "Soluciones",
+      "kind": "solutions",
+      "title": "Soluciones & Reestructuración",
+      "bullets": [
+        "Creación de una rama independiente para ejecutar las modificaciones estructurales sin bloquear al equipo.",
+        "Reestructuración del backend mediante Screaming Architecture, organizando los componentes según los dominios funcionales del negocio.",
+        "Incorporación de inyección de dependencias para desacoplar servicios y mejorar la mantenibilidad.",
+        "Implementación de DTOs, validaciones de datos, manejo centralizado de excepciones y sistema de logging.",
+        "Configuración diferenciada por ambientes mediante Spring Profiles.",
+        "Adaptación del backend para operar de forma simultánea con 2 bases de datos PostgreSQL."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Logros & Métricas",
+      "kind": "achievements",
+      "title": "Logros & Métricas Destacadas",
+      "metrics": [
+        { "label": "Recuperación", "value": "< 2 semanas", "context": "Tras ~3 meses de atraso acumulado" },
+        { "label": "Primera Jornada", "value": "11 tickets", "context": "Resueltos al incorporarse al proyecto" },
+        { "label": "Bases de Datos", "value": "2 PostgreSQL", "context": "Conexión simultánea en el backend" }
+      ],
+      "bullets": [
+        "Resolución de 11 tickets pendientes en la primera jornada de trabajo.",
+        "API operativa en menos de 2 semanas tras acumular aproximadamente 3 meses de atraso y riesgo de cancelación.",
+        "Conexión simultánea a 2 bases de datos PostgreSQL.",
+        "Saneamiento de la deuda técnica estructural mediante Screaming Architecture, inyección de dependencias, DTOs, validaciones, manejo de excepciones, logging y configuración por ambientes."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Stack Tecnológico",
+      "stackGroups": [
+        {
+          "section": "Backend & Arquitectura",
+          "technologies": ["Java", "Spring Boot", "Screaming Architecture", "Inyección de dependencias", "DTO", "Validaciones", "Manejo de excepciones"]
+        },
+        {
+          "section": "Configuración, Logs & Datos",
+          "technologies": ["Logging", "Configuración por ambientes", "PostgreSQL"]
+        },
+        {
+          "section": "Frontend",
+          "technologies": ["Angular"]
+        }
+      ]
+    }
+  ]
+}

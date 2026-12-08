@@ -1,0 +1,63 @@
+---
+// ToastContainer.astro
+---
+
+<div
+  id="toast-container"
+  class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+  aria-live="polite"
+>
+</div>
+
+<script>
+  import { toastsStore, dismissToast } from '@core/toast/toast.store';
+
+  const container = document.getElementById('toast-container');
+
+  if (container) {
+    toastsStore.subscribe((toasts) => {
+      container.innerHTML = '';
+      toasts.forEach((toast) => {
+        const toastEl = document.createElement('div');
+        toastEl.className =
+          'pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-lg border backdrop-blur-md transition-all duration-200 ' +
+          (toast.type === 'success'
+            ? 'bg-stone-900/95 dark:bg-stone-900/95 text-stone-100 border-emerald-500/50'
+            : toast.type === 'error'
+            ? 'bg-stone-900/95 dark:bg-stone-900/95 text-stone-100 border-red-500/50'
+            : toast.type === 'warning'
+            ? 'bg-stone-900/95 dark:bg-stone-900/95 text-stone-100 border-amber-500/50'
+            : 'bg-stone-900/95 dark:bg-stone-900/95 text-stone-100 border-blue-500/50');
+
+        const iconClass =
+          toast.type === 'success'
+            ? 'fa-solid fa-circle-check text-emerald-400'
+            : toast.type === 'error'
+            ? 'fa-solid fa-triangle-exclamation text-red-400'
+            : toast.type === 'warning'
+            ? 'fa-solid fa-triangle-exclamation text-amber-400'
+            : 'fa-solid fa-circle-info text-blue-400';
+
+        toastEl.innerHTML = `
+          <i class="${iconClass} text-lg shrink-0 mt-0.5" aria-hidden="true"></i>
+          <div class="flex-1 min-w-0">
+            ${toast.title ? `<div class="text-xs font-bold font-heading mb-0.5">${toast.title}</div>` : ''}
+            <div class="text-xs leading-relaxed opacity-90">${toast.message}</div>
+          </div>
+          <button type="button" aria-label="Cerrar notificación" class="text-stone-400 hover:text-stone-200 transition-colors p-1 cursor-pointer">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        `;
+
+        const closeBtn = toastEl.querySelector('button');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', () => {
+            dismissToast(toast.id);
+          });
+        }
+
+        container.appendChild(toastEl);
+      });
+    });
+  }
+</script>

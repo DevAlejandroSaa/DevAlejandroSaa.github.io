@@ -1,0 +1,15 @@
+{
+  "id": "more-ai-rag",
+  "category": "ai-rag",
+  "tabLabel": "Custom AI & RAG",
+  "title": "Custom AI & RAG for 3B Models",
+  "subtitle": "Custom tooling, modular skills, and precise context for compact 3B models.",
+  "image": "/assets/images/more-about-me/ai-rag.jpg",
+  "imageAlt": "Compact neural crystal core wired to indexed glass documents and modular tool blocks",
+  "description": "I am currently building custom tools and tailored RAG (Retrieval-Augmented Generation) workflows engineered to operate alongside compact 3B-parameter models.\n\nMy approach rests on a practical principle: you do not always need massive, expensive models. When context retrieval, tooling, and modular skills are thoughtfully structured, a 3B model delivers fast, accurate, controllable results.\n\nThis work brings together qualities I value deeply in engineering: researching emerging capabilities thoroughly, using available resources wisely, and building clean components made to last.",
+  "bulletPoints": [
+    "Purpose-built tools and modular skills that guide compact 3B models reliably.",
+    "Tailored RAG pipelines engineered for strong accuracy on modest compute.",
+    "Pragmatic AI design focused on local, predictable, resource-conscious systems."
+  ]
+}

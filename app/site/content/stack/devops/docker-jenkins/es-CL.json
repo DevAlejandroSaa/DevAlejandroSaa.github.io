@@ -1,0 +1,13 @@
+{
+  "id": "docker-jenkins",
+  "name": "Docker & Jenkins",
+  "category": "devops",
+  "categoryLabel": "Contenedores & CI/CD",
+  "icon": "fa-brands fa-docker",
+  "iconColor": "#2496ED",
+  "complements": [
+    "Docker",
+    "Docker Compose",
+    "Jenkins"
+  ]
+}

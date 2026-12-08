@@ -1,0 +1,13 @@
+{
+  "id": "playwright",
+  "name": "Playwright",
+  "category": "architecture-testing",
+  "categoryLabel": "E2E Testing & Automation",
+  "icon": "fa-solid fa-masks-theater",
+  "iconColor": "#2EAD33",
+  "complements": [
+    "Playwright",
+    "E2E Testing",
+    "Cross-Browser"
+  ]
+}

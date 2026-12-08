@@ -1,0 +1,297 @@
+{
+  "config": [
+    "config.json",
+    "en-US.json",
+    "es-CL.json",
+    "periods.json"
+  ],
+  "about": [
+    "en-US.json",
+    "es-CL.json"
+  ],
+  "contact": [
+    "en-US.json",
+    "es-CL.json"
+  ],
+  "experience": {
+    "ui": [
+      "en-US.json",
+      "es-CL.json"
+    ],
+    "companies": {
+      "ACTIS": [
+        "en-US-2022-2023.json",
+        "es-CL-2022-2023.json"
+      ],
+      "Everis Centers Chile LTDA": [
+        "en-US-2020-2021.json",
+        "es-CL-2020-2021.json"
+      ],
+      "Everis Centers Chile LTDA (NTT DATA)": [
+        "en-US-2021-2022.json",
+        "es-CL-2021-2022.json"
+      ]
+    },
+    "companyProjects": {
+      "ACTIS": {
+        "jboss6-7-vue": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "jboss7-angular": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "mantenimiento-java-7-8": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "microservicio-sii": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "recuperacion-api-rest": [
+          "en-US.json",
+          "es-CL.json"
+        ]
+      },
+      "Everis Centers Chile LTDA": {
+        "reportes-python-27": [
+          "en-US.json",
+          "es-CL.json"
+        ]
+      },
+      "Everis Centers Chile LTDA (NTT DATA)": {
+        "automatizacion-es6": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "consulta-telefonica": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "continuidad-proyecto": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "spring-boot-angular": [
+          "en-US.json",
+          "es-CL.json"
+        ]
+      }
+    }
+  },
+  "education": {
+    "ui": [
+      "en-US.json",
+      "es-CL.json"
+    ],
+    "categories": {
+      "diplomas-certifications": {
+        "analista-desarrollador-java": [
+          "en-US.json",
+          "es-CL.json"
+        ]
+      },
+      "university": {
+        "ingenieria-civil-informatica": [
+          "en-US.json",
+          "es-CL.json"
+        ]
+      }
+    }
+  },
+  "projects": {
+    "ui": [
+      "en-US.json",
+      "es-CL.json"
+    ],
+    "categories": {
+      "fullstack": {
+        "hasMeta": true,
+        "projects": {
+          "student-performance-analyzer": [
+            "details.en-US.json",
+            "details.es-CL.json",
+            "en-US.json",
+            "es-CL.json",
+            "stack.en-US.json",
+            "stack.es-CL.json",
+            "technical.en-US.json",
+            "technical.es-CL.json"
+          ]
+        }
+      }
+    }
+  },
+  "stack": {
+    "ui": [
+      "en-US.json",
+      "es-CL.json"
+    ],
+    "categories": {
+      "architecture-testing": {
+        "architecture": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "junit": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "observability-logging": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "playwright": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "resilience-config": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "sonarqube": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "testcontainers": [
+          "en-US.json",
+          "es-CL.json"
+        ]
+      },
+      "backend": {
+        "apis-integration": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "java": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "maven": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "python-automation": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "security": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "spring-boot": [
+          "en-US.json",
+          "es-CL.json"
+        ]
+      },
+      "databases": {
+        "advanced-sql": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "mongodb": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "oracle": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "postgresql": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "sql-server": [
+          "en-US.json",
+          "es-CL.json"
+        ]
+      },
+      "devops": {
+        "agile-tools": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "cloud": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "docker-jenkins": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "git": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "linux-bash": [
+          "en-US.json",
+          "es-CL.json"
+        ]
+      },
+      "frontend": {
+        "angular": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "astro": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "html-css": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "javascript": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "react": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "svelte": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "typescript": [
+          "en-US.json",
+          "es-CL.json"
+        ],
+        "vue": [
+          "en-US.json",
+          "es-CL.json"
+        ]
+      }
+    }
+  },
+  "moreAboutMe": {
+    "ui": [
+      "en-US.json",
+      "es-CL.json"
+    ],
+    "tabs": {
+      "ai-rag": [
+        "en-US.json",
+        "es-CL.json"
+      ],
+      "collaboration": [
+        "en-US.json",
+        "es-CL.json"
+      ],
+      "learning": [
+        "en-US.json",
+        "es-CL.json"
+      ],
+      "philosophy": [
+        "en-US.json",
+        "es-CL.json"
+      ],
+      "problem-solving": [
+        "en-US.json",
+        "es-CL.json"
+      ]
+    }
+  }
+}

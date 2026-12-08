@@ -1,0 +1,30 @@
+{
+  "paragraphs": [
+    "El sistema implementa una arquitectura fullstack modular desacoplada: el backend expone una API REST en Java con Spring Boot organizada por capas (Controller, Service, Repository y DTOs), separando contratos de entrada/salida de las entidades de persistencia.",
+    "El motor de analítica procesa evaluaciones e historiales académicos almacenados en PostgreSQL, calculando promedios ponderados con precisión decimal e identificando tendencias de mejora o brechas por asignatura para alimentar el módulo de recomendaciones pedagógicas.",
+    "El entorno completo (SPA en React + TypeScript, API Spring Boot y PostgreSQL) se orquesta mediante Docker Compose para garantizar reproducibilidad entre desarrollo local y despliegue."
+  ],
+  "diagrams": [
+    {
+      "title": "Flujo de Analítica y Recomendaciones Académicas",
+      "nodes": [
+        "React + TypeScript SPA",
+        "REST API (Spring Boot)",
+        "Motor de Analítica & Reglas",
+        "PostgreSQL (Historial Académico)"
+      ],
+      "caption": "Flujo desacoplado de consulta, evaluación ponderada y generación de recomendaciones."
+    },
+    {
+      "title": "Topología de Contenedores",
+      "nodes": [
+        "Docker Compose",
+        "Frontend Nginx / Vite",
+        "Backend Java + Spring Boot",
+        "Volumen PostgreSQL"
+      ],
+      "caption": "Orquestación unificada de servicios con aislamiento por red interna."
+    }
+  ],
+  "multimedia": []
+}

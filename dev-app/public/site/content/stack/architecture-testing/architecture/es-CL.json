@@ -1,0 +1,16 @@
+{
+  "id": "architecture",
+  "name": "Arquitectura de Software",
+  "category": "architecture-testing",
+  "categoryLabel": "Patrones & Principios de Diseño",
+  "icon": "fa-solid fa-sitemap",
+  "iconColor": "#EC4899",
+  "complements": [
+    "Screaming Architecture",
+    "Microservicios",
+    "MVC",
+    "SOLID",
+    "POO",
+    "Inyección de dependencias"
+  ]
+}

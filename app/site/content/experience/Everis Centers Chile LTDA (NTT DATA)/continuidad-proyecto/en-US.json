@@ -1,0 +1,52 @@
+{
+  "id": "everis-p4-project-continuity",
+  "periodId": "2021-2022",
+  "order": 4,
+  "tabLabel": "Project Continuity",
+  "title": "Project Continuity Following Lead Departure",
+  "roleContext": "Backend · Technical Continuity",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Details",
+      "kind": "details",
+      "title": "Context & Objective",
+      "summary": "Assume technical continuity for an ongoing project after the departure of its original lead and manage client requirements directly.",
+      "bullets": [
+        "Assumed technical continuity of the project following the departure of the previous lead.",
+        "Sustained active maintenance and feature development over 3 months on the existing codebase."
+      ]
+    },
+    {
+      "id": "blockers",
+      "label": "Blockers & Solutions",
+      "kind": "solutions",
+      "title": "Operational Challenge & Solution",
+      "bullets": [
+        "Maintained operational continuity and ongoing feature delivery without the original project lead.",
+        "Delivered enhancements requested directly by the client, primarily centered on business logic and calculations."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements & Metrics",
+      "kind": "achievements",
+      "title": "Outcomes",
+      "metrics": [
+        { "label": "Duration", "value": "3 months", "context": "Direct client delivery" },
+        { "label": "Main Focus", "value": "Logic & Calculations", "context": "Client requirements" }
+      ],
+      "bullets": [
+        "Sustained project continuity over a 3-month period without the original lead.",
+        "Delivered business logic and calculation workflows requested directly by the client."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Technology Stack",
+      "technologies": ["Java", "Spring Boot", "Business Logic"]
+    }
+  ]
+}

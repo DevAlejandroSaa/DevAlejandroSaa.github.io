@@ -1,0 +1,42 @@
+{
+  "id": "actis-p3-jboss-vue",
+  "periodId": "2022-2023",
+  "order": 3,
+  "tabLabel": "JBoss 6/7 / Vue",
+  "title": "Application Migration from JBoss 6/7 to Spring Boot with Vue",
+  "roleContext": "Fullstack · Spring Boot & Vue",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Details",
+      "kind": "details",
+      "title": "Migration Details",
+      "summary": "Migrate a second corporate application from JBoss 6/7 to Spring Boot in a Cloud environment using Vue for the frontend.",
+      "bullets": [
+        "Contributed to a separate migration initiative distinct from the Angular engagement.",
+        "Adapted the backend from JBoss 6/7 to Spring Boot in a Cloud environment.",
+        "Delivered fullstack functionality by implementing frontend views and workflows in Vue."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements & Metrics",
+      "kind": "achievements",
+      "title": "Outcomes",
+      "metrics": [
+        { "label": "Source Server", "value": "JBoss 6/7", "context": "Migrated to Spring Boot & Cloud" },
+        { "label": "Frontend", "value": "Vue", "context": "Fullstack delivery" }
+      ],
+      "bullets": [
+        "Completed a second migration to Spring Boot in Cloud featuring a Vue frontend."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Technology Stack",
+      "technologies": ["Java", "JBoss 6/7", "Spring Boot", "Vue", "REST APIs"]
+    }
+  ]
+}

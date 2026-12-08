@@ -1,0 +1,15 @@
+{
+  "id": "more-problem-solving",
+  "category": "problem-solving",
+  "tabLabel": "Resolución de Problemas",
+  "title": "Resolución de Problemas & Calidad Real",
+  "subtitle": "Soluciones pensadas para sostenerse a largo plazo, sin atajos frágiles.",
+  "image": "/assets/images/more-about-me/problem-solving.jpg",
+  "imageAlt": "Líneas desordenadas transformándose en una estructura dorada sólida y alineada",
+  "description": "Por hábito profesional, cuando abordo un problema busco construir una solución de calidad que perdure en el tiempo. Evito los parches temporales que solo ocultan un fallo y terminan generando incidencias recurrentes semanas después.\n\nAntes de intervenir, me tomo el tiempo de observar cómo interactúan todas las piezas del sistema para identificar la causa raíz. De ese modo, el resultado queda limpio, estable y claro para cualquier compañero que deba mantenerlo más adelante.\n\nCuidar esos detalles exige rigor y atención al cierre de cada tarea, y siempre prefiero sostener ese estándar antes que comprometer la estabilidad futura del proyecto.",
+  "bulletPoints": [
+    "Enfoque directo en la causa raíz para evitar que un mismo problema reaparezca.",
+    "Entregas ordenadas y claras que facilitan el mantenimiento a todo el equipo.",
+    "Rigor técnico preventivo que reduce retrabajos y urgencias posteriores."
+  ]
+}

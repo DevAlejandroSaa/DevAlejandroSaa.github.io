@@ -1,0 +1,11 @@
+{
+  "id": "edu-uct",
+  "category": "university",
+  "degree": "Ingeniería Civil en Informática",
+  "institution": "Universidad Católica de Temuco",
+  "location": "Temuco, Chile",
+  "status": "En proceso de titulación — Defensa pendiente de fecha",
+  "badge": "Universidad",
+  "icon": "fa-solid fa-graduation-cap",
+  "iconColor": "text-[#0284C7]"
+}

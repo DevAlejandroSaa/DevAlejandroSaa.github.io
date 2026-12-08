@@ -1,0 +1,67 @@
+{
+  "seo": {
+    "title": "Alejandro Saa - Fullstack Java Developer | Spring Boot",
+    "description": "Professional portfolio of Alejandro Saa, Fullstack Java Developer focused on Spring Boot backend, microservices, JBoss migrations, and Screaming Architecture."
+  },
+  "identity": {
+    "brandName": "Alejandro Saa",
+    "fullName": "Alejandro Saa Silva",
+    "greeting": "Hello, I am",
+    "initials": "AS",
+    "location": "Temuco, Chile | Available for relocation"
+  },
+  "social": {
+    "linkedinLabel": "LinkedIn",
+    "linkedinAriaLabel": "LinkedIn Profile",
+    "githubLabel": "GitHub",
+    "githubAriaLabel": "GitHub Profile",
+    "downloadCvLabel": "Download CV",
+    "downloadCvAriaLabel": "Download CV"
+  },
+  "header": {
+    "mobileMenuAriaLabel": "Open menu",
+    "contactButtonLabel": "Contact",
+    "nav": {
+      "about": "About Me",
+      "experience": "Experience",
+      "education": "Education",
+      "projects": "Projects",
+      "stack": "Tech Stack",
+      "moreAboutMe": "More About Me"
+    }
+  },
+  "sections": {
+    "experience": {
+      "kicker": "Professional Journey",
+      "title": "Experience"
+    },
+    "education": {
+      "kicker": "Academic Background & Credentials",
+      "title": "Education"
+    },
+    "projects": {
+      "kicker": "Software Development",
+      "title": "Projects"
+    },
+    "stack": {
+      "kicker": "Technologies & Tooling",
+      "title": "Tech Stack"
+    },
+    "moreAboutMe": {
+      "kicker": "Ethos, Craft & Engineering Principles",
+      "title": "More About Me"
+    },
+    "contact": {
+      "kicker": "Professional Availability",
+      "title": "Contact"
+    }
+  },
+  "footer": {
+    "brandTitle": "Alejandro Saa · Professional Portfolio",
+    "tagline": "Built with Astro, Screaming Architecture & Tailwind CSS",
+    "clockLabel": "Chile (Santiago):",
+    "copyrightOwner": "Alejandro Saa.",
+    "copyrightSuffix": "All rights reserved.",
+    "scrollToTopAriaLabel": "Scroll to top"
+  }
+}

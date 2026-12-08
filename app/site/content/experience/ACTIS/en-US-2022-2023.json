@@ -1,0 +1,12 @@
+{
+  "id": "exp-actis",
+  "periodId": "2022-2023",
+  "periodLabel": "September 2022 – December 2023",
+  "companyName": "ACTIS",
+  "role": "Fullstack Developer",
+  "location": "Santiago, Chile – Remote",
+  "cardSummary": "Built a Chilean Tax Agency (SII) microservice in Java and Spring Boot (delivered in 1 mo vs 6, 60+ tickets), contributed to 2 JBoss-to-Cloud migrations with Angular & Vue, and recovered a 3-month delayed API in under 2 weeks.",
+  "mainLabor": "Engineered a microservice for the Chilean Tax Agency (SII) tax refund workflow using Java 11, Spring Boot, and OpenFeign, resolving over 60 tickets and delivering a 6-month planned initiative in 1 month into production. Contributed to 2 migrations from JBoss 6/7 to Spring Boot and Cloud environments across Angular and Vue.",
+  "mainAchievement": "Recovered a Spring Boot and Angular project running 3 months behind schedule with cancellation risk; after diagnosing and presenting its structural technical debt, brought the API operational in under 2 weeks by integrating 2 PostgreSQL databases, dependency injection, Screaming Architecture, and environment-based configuration.",
+  "mainStack": ["Java", "Spring Boot", "OpenFeign", "PostgreSQL", "Angular", "Vue"]
+}

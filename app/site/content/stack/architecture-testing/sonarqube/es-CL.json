@@ -1,0 +1,13 @@
+{
+  "id": "sonarqube",
+  "name": "SonarQube",
+  "category": "architecture-testing",
+  "categoryLabel": "Calidad de Código",
+  "icon": "fa-solid fa-magnifying-glass-chart",
+  "iconColor": "#4B92DB",
+  "complements": [
+    "SonarQube",
+    "Análisis estático",
+    "Reducción de deuda técnica"
+  ]
+}

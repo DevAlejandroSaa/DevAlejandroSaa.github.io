@@ -1,0 +1,14 @@
+{
+  "id": "git",
+  "name": "Git, GitHub, GitLab & SVN",
+  "category": "devops",
+  "categoryLabel": "Control de Versiones",
+  "icon": "fa-brands fa-git-alt",
+  "iconColor": "#F05032",
+  "complements": [
+    "Git",
+    "GitHub",
+    "GitLab",
+    "SVN"
+  ]
+}

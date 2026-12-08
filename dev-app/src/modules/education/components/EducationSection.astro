@@ -1,0 +1,359 @@
+---
+import SectionLayout from '@layouts/SectionLayout.astro';
+import { EDUCATION_LOCALE } from '@core/locales/education';
+import { SITE_LOCALE } from '@core/locales/site';
+
+const eduEs = EDUCATION_LOCALE['es-CL'];
+const eduEn = EDUCATION_LOCALE['en-US'];
+const siteEs = SITE_LOCALE['es-CL'];
+const siteEn = SITE_LOCALE['en-US'];
+
+const educationEs = eduEs.items;
+const educationEn = eduEn.items;
+
+const tabs = eduEs.sectionUI.tabs.map((tab, idx) => ({
+  id: tab.id,
+  es: tab.label,
+  en: eduEn.sectionUI.tabs[idx]?.label ?? tab.label,
+}));
+---
+
+<SectionLayout
+  id="educacion"
+  sectionKey="education"
+  kicker={siteEs.sections.education.kicker}
+  kickerEn={siteEn.sections.education.kicker}
+  title={siteEs.sections.education.title}
+  titleEn={siteEn.sections.education.title}
+>
+  <div id="education-section-content">
+    {educationEs.length === 0 ? (
+      <div class="rounded-2xl border border-dashed border-stone-300 dark:border-amber-500/30 bg-white/60 dark:bg-stone-900/60 p-10 text-center space-y-2">
+        <i class="fa-solid fa-graduation-cap text-3xl text-amber-500 dark:text-amber-400" aria-hidden="true"></i>
+        <h3 class="text-lg font-bold text-stone-900 dark:text-amber-300 font-heading">
+          <span data-i18n-es>{eduEs.sectionUI.emptyState.title}</span>
+          <span data-i18n-en>{eduEn.sectionUI.emptyState.title}</span>
+        </h3>
+        <p class="text-sm text-stone-600 dark:text-stone-200 max-w-md mx-auto">
+          <span data-i18n-es>{eduEs.sectionUI.emptyState.description}</span>
+          <span data-i18n-en>{eduEn.sectionUI.emptyState.description}</span>
+        </p>
+      </div>
+    ) : (
+      <>
+        <!-- Tabs -->
+        <div class="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <div
+            id="education-tabs-list"
+            role="tablist"
+            aria-label={eduEs.sectionUI.filterAriaLabel}
+            class="inline-flex flex-wrap items-center p-1.5 rounded-xl bg-stone-200/80 dark:bg-stone-900 border border-stone-300/80 dark:border-amber-500/20 gap-1.5"
+          >
+            {tabs.map((tab, idx) => (
+              <button
+                type="button"
+                data-edu-filter={tab.id}
+                class={`whitespace-nowrap shrink-0 rounded-lg transition-all duration-150 cursor-pointer px-4 py-2.5 text-sm edu-tab-btn ${
+                  idx === 0
+                    ? 'bg-white text-stone-900 shadow-xs dark:bg-amber-400 dark:text-stone-950 font-bold'
+                    : 'font-medium text-stone-600 hover:text-stone-950 dark:text-amber-200/80 dark:hover:text-amber-300 hover:bg-stone-100/60 dark:hover:bg-stone-800/60'
+                }`}
+              >
+                <span data-i18n-es>{tab.es}</span>
+                <span data-i18n-en>{tab.en}</span>
+              </button>
+            ))}
+          </div>
+          <div id="education-records-count" class="text-xs sm:text-sm text-stone-600 dark:text-amber-300/80 font-mono">
+            <span data-i18n-es>{eduEs.sectionUI.recordsCountLabel}</span>
+            <span data-i18n-en>{eduEn.sectionUI.recordsCountLabel}</span>
+          </div>
+        </div>
+
+        <!-- Grid de Tarjetas de Educación -->
+        <div id="education-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          {educationEs.map((item, idx) => {
+            const itemEn = educationEn[idx] ?? item;
+            const downloadHref = item.certificateUrl || item.certificateImage;
+            return (
+              <div
+                data-edu-card
+                data-category={item.category}
+                class="group relative p-6 sm:p-8 rounded-2xl border border-stone-200/90 dark:border-amber-500/20 bg-white/95 dark:bg-stone-900/95 hover:border-amber-500 dark:hover:border-amber-400/60 shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
+              >
+                <div>
+                  <!-- Header: Icono + Badge de categoría -->
+                  <div class="flex items-start justify-between gap-4 pb-4 border-b border-stone-100 dark:border-stone-800">
+                    <div class="flex items-center gap-4">
+                      <div class="w-13 h-13 rounded-xl bg-stone-100 dark:bg-stone-950 border border-stone-200 dark:border-amber-500/30 flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+                        <i class={`${item.icon} ${item.iconColor} text-2xl`} aria-hidden="true"></i>
+                      </div>
+                      <div>
+                        <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                          <span data-i18n-es>{item.badge}</span>
+                          <span data-i18n-en>{itemEn.badge}</span>
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-amber-200 font-heading leading-snug mt-0.5">
+                          <span data-i18n-es>{item.degree}</span>
+                          <span data-i18n-en>{itemEn.degree}</span>
+                        </h3>
+                      </div>
+                    </div>
+
+                    {/* Acciones opcionales de documento si el registro incluye imagen o URL */}
+                    {(item.certificateImage || downloadHref) && (
+                      <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        {item.certificateImage && (
+                          <button
+                            type="button"
+                            data-open-edu-doc
+                            data-doc-image={item.certificateImage}
+                            data-doc-download={downloadHref || ''}
+                            data-doc-title-es={item.degree}
+                            data-doc-title-en={itemEn.degree}
+                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors cursor-pointer"
+                          >
+                            <i class="fa-regular fa-file-image text-sm" aria-hidden="true"></i>
+                            <span data-i18n-es>{eduEs.sectionUI.card.viewDocument}</span>
+                            <span data-i18n-en>{eduEn.sectionUI.card.viewDocument}</span>
+                          </button>
+                        )}
+                        {!item.certificateImage && downloadHref && (
+                          <a
+                            href={downloadHref}
+                            download
+                            target="_blank"
+                            rel="noreferrer"
+                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors"
+                          >
+                            <i class="fa-solid fa-download text-sm" aria-hidden="true"></i>
+                            <span data-i18n-es>{eduEs.sectionUI.card.downloadDocument}</span>
+                            <span data-i18n-en>{eduEn.sectionUI.card.downloadDocument}</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  <!-- Institución, Ubicación & Período -->
+                  <div class="mt-4 flex flex-wrap items-center gap-2.5 text-sm sm:text-[15px] text-stone-700 dark:text-amber-300/90 font-medium">
+                    <span class="font-semibold text-stone-900 dark:text-amber-200">
+                      <span data-i18n-es>{item.institution}</span>
+                      <span data-i18n-en>{itemEn.institution}</span>
+                    </span>
+                    {item.location && (
+                      <>
+                        <span class="text-stone-300 dark:text-stone-700">·</span>
+                        <span class="flex items-center gap-1.5 text-stone-600 dark:text-amber-300/80 font-mono text-xs sm:text-sm">
+                          <i class="fa-solid fa-location-dot text-[#EF4444] text-xs sm:text-sm" aria-hidden="true"></i>
+                          {item.location}
+                        </span>
+                      </>
+                    )}
+                    {item.period && (
+                      <>
+                        <span class="text-stone-300 dark:text-stone-700">·</span>
+                        <span class="flex items-center gap-1.5 text-stone-600 dark:text-amber-300/80 font-mono text-xs sm:text-sm">
+                          <i class="fa-regular fa-calendar text-[#F59E0B] text-xs sm:text-sm" aria-hidden="true"></i>
+                          <span data-i18n-es>{item.period}</span>
+                          <span data-i18n-en>{itemEn.period}</span>
+                        </span>
+                      </>
+                    )}
+                  </div>
+
+                  <!-- Status / Enfoque Callout -->
+                  <div class="mt-4 p-4 rounded-xl bg-stone-50 dark:bg-stone-950/85 border border-stone-200/80 dark:border-amber-500/20">
+                    <div class="flex items-start gap-2.5">
+                      <i class="fa-solid fa-circle-info text-[#F59E0B] text-sm mt-1 shrink-0" aria-hidden="true"></i>
+                      <p class="text-sm sm:text-[15px] font-medium text-stone-700 dark:text-stone-200 leading-relaxed">
+                        <span data-i18n-es>{item.status}</span>
+                        <span data-i18n-en>{itemEn.status}</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Highlights de formación -->
+                  {item.highlights && item.highlights.length > 0 && (
+                    <div class="mt-5">
+                      <p class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-600 dark:text-amber-400/85 mb-2.5">
+                        <span data-i18n-es>{eduEs.sectionUI.card.highlightsTitle}</span>
+                        <span data-i18n-en>{eduEn.sectionUI.card.highlightsTitle}</span>
+                      </p>
+                      <ul class="space-y-2">
+                        {item.highlights.map((highlight, hIdx) => (
+                          <li class="flex items-start gap-2.5 text-sm text-stone-600 dark:text-stone-200 leading-relaxed">
+                            <i class="fa-solid fa-check text-[#10B981] text-sm mt-1 shrink-0" aria-hidden="true"></i>
+                            <span data-i18n-es>{highlight}</span>
+                            <span data-i18n-en>{itemEn.highlights?.[hIdx]}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+
+                <!-- Footer de la tarjeta -->
+                <div class="mt-6 pt-3.5 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs sm:text-sm text-stone-600 dark:text-amber-300/80 font-mono">
+                  <span data-i18n-es>{eduEs.sectionUI.card.footerLabel}</span>
+                  <span data-i18n-en>{eduEn.sectionUI.card.footerLabel}</span>
+                  <span class="flex items-center gap-1.5">
+                    <i class="fa-solid fa-award text-amber-500 text-sm" aria-hidden="true"></i>
+                    <span data-i18n-es>{eduEs.sectionUI.card.verifiedBadge}</span>
+                    <span data-i18n-en>{eduEn.sectionUI.card.verifiedBadge}</span>
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </>
+    )}
+  </div>
+
+  <!-- Modal ligero para previsualizar imagen de certificado/título cuando esté disponible -->
+  <div
+    id="education-doc-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="edu-doc-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 overflow-y-auto"
+  >
+    <div id="edu-doc-backdrop" class="fixed inset-0 bg-stone-950/75 backdrop-blur-xs" aria-hidden="true"></div>
+    <div class="relative w-full max-w-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-amber-500/30 rounded-2xl shadow-2xl z-10 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between p-5 border-b border-stone-100 dark:border-stone-800">
+        <h3 id="edu-doc-modal-title" class="text-lg sm:text-xl font-bold text-stone-900 dark:text-amber-300 font-heading">
+          <span data-i18n-es>{eduEs.modalUI.defaultTitle}</span>
+          <span data-i18n-en>{eduEn.modalUI.defaultTitle}</span>
+        </h3>
+        <button
+          type="button"
+          id="edu-doc-close-btn"
+          aria-label={eduEs.modalUI.closeAriaLabel}
+          class="p-2 text-stone-500 hover:text-stone-800 dark:text-amber-400/70 dark:hover:text-amber-300 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto bg-stone-50 dark:bg-stone-950 flex justify-center">
+        <img
+          id="edu-doc-modal-img"
+          src=""
+          alt=""
+          referrerpolicy="no-referrer"
+          class="max-h-[62vh] w-auto rounded-xl border border-stone-200 dark:border-amber-500/20 object-contain"
+        />
+      </div>
+      <div class="p-4 sm:p-5 border-t border-stone-100 dark:border-stone-800 flex items-center justify-end gap-3">
+        <a
+          id="edu-doc-download-link"
+          href="#"
+          download
+          target="_blank"
+          rel="noreferrer"
+          class="hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 dark:bg-amber-400 dark:hover:bg-amber-300 text-stone-950 text-sm font-bold transition-colors"
+        >
+          <i class="fa-solid fa-download text-sm" aria-hidden="true"></i>
+          <span data-i18n-es>{eduEs.modalUI.downloadButton}</span>
+          <span data-i18n-en>{eduEn.modalUI.downloadButton}</span>
+        </a>
+        <button
+          type="button"
+          id="edu-doc-footer-close"
+          class="px-4 py-2.5 rounded-xl border border-stone-300 dark:border-amber-500/30 text-sm font-semibold text-stone-700 dark:text-amber-200 hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer"
+        >
+          <span data-i18n-es>{eduEs.modalUI.closeButton}</span>
+          <span data-i18n-en>{eduEn.modalUI.closeButton}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</SectionLayout>
+
+<script>
+  function setupEducationSection() {
+    const root = document.getElementById('education-section-content');
+    const modal = document.getElementById('education-doc-modal');
+    if (root && root.dataset.eduBound !== '1') {
+      root.dataset.eduBound = '1';
+
+      root.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const tabBtn = target.closest('[data-edu-filter]') as HTMLElement | null;
+        if (tabBtn) {
+          const category = tabBtn.getAttribute('data-edu-filter');
+          root.querySelectorAll('[data-edu-filter]').forEach((b) => {
+            b.className =
+              'whitespace-nowrap shrink-0 font-medium rounded-lg transition-all duration-150 cursor-pointer px-4 py-2.5 text-sm edu-tab-btn text-stone-600 hover:text-stone-950 dark:text-amber-200/80 dark:hover:text-amber-300 hover:bg-stone-100/60 dark:hover:bg-stone-800/60';
+          });
+          tabBtn.className =
+            'whitespace-nowrap shrink-0 rounded-lg transition-all duration-150 cursor-pointer px-4 py-2.5 text-sm edu-tab-btn bg-white text-stone-900 shadow-xs dark:bg-amber-400 dark:text-stone-950 font-bold';
+
+          root.querySelectorAll('[data-edu-card]').forEach((card) => {
+            const cardCategory = card.getAttribute('data-category');
+            if (category === 'all' || cardCategory === category) {
+              (card as HTMLElement).classList.remove('hidden');
+            } else {
+              (card as HTMLElement).classList.add('hidden');
+            }
+          });
+          return;
+        }
+
+        const docBtn = target.closest('[data-open-edu-doc]') as HTMLElement | null;
+        if (docBtn && modal) {
+          const imgSrc = docBtn.getAttribute('data-doc-image') || '';
+          const dlSrc = docBtn.getAttribute('data-doc-download') || imgSrc;
+          const isEs = document.documentElement.getAttribute('data-locale') !== 'en-US';
+          const docTitle =
+            (isEs
+              ? docBtn.getAttribute('data-doc-title-es')
+              : docBtn.getAttribute('data-doc-title-en')) || '';
+
+          const titleEl = document.getElementById('edu-doc-modal-title');
+          const imgEl = document.getElementById('edu-doc-modal-img') as HTMLImageElement | null;
+          const dlEl = document.getElementById('edu-doc-download-link') as HTMLAnchorElement | null;
+
+          if (titleEl && docTitle) titleEl.textContent = docTitle;
+          if (imgEl) {
+            imgEl.src = imgSrc;
+            imgEl.alt = docTitle;
+          }
+          if (dlEl) {
+            if (dlSrc) {
+              dlEl.href = dlSrc;
+              dlEl.classList.remove('hidden');
+              dlEl.classList.add('inline-flex');
+            } else {
+              dlEl.classList.add('hidden');
+              dlEl.classList.remove('inline-flex');
+            }
+          }
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    }
+
+    if (modal && modal.dataset.eduModalBound !== '1') {
+      modal.dataset.eduModalBound = '1';
+      const closeEduModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      };
+      document.getElementById('edu-doc-backdrop')?.addEventListener('click', closeEduModal);
+      document.getElementById('edu-doc-close-btn')?.addEventListener('click', closeEduModal);
+      document.getElementById('edu-doc-footer-close')?.addEventListener('click', closeEduModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeEduModal();
+        }
+      });
+    }
+  }
+
+  setupEducationSection();
+  document.addEventListener('astro:page-load', setupEducationSection);
+</script>

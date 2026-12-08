@@ -1,0 +1,20 @@
+{
+  "id": "java",
+  "name": "Java",
+  "category": "backend",
+  "categoryLabel": "Programming Language",
+  "icon": "fa-brands fa-java",
+  "iconColor": "#E76F00",
+  "versions": [
+    "Java 8",
+    "Java 11",
+    "Java 17"
+  ],
+  "complements": [
+    "Java EE",
+    "JSP",
+    "Servlets",
+    "OOP",
+    "SOLID"
+  ]
+}

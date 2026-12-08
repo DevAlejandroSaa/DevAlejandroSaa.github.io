@@ -1,0 +1,42 @@
+{
+  "id": "everis-p2-fullstack-app",
+  "periodId": "2021-2022",
+  "order": 2,
+  "tabLabel": "Spring Boot & Angular",
+  "title": "Fullstack Development with Spring Boot and Angular + Manuals",
+  "roleContext": "Fullstack · Spring Boot, Angular & Documentation",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Details",
+      "kind": "details",
+      "title": "Project Details",
+      "summary": "Develop fullstack applications integrating Spring Boot backend services with Angular frontends, accompanied by technical and user documentation.",
+      "bullets": [
+        "Engineered backend services and business logic in Java with Spring Boot.",
+        "Implemented Angular views and components integrated with backend REST APIs.",
+        "Authored technical manuals and user guides documenting the delivered applications."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements & Metrics",
+      "kind": "achievements",
+      "title": "Outcomes",
+      "metrics": [
+        { "label": "Stack", "value": "Spring Boot + Angular", "context": "Fullstack development" },
+        { "label": "Documentation", "value": "Manuals", "context": "Technical & user guides" }
+      ],
+      "bullets": [
+        "Delivered fullstack Spring Boot and Angular solutions supported by technical and user manuals."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Technology Stack",
+      "technologies": ["Java", "Spring Boot", "Angular", "REST APIs", "Maven"]
+    }
+  ]
+}

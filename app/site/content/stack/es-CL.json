@@ -1,0 +1,20 @@
+{
+  "sectionUI": {
+    "allTabLabel": "Todos",
+    "categoryLabels": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "databases": "Bases de Datos",
+      "devops": "DevOps & Cloud",
+      "architecture-testing": "Arquitectura, Calidad & Testing"
+    },
+    "labels": {
+      "masteredVersions": "Versiones",
+      "complementsEcosystem": "Complementos & Ecosistema"
+    },
+    "emptyState": {
+      "title": "Sin tecnologías registradas",
+      "description": "Actualmente no hay tecnologías publicadas en esta sección."
+    }
+  }
+}

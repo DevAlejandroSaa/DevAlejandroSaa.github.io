@@ -1,0 +1,12 @@
+{
+  "sectionUI": {
+    "filterAriaLabel": "Filter More About Me pillars",
+    "tabs": [
+      { "id": "learning", "label": "Autonomous Study" },
+      { "id": "problem-solving", "label": "Problem Solving" },
+      { "id": "philosophy", "label": "Teams & Mentoring" },
+      { "id": "collaboration", "label": "Client Relations" },
+      { "id": "ai-rag", "label": "Custom AI & RAG" }
+    ]
+  }
+}

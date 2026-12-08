@@ -1,0 +1,29 @@
+{
+  "sectionUI": {
+    "filterAriaLabel": "Filter academic background by degree or certification type",
+    "allTabLabel": "All",
+    "categoryLabels": {
+      "university": "University",
+      "diplomas-certifications": "Diplomas & Certifications"
+    },
+    "recordSingular": "academic record",
+    "recordPlural": "academic records",
+    "card": {
+      "viewDocument": "View document",
+      "downloadDocument": "Download document",
+      "highlightsTitle": "Key Academic Focus Areas:",
+      "footerLabel": "Professional Training",
+      "verifiedBadge": "Verified"
+    },
+    "emptyState": {
+      "title": "No academic records published",
+      "description": "There are currently no studies or certifications published in this section."
+    }
+  },
+  "modalUI": {
+    "defaultTitle": "Academic Supporting Document",
+    "closeAriaLabel": "Close document",
+    "downloadButton": "Download document",
+    "closeButton": "Close"
+  }
+}

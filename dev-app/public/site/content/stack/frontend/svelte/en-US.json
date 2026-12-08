@@ -1,0 +1,8 @@
+{
+  "id": "svelte",
+  "name": "Svelte",
+  "category": "frontend",
+  "categoryLabel": "Frontend Framework",
+  "icon": "fa-solid fa-fire",
+  "iconColor": "#FF3E00"
+}

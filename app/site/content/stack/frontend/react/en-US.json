@@ -1,0 +1,14 @@
+{
+  "id": "react",
+  "name": "React & Vite",
+  "category": "frontend",
+  "categoryLabel": "Frontend Library & Bundler",
+  "icon": "fa-brands fa-react",
+  "iconColor": "#61DAFB",
+  "complements": [
+    "React",
+    "Vite",
+    "NPM",
+    "PNPM"
+  ]
+}

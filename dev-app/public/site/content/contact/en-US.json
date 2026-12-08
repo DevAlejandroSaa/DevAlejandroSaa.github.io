@@ -1,0 +1,36 @@
+{
+  "infoCard": {
+    "title": "Have an opportunity or project in mind?",
+    "description": "If you are looking to add a developer to your team or have a proposal in mind, reach out through this form or via LinkedIn.",
+    "directChannelTitle": "Availability & Work Mode",
+    "directChannelDescription": "Available for remote, hybrid, or on-site roles, and open to relocation.",
+    "responseTime": "Usually replies within 24 hours",
+    "privacyNotice": "Your information will only be used to reply to your inquiry"
+  },
+  "form": {
+    "nameLabel": "Your Name *",
+    "namePlaceholder": "e.g. John Doe",
+    "emailLabel": "Email Address *",
+    "emailPlaceholder": "john@company.com",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "Job opportunity / Technical consulting",
+    "messageLabel": "Message *",
+    "messagePlaceholder": "Describe your project, technical requirements, or proposal...",
+    "submitButton": "Send Message",
+    "submittingButton": "Sending Message..."
+  },
+  "successView": {
+    "title": "Message Sent Successfully!",
+    "description": "Thank you for reaching out. I have received your message and will get back to you shortly.",
+    "sendAnotherButton": "Send another message"
+  },
+  "messages": {
+    "requiredFieldsError": "Please complete all required fields (*).",
+    "invalidEmailError": "Please enter a valid email address.",
+    "toastSuccessMessage": "Your message has been sent successfully.",
+    "toastSuccessTitle": "Message Sent!",
+    "timeoutError": "Connection timeout with the server.",
+    "networkError": "Failed to send message. Please try again.",
+    "toastErrorTitle": "Sending Failed"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "sectionUI": {
+    "filterAriaLabel": "Filtrar formación por tipo de grado o certificación",
+    "allTabLabel": "Todos",
+    "categoryLabels": {
+      "university": "Universidad",
+      "diplomas-certifications": "Diplomados & Certificaciones"
+    },
+    "recordSingular": "registro de formación",
+    "recordPlural": "registros de formación",
+    "card": {
+      "viewDocument": "Ver documento",
+      "downloadDocument": "Descargar documento",
+      "highlightsTitle": "Áreas de formación clave:",
+      "footerLabel": "Formación Profesional",
+      "verifiedBadge": "Validado"
+    },
+    "emptyState": {
+      "title": "Sin registros académicos publicados",
+      "description": "Actualmente no hay estudios o certificaciones publicados en esta sección."
+    }
+  },
+  "modalUI": {
+    "defaultTitle": "Documento de Respaldo Académico",
+    "closeAriaLabel": "Cerrar documento",
+    "downloadButton": "Descargar documento",
+    "closeButton": "Cerrar"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "everis-p4-project-continuity",
+  "periodId": "2021-2022",
+  "order": 4,
+  "tabLabel": "Continuidad de Proyecto",
+  "title": "Continuidad de proyecto tras la salida de su responsable",
+  "roleContext": "Backend · Continuidad Técnica",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Detalles",
+      "kind": "details",
+      "title": "Contexto & Objetivo",
+      "summary": "Asumir la continuidad técnica de un proyecto tras la partida de su responsable original y gestionar directamente los requerimientos del cliente.",
+      "bullets": [
+        "Asunción de la continuidad técnica de un proyecto tras la desvinculación del responsable anterior.",
+        "Mantenimiento y desarrollo activo durante 3 meses sobre la base de código existente."
+      ]
+    },
+    {
+      "id": "blockers",
+      "label": "Bloqueos & Soluciones",
+      "kind": "solutions",
+      "title": "Desafío Operativo & Solución Aplicada",
+      "bullets": [
+        "Continuar la operación y evolución de un código base existente sin contar con la presencia del responsable original.",
+        "Levantamiento e implementación de las funcionalidades solicitadas directamente por el cliente, centradas principalmente en lógica de negocio y cálculos."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Logros & Métricas",
+      "kind": "achievements",
+      "title": "Resultados",
+      "metrics": [
+        { "label": "Duración", "value": "3 meses", "context": "Gestión directa con cliente" },
+        { "label": "Foco Principal", "value": "Lógica y cálculos", "context": "Requerimientos del cliente" }
+      ],
+      "bullets": [
+        "Continuidad operativa del proyecto durante 3 meses sin la participación de su responsable original.",
+        "Entrega de la lógica de negocio y cálculos requeridos directamente por el cliente."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Stack Tecnológico",
+      "technologies": ["Java", "Spring Boot", "Lógica de negocio"]
+    }
+  ]
+}

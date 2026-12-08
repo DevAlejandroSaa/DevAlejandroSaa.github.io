@@ -1,0 +1,12 @@
+{
+  "id": "exp-everis-internship",
+  "periodId": "2020-2021",
+  "periodLabel": "Diciembre 2020 – Febrero 2021",
+  "companyName": "Everis Centers Chile LTDA.",
+  "role": "Práctica Profesional",
+  "location": "Temuco, Chile",
+  "cardSummary": "Consolidación de generación diaria de reportes (de 2 scripts a 1 único flujo) y automatización de envío por correo electrónico en Python ajustado a restricciones del servidor Linux.",
+  "mainLabor": "Automatización de la generación de reportes diarios, consolidando en un único script un proceso que anteriormente dependía de dos scripts independientes. Posteriormente, desarrollo de un script en Python 2.7 para automatizar el envío de los reportes mediante correo electrónico, ajustado a dicha versión debido a las restricciones del servidor.",
+  "mainAchievement": "Consolidación en un único script de un proceso que requería dos ejecuciones previas y automatización del envío diario de reportes por correo electrónico en Python 2.7.",
+  "mainStack": ["Python", "Linux", "Bash Scripting", "Automatización"]
+}

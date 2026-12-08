@@ -1,0 +1,12 @@
+{
+  "id": "exp-everis-fullstack",
+  "periodId": "2021-2022",
+  "periodLabel": "March 2021 – February 2022",
+  "companyName": "Everis Centers Chile LTDA. (NTT DATA)",
+  "role": "Fullstack Developer",
+  "location": "Temuco, Chile – Remote",
+  "cardSummary": "Internal automation with JavaScript, fullstack delivery with Spring Boot and Angular (with technical/user manuals), phone lookup application migration, and 3-month direct client project continuity.",
+  "mainLabor": "Contributed to internal automation initiatives using JavaScript ES6. Subsequently focused on fullstack development with Spring Boot and Angular, authoring technical and user manuals for delivered systems. Participated in migrating an application designed to query telephone number data, including mobile network type, owner, and line attributes.",
+  "mainAchievement": "Assumed technical continuity for a project following the departure of its original lead, delivering client-requested features directly over 3 months with a primary focus on business logic and calculations.",
+  "mainStack": ["Java", "Spring Boot", "Angular", "JavaScript", "REST APIs"]
+}

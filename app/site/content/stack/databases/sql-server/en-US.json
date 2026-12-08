@@ -1,0 +1,8 @@
+{
+  "id": "sql-server",
+  "name": "SQL Server",
+  "category": "databases",
+  "categoryLabel": "Relational SQL Database",
+  "icon": "fa-solid fa-server",
+  "iconColor": "#CC292B"
+}

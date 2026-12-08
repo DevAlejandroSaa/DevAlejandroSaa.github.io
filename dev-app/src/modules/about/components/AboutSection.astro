@@ -1,0 +1,200 @@
+---
+import { SITE_CONFIG, SITE_LOCALE } from '@core/locales/site';
+import { ABOUT_LOCALE } from '@core/locales/about';
+
+const aboutEs = ABOUT_LOCALE['es-CL'];
+const aboutEn = ABOUT_LOCALE['en-US'];
+const siteEs = SITE_LOCALE['es-CL'];
+const siteEn = SITE_LOCALE['en-US'];
+---
+
+<section
+  id="acerca-de-mi"
+  class="scroll-mt-16 relative pt-2.5 pb-10 lg:pt-3 lg:pb-12 border-b border-stone-200/60 dark:border-amber-500/10 overflow-hidden"
+>
+  <div id="about-section-root" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Columna Izquierda: Tipografía y Acciones -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Kicker -->
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-widest uppercase text-amber-600 dark:text-amber-400">
+          <i class="fa-solid fa-code text-[#F59E0B] text-base" aria-hidden="true"></i>
+          <span data-about-kicker-es data-i18n-es>{aboutEs.kicker}</span>
+          <span data-about-kicker-en data-i18n-en>{aboutEn.kicker}</span>
+        </div>
+
+        <!-- Titular Principal y Nombre (Transversal) -->
+        <div>
+          <p class="text-base sm:text-lg text-stone-500 dark:text-amber-300/85 font-medium">
+            <span data-site-greeting-es data-i18n-es>{aboutEs.greeting}</span>
+            <span data-site-greeting-en data-i18n-en>{aboutEn.greeting}</span>
+          </p>
+          <h1 data-site-fullname class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-stone-900 dark:text-amber-300 font-heading mt-1">
+            {aboutEs.fullName}
+          </h1>
+          <p class="text-xl sm:text-2xl font-semibold text-stone-700 dark:text-amber-200 mt-2.5 font-heading">
+            <span data-about-role-es data-i18n-es>{aboutEs.role}</span>
+            <span data-about-role-en data-i18n-en>{aboutEn.role}</span>
+          </p>
+        </div>
+
+        <!-- Ubicación y Disponibilidad -->
+        <div class="flex items-center gap-2.5 text-sm text-stone-600 dark:text-amber-300/85 font-medium">
+          <i class="fa-solid fa-location-dot text-[#EF4444] text-base shrink-0" aria-hidden="true"></i>
+          <span data-about-location-es data-i18n-es>{aboutEs.location}</span>
+          <span data-about-location-en data-i18n-en>{aboutEn.location}</span>
+        </div>
+
+        <!-- Perfil Profesional -->
+        <div class="space-y-4 text-base sm:text-lg text-stone-700 dark:text-stone-200 leading-relaxed max-w-2xl">
+          <p data-about-bio-es data-i18n-es>{aboutEs.bio}</p>
+          <p data-about-bio-en data-i18n-en>{aboutEn.bio}</p>
+        </div>
+
+        <!-- 3 Acciones Transversales: LinkedIn, GitHub, Descargar CV por idioma -->
+        <div class="pt-2">
+          <div class="flex flex-wrap items-center gap-3.5">
+            <!-- 1. LinkedIn -->
+            <a
+              data-social-href="linkedin"
+              href={SITE_CONFIG.urls.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              title={aboutEs.social.linkedin}
+              aria-label={aboutEs.social.linkedinAriaLabel}
+              class="inline-flex items-center justify-center gap-2.5 px-5 py-3 min-h-[44px] rounded-xl border border-stone-300 dark:border-amber-500/30 bg-white dark:bg-stone-900/90 text-stone-800 dark:text-amber-200 hover:border-[#0A66C2] dark:hover:border-amber-400 hover:shadow-sm transition-all duration-150 cursor-pointer text-sm font-semibold group"
+            >
+              <i class="fa-brands fa-linkedin text-[#0A66C2] text-xl group-hover:scale-110 transition-transform" aria-hidden="true"></i>
+              <span data-site-linkedin-label-es data-i18n-es>{aboutEs.social.linkedin}</span>
+              <span data-site-linkedin-label-en data-i18n-en>{aboutEn.social.linkedin}</span>
+            </a>
+
+            <!-- 2. GitHub -->
+            <a
+              data-social-href="github"
+              href={SITE_CONFIG.urls.github}
+              target="_blank"
+              rel="noreferrer"
+              title={aboutEs.social.github}
+              aria-label={aboutEs.social.githubAriaLabel}
+              class="inline-flex items-center justify-center gap-2.5 px-5 py-3 min-h-[44px] rounded-xl border border-stone-300 dark:border-amber-500/30 bg-white dark:bg-stone-900/90 text-stone-800 dark:text-amber-200 hover:border-stone-500 dark:hover:border-amber-400 hover:shadow-sm transition-all duration-150 cursor-pointer text-sm font-semibold group"
+            >
+              <i class="fa-brands fa-github text-[#24292E] dark:text-[#F3F4F6] text-xl group-hover:scale-110 transition-transform" aria-hidden="true"></i>
+              <span data-site-github-label-es data-i18n-es>{aboutEs.social.github}</span>
+              <span data-site-github-label-en data-i18n-en>{aboutEn.social.github}</span>
+            </a>
+
+            <!-- 3. Descargar CV por idioma seleccionado -->
+            <a
+              id="download-cv-btn"
+              href={aboutEs.social.cvFilePath}
+              download={aboutEs.social.cvFileName}
+              data-href-es={aboutEs.social.cvFilePath}
+              data-href-en={aboutEn.social.cvFilePath}
+              data-download-es={aboutEs.social.cvFileName}
+              data-download-en={aboutEn.social.cvFileName}
+              title={aboutEs.social.downloadCv}
+              aria-label={aboutEs.social.downloadCvAriaLabel}
+              class="inline-flex items-center justify-center gap-2.5 px-5 py-3 min-h-[44px] rounded-xl bg-amber-500 hover:bg-amber-600 dark:bg-amber-400 dark:hover:bg-amber-300 text-stone-950 font-bold transition-all duration-150 cursor-pointer text-sm shadow-sm group"
+            >
+              <i class="fa-solid fa-file-pdf text-[#DC2626] text-lg group-hover:scale-110 transition-transform" aria-hidden="true"></i>
+              <span data-site-cv-label-es data-i18n-es>{aboutEs.social.downloadCv}</span>
+              <span data-site-cv-label-en data-i18n-en>{aboutEn.social.downloadCv}</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Métricas destacadas (centradas en valor y etiqueta) -->
+        <div
+          data-about-highlights
+          class="pt-6 border-t border-stone-200/80 dark:border-stone-800/80 grid grid-cols-3 gap-4 max-w-xl"
+        >
+          {aboutEs.highlights.map((hl, idx) => {
+            const hlEn = aboutEn.highlights[idx];
+            return (
+              <div class="flex flex-col items-center justify-center text-center px-2">
+                <div class="text-xl sm:text-2xl font-extrabold text-stone-900 dark:text-amber-300 font-heading text-center">
+                  <span data-i18n-es>{hl.value}</span>
+                  <span data-i18n-en>{hlEn?.value ?? hl.value}</span>
+                </div>
+                <div class="text-xs sm:text-sm text-stone-600 dark:text-amber-300/80 font-medium text-center mt-0.5">
+                  <span data-i18n-es>{hl.label}</span>
+                  <span data-i18n-en>{hlEn?.label ?? hl.label}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Imagen de Perfil (Transversal) -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="relative w-full max-w-md aspect-square">
+          <!-- Marco ambiental -->
+          <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-amber-500/20 to-amber-300/10 dark:from-amber-400/30 dark:to-amber-500/10 blur-xs -z-10"></div>
+
+          <div class="w-full h-full rounded-2xl overflow-hidden border-2 border-stone-200 dark:border-amber-500/40 bg-stone-100 dark:bg-stone-900 shadow-xl relative">
+            <img
+              id="profile-avatar-img"
+              src={aboutEs.avatarImage}
+              alt={aboutEs.avatar.alt}
+              referrerpolicy="no-referrer"
+              class="w-full h-full object-cover object-top hover:scale-102 transition-transform duration-500"
+            />
+            <div id="profile-avatar-fallback" class="w-full h-full hidden flex-col items-center justify-center p-8 bg-gradient-to-br from-stone-900 to-stone-950 text-amber-300 text-center">
+              <div data-site-initials class="w-24 h-24 rounded-full bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-3xl font-bold mb-4 font-heading">
+                {siteEs.identity.initials}
+              </div>
+              <div data-site-fullname class="text-xl font-bold">{aboutEs.fullName}</div>
+              <div class="text-sm text-amber-400/80 mt-1">
+                <span data-about-role-es data-i18n-es>{aboutEs.role}</span>
+                <span data-about-role-en data-i18n-en>{aboutEn.role}</span>
+              </div>
+            </div>
+
+            <!-- Subtítulo inferior -->
+            <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-stone-950/90 via-stone-950/50 to-transparent text-amber-200">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-mono">
+                <span class="flex items-center gap-2 text-amber-300">
+                  <i class="fa-brands fa-java text-[#E76F00] text-base" aria-hidden="true"></i>
+                  <span data-about-avatar-caption-es data-i18n-es>{aboutEs.avatar.caption}</span>
+                  <span data-about-avatar-caption-en data-i18n-en>{aboutEn.avatar.caption}</span>
+                </span>
+                <span data-about-avatar-city-es data-i18n-es class="text-amber-300/80">{aboutEs.avatar.cityTag}</span>
+                <span data-about-avatar-city-en data-i18n-en class="text-amber-300/80">{aboutEn.avatar.cityTag}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const img = document.getElementById('profile-avatar-img') as HTMLImageElement | null;
+  const fallback = document.getElementById('profile-avatar-fallback');
+  if (img && fallback) {
+    img.addEventListener('error', () => {
+      img.classList.add('hidden');
+      fallback.classList.remove('hidden');
+      fallback.classList.add('flex');
+    });
+  }
+
+  function syncCvDownload() {
+    const cvLink = document.getElementById('download-cv-btn') as HTMLAnchorElement | null;
+    if (!cvLink) return;
+    const locale = document.documentElement.getAttribute('data-locale') || 'es-CL';
+    const isEs = locale === 'es-CL';
+    cvLink.href = isEs
+      ? cvLink.getAttribute('data-href-es') || '/cv/es-CL/CV_Alejandro_Saa_ES.pdf'
+      : cvLink.getAttribute('data-href-en') || '/cv/en-US/CV_Alejandro_Saa_EN.pdf';
+    cvLink.download = isEs
+      ? cvLink.getAttribute('data-download-es') || 'CV_Alejandro_Saa_ES.pdf'
+      : cvLink.getAttribute('data-download-en') || 'CV_Alejandro_Saa_EN.pdf';
+  }
+
+  syncCvDownload();
+  window.addEventListener('portfolio:locale-change', syncCvDownload);
+</script>

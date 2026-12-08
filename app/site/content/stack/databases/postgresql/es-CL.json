@@ -1,0 +1,8 @@
+{
+  "id": "postgresql",
+  "name": "PostgreSQL",
+  "category": "databases",
+  "categoryLabel": "Base de datos SQL Relacional",
+  "icon": "fa-solid fa-database",
+  "iconColor": "#336791"
+}

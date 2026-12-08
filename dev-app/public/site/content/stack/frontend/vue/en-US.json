@@ -1,0 +1,8 @@
+{
+  "id": "vue",
+  "name": "Vue 3",
+  "category": "frontend",
+  "categoryLabel": "Frontend Framework",
+  "icon": "fa-brands fa-vuejs",
+  "iconColor": "#42B883"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "more-learning",
+  "category": "learning",
+  "tabLabel": "Estudio Autónomo",
+  "title": "Estudio Autónomo & Aprendizaje Constante",
+  "subtitle": "Lectura técnica continua, fuentes diversas y seguimiento activo del mercado.",
+  "image": "/assets/images/more-about-me/learning.jpg",
+  "imageAlt": "Escritorio de estudio nocturno con libros técnicos, cuadernos de arquitectura y diagramas",
+  "description": "Gran parte de mi formación técnica nace del estudio autónomo. He recorrido cientos de libros técnicos, documentos en PDF, blogs especializados y foros de ingeniería porque disfruto entender cómo funcionan las herramientas desde su base, más allá de la superficie.\n\nTambién recurro con frecuencia a charlas y material técnico en distintos idiomas. Incluso cuando el idioma presenta una barrera, sigo de cerca el código, los diagramas y la lógica del sistema hasta asimilar el concepto completo y aplicarlo con seguridad.\n\nAdemás, reviso periódicamente ofertas laborales reales para observar qué tecnologías y prácticas está demandando la industria, estudiarlas con calma por mi cuenta y mantener mi criterio vigente.",
+  "bulletPoints": [
+    "Capacidad para dominar tecnologías y dominios nuevos de forma autónoma y ordenada.",
+    "Criterio técnico respaldado por lectura constante de libros, documentación y foros.",
+    "Actualización continua guiada por las necesidades reales del mercado."
+  ]
+}

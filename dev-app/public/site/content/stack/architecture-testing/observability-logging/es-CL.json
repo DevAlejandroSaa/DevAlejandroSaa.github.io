@@ -1,0 +1,16 @@
+{
+  "id": "observability-logging",
+  "name": "Observabilidad & Logging",
+  "category": "architecture-testing",
+  "categoryLabel": "Trazabilidad, Logs & Métricas",
+  "icon": "fa-solid fa-file-lines",
+  "iconColor": "#6366F1",
+  "complements": [
+    "SLF4J",
+    "Logback",
+    "Logs estructurados",
+    "Spring Actuator",
+    "Trazabilidad",
+    "Grafana"
+  ]
+}

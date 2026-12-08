@@ -1,0 +1,41 @@
+{
+  "id": "everis-p3-telecom-migration",
+  "periodId": "2021-2022",
+  "order": 3,
+  "tabLabel": "Consulta Telefónica",
+  "title": "Migración de aplicación de consulta de números telefónicos",
+  "roleContext": "Fullstack · Migración Telecom",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Detalles",
+      "kind": "details",
+      "title": "Detalles de la Migración",
+      "summary": "Migrar una aplicación orientada a la consulta de información sobre números telefónicos, incluyendo tipo de red móvil, propietario y características técnicas de la línea.",
+      "bullets": [
+        "Participación en la migración de la aplicación corporativa dedicada a la consulta de información telefónica.",
+        "Gestión de datos asociados a propietarios de líneas, tipo de red móvil y características técnicas de numeración.",
+        "Adaptación de las funcionalidades de consulta al nuevo entorno asegurando la continuidad operativa."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Logros & Métricas",
+      "kind": "achievements",
+      "title": "Resultados",
+      "metrics": [
+        { "label": "Alcance", "value": "Migración", "context": "Consulta de red móvil y propietario" }
+      ],
+      "bullets": [
+        "Migración completada preservando las consultas de tipo de red móvil, propietario y características de los números telefónicos."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Stack Tecnológico",
+      "technologies": ["Java", "Spring Boot", "Angular", "APIs REST"]
+    }
+  ]
+}

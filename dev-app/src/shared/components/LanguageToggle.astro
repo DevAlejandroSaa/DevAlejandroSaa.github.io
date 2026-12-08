@@ -1,0 +1,47 @@
+---
+// LanguageToggle.astro
+---
+
+<div class="relative inline-flex items-center rounded-lg border border-stone-200 bg-white/95 dark:bg-stone-900/95 dark:border-amber-500/30 px-2 py-1 shadow-xs transition-colors">
+  <select
+    id="language-select"
+    aria-label="Seleccionar idioma / Select language"
+    class="text-xs font-semibold bg-transparent text-stone-800 dark:text-amber-200 focus:outline-none focus:ring-0 cursor-pointer pr-4 py-0.5 font-sans appearance-none"
+  >
+    <option value="es-CL" class="bg-white text-stone-900 dark:bg-stone-900 dark:text-amber-200">
+      🇨🇱 Español
+    </option>
+    <option value="en-US" class="bg-white text-stone-900 dark:bg-stone-900 dark:text-amber-200">
+      🇺🇸 English
+    </option>
+  </select>
+
+  <i class="fa-solid fa-chevron-down text-[9px] text-[#F59E0B] pointer-events-none -ml-3 mr-0.5" aria-hidden="true"></i>
+</div>
+
+<script>
+  import { setLocale, localeStore } from '@core/i18n/i18n.store';
+  import type { Locale } from '@core/types/portfolio.types';
+
+  const select = document.getElementById('language-select') as HTMLSelectElement | null;
+  if (select) {
+    // Initial sync
+    const current = (localStorage.getItem('portfolio_locale') as Locale) || 'es-CL';
+    select.value = current;
+
+    select.addEventListener('change', (e) => {
+      const target = e.target as HTMLSelectElement;
+      const newLocale = target.value as Locale;
+      setLocale(newLocale);
+      document.documentElement.setAttribute('data-locale', newLocale);
+      document.documentElement.lang = newLocale.startsWith('es') ? 'es' : 'en';
+      window.dispatchEvent(new CustomEvent('portfolio:locale-change', { detail: newLocale }));
+    });
+  }
+
+  localeStore.subscribe((locale) => {
+    if (select && select.value !== locale) {
+      select.value = locale;
+    }
+  });
+</script>

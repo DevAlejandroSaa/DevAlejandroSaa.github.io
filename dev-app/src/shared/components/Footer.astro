@@ -1,0 +1,111 @@
+---
+import { SITE_CONFIG, SITE_LOCALE } from '@core/locales/site';
+
+const siteEs = SITE_LOCALE['es-CL'];
+const siteEn = SITE_LOCALE['en-US'];
+---
+
+<footer class="w-full border-t border-stone-200 dark:border-amber-500/20 bg-stone-100/70 dark:bg-stone-950 py-12 transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <!-- Info marca -->
+      <div class="space-y-1.5 text-center md:text-left">
+        <div class="text-base font-bold text-stone-900 dark:text-amber-300 font-heading">
+          <span data-site-footer-brand-es data-i18n-es>{siteEs.footer.brandTitle}</span>
+          <span data-site-footer-brand-en data-i18n-en>{siteEn.footer.brandTitle}</span>
+        </div>
+        <p class="text-xs text-stone-500 dark:text-amber-200/60 max-w-md">
+          <span data-site-footer-tagline-es data-i18n-es>{siteEs.footer.tagline}</span>
+          <span data-site-footer-tagline-en data-i18n-en>{siteEn.footer.tagline}</span>
+        </p>
+      </div>
+
+      <!-- Hora local de Santiago de Chile -->
+      <div class="flex items-center gap-2 text-xs text-stone-600 dark:text-amber-300/80 font-mono">
+        <i class="fa-regular fa-clock text-[#F59E0B]" aria-hidden="true"></i>
+        <span>
+          <span data-site-footer-clock-es data-i18n-es>{siteEs.footer.clockLabel}</span>
+          <span data-site-footer-clock-en data-i18n-en>{siteEn.footer.clockLabel}</span>
+        </span>
+        <span id="santiago-clock" class="font-semibold text-stone-900 dark:text-amber-200 tabular-nums">
+          --:--:--
+        </span>
+      </div>
+
+      <!-- Redes y botón de retorno al inicio -->
+      <div class="flex items-center gap-4 text-xs font-medium">
+        <a
+          data-social-href="github"
+          href={SITE_CONFIG.urls.github}
+          target="_blank"
+          rel="noreferrer"
+          class="flex items-center gap-1.5 text-stone-600 hover:text-stone-900 dark:text-amber-300/80 dark:hover:text-amber-200 transition-colors"
+        >
+          <i class="fa-brands fa-github text-[#181717] dark:text-[#f0f6fc] text-sm" aria-hidden="true"></i>
+          <span data-site-github-label-es data-i18n-es>{siteEs.social.githubLabel}</span>
+          <span data-site-github-label-en data-i18n-en>{siteEn.social.githubLabel}</span>
+        </a>
+        <span class="text-stone-300 dark:text-amber-500/30">·</span>
+        <a
+          data-social-href="linkedin"
+          href={SITE_CONFIG.urls.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          class="flex items-center gap-1.5 text-stone-600 hover:text-stone-900 dark:text-amber-300/80 dark:hover:text-amber-200 transition-colors"
+        >
+          <i class="fa-brands fa-linkedin text-[#0A66C2] text-sm" aria-hidden="true"></i>
+          <span data-site-linkedin-label-es data-i18n-es>{siteEs.social.linkedinLabel}</span>
+          <span data-site-linkedin-label-en data-i18n-en>{siteEn.social.linkedinLabel}</span>
+        </a>
+        <span class="text-stone-300 dark:text-amber-500/30">·</span>
+        <button
+          id="back-to-top-btn"
+          type="button"
+          aria-label={siteEs.footer.scrollToTopAriaLabel}
+          class="p-2 rounded-lg border border-stone-200 dark:border-amber-500/30 text-stone-600 hover:text-stone-900 dark:text-amber-300 dark:hover:text-amber-200 hover:bg-stone-200/50 dark:hover:bg-stone-900 transition-colors cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-up text-[#F59E0B] text-xs" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-stone-200/60 dark:border-stone-900 text-center text-xs text-stone-400 dark:text-amber-400/40">
+      © {new Date().getFullYear()} <span data-site-copyright-owner-es data-i18n-es>{siteEs.footer.copyrightOwner}</span><span data-site-copyright-owner-en data-i18n-en>{siteEn.footer.copyrightOwner}</span>
+      <span data-site-copyright-suffix-es data-i18n-es>{siteEs.footer.copyrightSuffix}</span>
+      <span data-site-copyright-suffix-en data-i18n-en>{siteEn.footer.copyrightSuffix}</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import { smoothScrollToY } from '@core/utils/smooth-scroll';
+
+  function updateSantiagoClock() {
+    const clockEl = document.getElementById('santiago-clock');
+    if (!clockEl) return;
+    try {
+      const now = new Date();
+      const formatted = new Intl.DateTimeFormat('es-CL', {
+        timeZone: 'America/Santiago',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(now);
+      clockEl.textContent = formatted;
+    } catch {
+      clockEl.textContent = 'UTC-3';
+    }
+  }
+
+  updateSantiagoClock();
+  setInterval(updateSantiagoClock, 1000);
+
+  const topBtn = document.getElementById('back-to-top-btn');
+  if (topBtn && topBtn.dataset.topBound !== '1') {
+    topBtn.dataset.topBound = '1';
+    topBtn.addEventListener('click', () => {
+      smoothScrollToY(0);
+    });
+  }
+</script>

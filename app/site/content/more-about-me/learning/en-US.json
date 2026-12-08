@@ -1,0 +1,15 @@
+{
+  "id": "more-learning",
+  "category": "learning",
+  "tabLabel": "Autonomous Study",
+  "title": "Autonomous Study & Continuous Learning",
+  "subtitle": "Continuous technical reading, diverse sources, and active market awareness.",
+  "image": "/assets/images/more-about-me/learning.jpg",
+  "imageAlt": "Architectural study desk with technical books, notebooks, and system node diagrams",
+  "description": "A large part of my technical foundation comes from independent study. I have read hundreds of technical books, PDFs, engineering blogs, and forums because I genuinely enjoy understanding how systems work beneath the surface.\n\nI also study technical talks and resources in multiple languages. Even when language is not a comfort zone, I follow the code, diagrams, and system behavior closely until the underlying concept is clear and ready to apply.\n\nIn parallel, I regularly review real industry job postings to see which technologies and practices teams are adopting, study them methodically on my own, and keep my skill set current.",
+  "bulletPoints": [
+    "Ability to adopt unfamiliar stacks and technical domains independently and efficiently.",
+    "Solid judgment grounded in continuous study of books, documentation, and technical forums.",
+    "Ongoing professional growth guided by real industry demand."
+  ]
+}

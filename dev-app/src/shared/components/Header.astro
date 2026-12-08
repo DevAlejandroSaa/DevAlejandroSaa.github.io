@@ -1,0 +1,174 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import LanguageToggle from './LanguageToggle.astro';
+import { SITE_LOCALE } from '@core/locales/site';
+
+const siteEs = SITE_LOCALE['es-CL'];
+const siteEn = SITE_LOCALE['en-US'];
+
+const navLinks = [
+  { key: 'about', id: 'acerca-de-mi', es: siteEs.header.nav.about, en: siteEn.header.nav.about },
+  { key: 'experience', id: 'experiencia', es: siteEs.header.nav.experience, en: siteEn.header.nav.experience },
+  { key: 'education', id: 'educacion', es: siteEs.header.nav.education, en: siteEn.header.nav.education },
+  { key: 'projects', id: 'proyectos', es: siteEs.header.nav.projects, en: siteEn.header.nav.projects },
+  { key: 'stack', id: 'stack', es: siteEs.header.nav.stack, en: siteEn.header.nav.stack },
+  { key: 'moreAboutMe', id: 'mas-sobre-mi', es: siteEs.header.nav.moreAboutMe, en: siteEn.header.nav.moreAboutMe },
+];
+---
+
+<header id="site-header" class="sticky top-0 z-40 w-full backdrop-blur-md bg-stone-50/90 dark:bg-stone-950/90 border-b border-stone-200/80 dark:border-amber-500/20 transition-all duration-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+    <!-- Zone 1: Marca / Wordmark -->
+    <button
+      type="button"
+      data-scroll-to="acerca-de-mi"
+      class="text-lg sm:text-xl font-bold tracking-tight text-stone-900 dark:text-amber-300 hover:text-amber-600 dark:hover:text-amber-200 transition-colors whitespace-nowrap shrink-0 font-heading cursor-pointer text-left"
+    >
+      <span data-site-brand-es data-i18n-es>{siteEs.identity.brandName}</span>
+      <span data-site-brand-en data-i18n-en>{siteEn.identity.brandName}</span>
+    </button>
+
+    <!-- Zone 2: Enlaces de navegación desktop -->
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-stone-600 dark:text-amber-200/85">
+      {navLinks.map((link) => (
+        <button
+          type="button"
+          data-scroll-to={link.id}
+          class="hover:text-stone-950 dark:hover:text-amber-300 transition-colors whitespace-nowrap shrink-0 relative py-1.5 cursor-pointer after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-amber-500 after:transition-all hover:after:w-full"
+        >
+          <span data-site-nav-es={link.key} data-i18n-es>{link.es}</span>
+          <span data-site-nav-en={link.key} data-i18n-en>{link.en}</span>
+        </button>
+      ))}
+    </nav>
+
+    <!-- Zone 3: Acciones primarias y único CTA de contacto ("Contacto") -->
+    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+      <LanguageToggle />
+      <ThemeToggle />
+
+      <!-- Único botón de contacto para evitar redundancia en el menú -->
+      <button
+        type="button"
+        data-scroll-to="contacto"
+        class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg bg-stone-900 text-stone-50 hover:bg-stone-800 dark:bg-amber-400 dark:text-stone-950 dark:hover:bg-amber-300 transition-colors whitespace-nowrap shrink-0 shadow-xs cursor-pointer"
+      >
+        <i class="fa-regular fa-paper-plane text-amber-400 dark:text-stone-950 text-sm" aria-hidden="true"></i>
+        <span data-site-contact-btn-es data-i18n-es>{siteEs.header.contactButtonLabel}</span>
+        <span data-site-contact-btn-en data-i18n-en>{siteEn.header.contactButtonLabel}</span>
+      </button>
+
+      <!-- Botón Menú móvil -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-label={siteEs.header.mobileMenuAriaLabel}
+        class="lg:hidden p-2 text-stone-600 hover:text-stone-950 dark:text-amber-300 dark:hover:text-amber-200 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-900 cursor-pointer"
+      >
+        <i id="hamburger-icon" class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+        <i id="close-icon" class="fa-solid fa-xmark text-lg hidden" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Drawer móvil -->
+  <div id="mobile-menu" class="hidden lg:hidden border-b border-stone-200 dark:border-amber-500/20 bg-stone-50/98 dark:bg-stone-950/98 px-5 py-4 space-y-3">
+    <nav class="flex flex-col space-y-2.5">
+      {navLinks.map((link) => (
+        <button
+          type="button"
+          data-scroll-to={link.id}
+          class="mobile-nav-btn text-left text-sm font-medium text-stone-700 hover:text-stone-950 dark:text-amber-200 dark:hover:text-amber-300 py-1 cursor-pointer"
+        >
+          <span data-site-nav-es={link.key} data-i18n-es>{link.es}</span>
+          <span data-site-nav-en={link.key} data-i18n-en>{link.en}</span>
+        </button>
+      ))}
+      <div class="pt-2 border-t border-stone-200 dark:border-stone-800">
+        <button
+          type="button"
+          data-scroll-to="contacto"
+          class="mobile-nav-btn inline-flex w-full justify-center items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-stone-900 text-stone-50 dark:bg-amber-400 dark:text-stone-950 cursor-pointer"
+        >
+          <i class="fa-regular fa-paper-plane text-xs" aria-hidden="true"></i>
+          <span data-site-contact-btn-es data-i18n-es>{siteEs.header.contactButtonLabel}</span>
+          <span data-site-contact-btn-en data-i18n-en>{siteEn.header.contactButtonLabel}</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { smoothScrollToY } from '@core/utils/smooth-scroll';
+
+  function setupNavigation() {
+    if (document.body.dataset.headerNavBound === '1') return;
+    document.body.dataset.headerNavBound = '1';
+
+    document.addEventListener('click', (e) => {
+      const anyModalOpen = ['project-modal', 'experience-modal', 'education-doc-modal'].some((id) => {
+        const el = document.getElementById(id);
+        return Boolean(el && !el.classList.contains('hidden'));
+      });
+      const rawTarget = e.target;
+      if (!(rawTarget instanceof Element)) return;
+      if (anyModalOpen && rawTarget.closest('#site-header')) return;
+
+      const target = rawTarget as HTMLElement;
+      const scrollBtn = target.closest('[data-scroll-to]') as HTMLElement | null;
+      if (scrollBtn) {
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburger = document.getElementById('hamburger-icon');
+        const close = document.getElementById('close-icon');
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          hamburger?.classList.remove('hidden');
+          close?.classList.add('hidden');
+        }
+
+        const targetId = scrollBtn.getAttribute('data-scroll-to');
+        if (targetId) {
+          if (targetId === 'acerca-de-mi') {
+            smoothScrollToY(0);
+          } else {
+            const el = document.getElementById(targetId);
+            if (el) {
+              const siteHeader = document.getElementById('site-header');
+              const headerHeight = siteHeader ? siteHeader.getBoundingClientRect().height : 65;
+              const anchorEl = (el.querySelector('[data-section-header]') as HTMLElement | null) ?? el;
+              const targetTop = Math.max(
+                0,
+                anchorEl.getBoundingClientRect().top + window.scrollY - headerHeight - 8
+              );
+              smoothScrollToY(targetTop);
+            }
+          }
+        }
+        return;
+      }
+
+      const toggleBtn = target.closest('#mobile-menu-toggle');
+      if (toggleBtn) {
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburger = document.getElementById('hamburger-icon');
+        const close = document.getElementById('close-icon');
+        if (!mobileMenu) return;
+
+        const isClosed = mobileMenu.classList.contains('hidden');
+        if (isClosed) {
+          mobileMenu.classList.remove('hidden');
+          hamburger?.classList.add('hidden');
+          close?.classList.remove('hidden');
+        } else {
+          mobileMenu.classList.add('hidden');
+          hamburger?.classList.remove('hidden');
+          close?.classList.add('hidden');
+        }
+      }
+    });
+  }
+
+  setupNavigation();
+  document.addEventListener('astro:page-load', setupNavigation);
+</script>

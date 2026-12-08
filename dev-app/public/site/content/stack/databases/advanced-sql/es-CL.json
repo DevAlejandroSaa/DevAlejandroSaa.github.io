@@ -1,0 +1,14 @@
+{
+  "id": "advanced-sql",
+  "name": "SQL Avanzado",
+  "category": "databases",
+  "categoryLabel": "Consultas & Optimización SQL",
+  "icon": "fa-solid fa-table",
+  "iconColor": "#0EA5E9",
+  "complements": [
+    "CTE",
+    "Triggers",
+    "Índices",
+    "Procedimientos almacenados"
+  ]
+}

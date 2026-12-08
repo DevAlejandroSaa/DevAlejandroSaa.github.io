@@ -1,0 +1,15 @@
+{
+  "id": "more-philosophy",
+  "category": "philosophy",
+  "tabLabel": "Teams & Mentoring",
+  "title": "Helping Teams & Supporting Colleagues",
+  "subtitle": "Practical knowledge sharing and collaboration across parallel initiatives.",
+  "image": "/assets/images/more-about-me/philosophy.jpg",
+  "imageAlt": "Three parallel glass workflow tracks linked by luminous amber bridges and synchronized brass rings",
+  "description": "Across every role and project I have joined, I have trained and supported both immediate teammates and colleagues from other teams. I see software delivery as a shared effort where helping peers grow strengthens everyone's results.\n\nI share what I know openly and practically. Whenever a teammate runs into a technical blocker or complex flow, I walk through the reasoning clearly with them until they feel confident handling it independently.\n\nI have also worked across multiple projects concurrently, organizing my priorities carefully to meet my own deliverables while remaining available whenever another team needs support.",
+  "bulletPoints": [
+    "Hands-on mentoring that helps teammates build technical confidence and autonomy.",
+    "Steady cross-team collaboration to unblock shared challenges across squads.",
+    "Structured time management across multiple concurrent initiatives."
+  ]
+}

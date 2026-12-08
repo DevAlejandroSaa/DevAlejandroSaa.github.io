@@ -1,0 +1,15 @@
+{
+  "id": "more-problem-solving",
+  "category": "problem-solving",
+  "tabLabel": "Problem Solving",
+  "title": "Problem Solving & Solutions That Last",
+  "subtitle": "Solutions designed to hold up over time rather than fragile shortcuts.",
+  "image": "/assets/images/more-about-me/problem-solving.jpg",
+  "imageAlt": "Tangled wireframe lines converging through an amber prism into a solid golden structural truss",
+  "description": "As a professional habit, when I solve a problem I focus on delivering a lasting, high-quality fix. I avoid temporary patches that merely hide a symptom only to trigger recurring issues later on.\n\nBefore making changes, I review how every part of the system interacts so I can address the root cause cleanly. That leaves the codebase stable, predictable, and straightforward for anyone maintaining it next.\n\nPaying attention to those details takes discipline when closing out work, and I consistently prefer upholding that standard over risking the project's future stability.",
+  "bulletPoints": [
+    "Root-cause focus that resolves issues cleanly instead of letting them resurface.",
+    "Clear, well-structured work that stays easy for the rest of the team to maintain.",
+    "Preventive engineering care that minimizes future rework and production surprises."
+  ]
+}

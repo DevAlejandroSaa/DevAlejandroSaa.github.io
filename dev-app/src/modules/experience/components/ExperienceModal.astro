@@ -1,0 +1,461 @@
+---
+import { EXPERIENCE_LOCALE } from '@core/locales/experience';
+import { getExperienceSectionIconMeta } from '@core/locales/tech-icon';
+import CompanyLogo from './CompanyLogo.astro';
+import ExperienceSectionContent from './ExperienceSectionContent.astro';
+
+const expLocaleEs = EXPERIENCE_LOCALE['es-CL'];
+const expLocaleEn = EXPERIENCE_LOCALE['en-US'];
+
+const expListEs = expLocaleEs.items;
+const expListEn = expLocaleEn.items;
+const multimediaTitleEs = expLocaleEs.modalUI.multimediaTitle ?? 'Imágenes, Esquemas & Multimedia';
+const multimediaTitleEn = expLocaleEn.modalUI.multimediaTitle ?? 'Images, Schemas & Multimedia';
+---
+
+<div
+  id="experience-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="exp-modal-aria-title"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 overflow-y-auto"
+>
+  <!-- Backdrop -->
+  <div
+    id="exp-modal-backdrop"
+    class="fixed inset-0 bg-stone-950/75 backdrop-blur-xs transition-opacity duration-200"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Modal Surface (Tamaño fijo idéntico al modal de Proyectos) -->
+  <div
+    class="relative w-full max-w-5xl my-auto bg-white dark:bg-stone-900 border border-stone-200 dark:border-amber-500/30 rounded-2xl shadow-2xl z-10 overflow-hidden text-stone-900 dark:text-stone-100 flex flex-col h-[88vh] sm:h-[84vh] max-h-[820px] min-h-[500px]"
+  >
+    <h2 id="exp-modal-aria-title" class="sr-only">
+      {expLocaleEs.modalUI.defaultTitle}
+    </h2>
+
+    <!-- Botón de cierre fijo arriba a la derecha -->
+    <button
+      type="button"
+      id="exp-modal-close-btn"
+      aria-label={expLocaleEs.modalUI.closeAriaLabel}
+      class="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 p-2.5 text-stone-500 hover:text-stone-800 dark:text-amber-400/70 dark:hover:text-amber-300 rounded-lg hover:bg-stone-200/70 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+    >
+      <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+    </button>
+
+    <!-- Contenedor principal -->
+    <div id="experience-modal-body" class="flex-1 min-h-0 overflow-hidden flex flex-col">
+      {expListEs.map((exp, expIdx) => {
+        const expEn = expListEn[expIdx] ?? exp;
+        const firstProject = exp.projects[0];
+        const firstSection = firstProject?.sections[0];
+
+        return (
+          <div
+            data-exp-modal-item={exp.id}
+            data-first-project={firstProject?.id ?? ''}
+            data-first-section={firstSection?.id ?? ''}
+            data-aria-title-es={`${exp.role} — ${exp.companyName}`}
+            data-aria-title-en={`${expEn.role} — ${expEn.companyName}`}
+            class="exp-modal-item hidden flex-col h-full min-h-0"
+          >
+            <!-- PARTE SUPERIOR: Ocupa las filas necesarias con Empresa, Periodo y Puesto -->
+            <div class="shrink-0 p-4 sm:p-6 pr-14 sm:pr-16 border-b border-stone-200 dark:border-stone-800 bg-stone-50/80 dark:bg-stone-950/75 space-y-2.5">
+              <div class="flex items-center gap-3.5 sm:gap-4">
+                <div class="w-16 h-12 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-amber-500/30 flex items-center justify-center p-1.5 shrink-0 shadow-2xs">
+                  <CompanyLogo companyId={exp.companyName} logo={exp.logo} className="w-full h-full object-contain" />
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-lg sm:text-2xl font-bold text-stone-900 dark:text-amber-300 font-heading leading-tight">
+                    {exp.companyName}
+                  </h3>
+                  <p class="mt-0.5 text-sm sm:text-base font-semibold text-amber-700 dark:text-amber-200">
+                    <span data-i18n-es>{exp.role}</span>
+                    <span data-i18n-en>{expEn.role}</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-mono text-stone-600 dark:text-amber-200/80">
+                <span class="inline-flex items-center gap-1.5">
+                  <i class="fa-regular fa-calendar text-amber-500 text-xs sm:text-sm" aria-hidden="true"></i>
+                  <span data-i18n-es>{exp.periodLabel}</span>
+                  <span data-i18n-en>{expEn.periodLabel}</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span class="inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-location-dot text-[#EF4444] text-xs sm:text-sm" aria-hidden="true"></i>
+                  <span data-i18n-es>{exp.location}</span>
+                  <span data-i18n-en>{expEn.location}</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span class="inline-flex items-center gap-1.5 tabular-nums">
+                  <i class="fa-solid fa-diagram-project text-[#10B981] text-xs sm:text-sm" aria-hidden="true"></i>
+                  <span data-i18n-es>
+                    {exp.projects.length} {exp.projects.length === 1 ? expLocaleEs.modalUI.projectSingular : expLocaleEs.modalUI.projectPlural}
+                  </span>
+                  <span data-i18n-en>
+                    {expEn.projects.length} {expEn.projects.length === 1 ? expLocaleEn.modalUI.projectSingular : expLocaleEn.modalUI.projectPlural}
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            <!-- ABAJO DOS COLUMNAS: Izquierda scroll de contenido, Derecha proyectos + secciones desplegables -->
+            <div class="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 gap-4 lg:gap-6 p-4 sm:p-6 overflow-hidden">
+              <!-- COLUMNA IZQUIERDA: Contenido con scroll suave -->
+              <div
+                data-exp-scroll-pane
+                class="order-2 lg:order-1 flex-1 min-h-0 lg:col-span-8 lg:h-full overflow-y-auto scroll-smooth scrollbar-none pr-1 space-y-5"
+              >
+                {exp.projects.map((project, pIdx) => {
+                  const projectEn = expEn.projects[pIdx] ?? project;
+                  const isFirstProj = pIdx === 0;
+                  return (
+                    <div
+                      data-exp-project-content={project.id}
+                      data-parent-exp={exp.id}
+                      class={`exp-project-pane space-y-5 ${isFirstProj ? '' : 'hidden'}`}
+                    >
+                      <!-- Cabecera del proyecto activo -->
+                      <div class="space-y-1">
+                        {(project.roleContext || projectEn.roleContext) && (
+                          <p class="text-xs font-mono font-semibold text-amber-700 dark:text-amber-400">
+                            <span data-i18n-es>{project.roleContext ?? projectEn.roleContext}</span>
+                            <span data-i18n-en>{projectEn.roleContext ?? project.roleContext}</span>
+                          </p>
+                        )}
+                        <h3 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-amber-300 font-heading leading-snug">
+                          <span data-i18n-es>{project.title}</span>
+                          <span data-i18n-en>{projectEn.title}</span>
+                        </h3>
+                      </div>
+
+                      <!-- Secciones dinámicas del proyecto (solo la sección seleccionada es visible) -->
+                      {project.sections.length === 0 ? (
+                        <div class="rounded-xl border border-dashed border-stone-300 dark:border-amber-500/30 p-6 text-center text-sm text-stone-500 dark:text-stone-300">
+                          <span data-i18n-es>{expLocaleEs.modalUI.emptySectionsTitle}</span>
+                          <span data-i18n-en>{expLocaleEn.modalUI.emptySectionsTitle}</span>
+                        </div>
+                      ) : (
+                        project.sections.map((section, sIdx) => {
+                          const sectionEn = projectEn.sections[sIdx] ?? section;
+                          return (
+                            <div
+                              data-exp-section-pane={section.id}
+                              data-project-id={project.id}
+                              data-parent-exp={exp.id}
+                              class={`exp-section-pane ${sIdx === 0 ? '' : 'hidden'}`}
+                            >
+                              <ExperienceSectionContent
+                                sectionEs={section}
+                                sectionEn={sectionEn}
+                                multimediaTitleEs={multimediaTitleEs}
+                                multimediaTitleEn={multimediaTitleEn}
+                                fallbackAlt={project.title}
+                              />
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <!-- COLUMNA DERECHA: Lista de proyectos; al elegir uno despliega sus secciones debajo -->
+              <aside class="order-1 lg:order-2 shrink-0 max-h-[34vh] lg:max-h-none lg:col-span-4 lg:h-full overflow-y-auto scrollbar-none flex flex-col p-3.5 sm:p-4 rounded-2xl bg-stone-50 dark:bg-stone-950/90 border border-stone-200 dark:border-amber-500/20 space-y-3">
+                <div class="flex items-center justify-between gap-2 px-1">
+                  <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-stone-600 dark:text-amber-400/85">
+                    <span data-i18n-es>{expLocaleEs.modalUI.projectsNavTitle}</span>
+                    <span data-i18n-en>{expLocaleEn.modalUI.projectsNavTitle}</span>
+                  </p>
+                  <span class="text-xs font-mono tabular-nums text-stone-500 dark:text-amber-300/75">
+                    {exp.projects.length}
+                  </span>
+                </div>
+
+                <div class="space-y-2">
+                  {exp.projects.map((project, pIdx) => {
+                    const projectEn = expEn.projects[pIdx] ?? project;
+                    const isFirstProj = pIdx === 0;
+                    const firstSecId = project.sections[0]?.id ?? '';
+                    return (
+                      <div data-exp-project-group={project.id} data-parent-exp={exp.id} class="space-y-1.5">
+                        <button
+                          type="button"
+                          data-exp-select-project={project.id}
+                          data-first-section={firstSecId}
+                          data-parent-exp={exp.id}
+                          aria-expanded={isFirstProj ? 'true' : 'false'}
+                          class={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm transition-all cursor-pointer text-left ${
+                            isFirstProj
+                              ? 'bg-amber-500 text-stone-950 font-bold shadow-xs'
+                              : 'bg-white dark:bg-stone-900 text-stone-800 dark:text-amber-200 font-semibold border border-stone-200 dark:border-amber-500/20 hover:border-amber-400'
+                          }`}
+                        >
+                          <span class="flex items-center gap-2 min-w-0">
+                            <i class="fa-solid fa-folder-open text-xs sm:text-sm shrink-0 opacity-85" aria-hidden="true"></i>
+                            <span class="truncate" data-i18n-es>{project.tabLabel}</span>
+                            <span class="truncate" data-i18n-en>{projectEn.tabLabel}</span>
+                          </span>
+                          <span
+                            data-exp-project-chevron
+                            class={`inline-flex items-center justify-center shrink-0 opacity-80 transition-transform duration-150 ${isFirstProj ? 'rotate-90' : ''}`}
+                            aria-hidden="true"
+                          >
+                            <i class="fa-solid fa-chevron-right text-[11px]"></i>
+                          </span>
+                        </button>
+
+                        <!-- Secciones desplegadas debajo del proyecto seleccionado -->
+                        {project.sections.length > 0 && (
+                          <div
+                            data-exp-project-sections={project.id}
+                            data-parent-exp={exp.id}
+                            class={`pl-3 ml-1.5 space-y-1 ${isFirstProj ? '' : 'hidden'}`}
+                          >
+                            {project.sections.map((section, sIdx) => {
+                              const sectionEn = projectEn.sections[sIdx] ?? section;
+                              const secIcon = getExperienceSectionIconMeta(section.kind, section.icon);
+                              const isFirstSec = sIdx === 0;
+                              return (
+                                <button
+                                  type="button"
+                                  data-exp-select-section={section.id}
+                                  data-project-id={project.id}
+                                  data-parent-exp={exp.id}
+                                  class={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-[13px] transition-all cursor-pointer text-left ${
+                                    isFirstSec
+                                      ? 'bg-amber-500/15 dark:bg-amber-400/20 text-amber-900 dark:text-amber-200 border border-amber-500/45 font-bold'
+                                      : 'bg-transparent text-stone-700 dark:text-stone-300 border border-transparent hover:bg-stone-200/60 dark:hover:bg-stone-800/70 font-medium'
+                                  }`}
+                                >
+                                  <i class={`${secIcon.icon} ${secIcon.color} text-xs shrink-0`} aria-hidden="true"></i>
+                                  <span class="truncate" data-i18n-es>{section.label}</span>
+                                  <span class="truncate" data-i18n-en>{sectionEn.label}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </aside>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</div>
+
+<script>
+  function setupExperienceModal() {
+    const modal = document.getElementById('experience-modal');
+    if (!modal || modal.dataset.expModalBound === '1') return;
+    modal.dataset.expModalBound = '1';
+
+    const backdrop = document.getElementById('exp-modal-backdrop');
+    const closeBtn = document.getElementById('exp-modal-close-btn');
+    const ariaTitle = document.getElementById('exp-modal-aria-title');
+    let activeExpTarget: HTMLElement | null = null;
+
+    function syncExpAriaTitle() {
+      if (!activeExpTarget || !ariaTitle) return;
+      const isEs = document.documentElement.getAttribute('data-locale') !== 'en-US';
+      ariaTitle.textContent = isEs
+        ? activeExpTarget.getAttribute('data-aria-title-es') || ''
+        : activeExpTarget.getAttribute('data-aria-title-en') || '';
+    }
+
+    function setSiteHeaderDisabled(disabled: boolean) {
+      const siteHeader = document.getElementById('site-header');
+      if (!siteHeader) return;
+      if (disabled) {
+        siteHeader.setAttribute('inert', '');
+        siteHeader.setAttribute('aria-hidden', 'true');
+        siteHeader.classList.add('pointer-events-none', 'opacity-45', 'select-none');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburger = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          hamburger?.classList.remove('hidden');
+          closeIcon?.classList.add('hidden');
+        }
+      } else {
+        siteHeader.removeAttribute('inert');
+        siteHeader.removeAttribute('aria-hidden');
+        siteHeader.classList.remove('pointer-events-none', 'opacity-45', 'select-none');
+      }
+    }
+
+    function selectExperienceSection(
+      expId: string,
+      projectId: string,
+      sectionId: string,
+      scrollBehavior: ScrollBehavior = 'smooth'
+    ) {
+      if (!modal) return;
+      modal
+        .querySelectorAll(`[data-exp-select-section][data-project-id="${projectId}"][data-parent-exp="${expId}"]`)
+        .forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-exp-select-section') === sectionId;
+          btn.className = isCurrent
+            ? 'w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-[13px] transition-all cursor-pointer text-left bg-amber-500/15 dark:bg-amber-400/20 text-amber-900 dark:text-amber-200 border border-amber-500/45 font-bold'
+            : 'w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-[13px] transition-all cursor-pointer text-left bg-transparent text-stone-700 dark:text-stone-300 border border-transparent hover:bg-stone-200/60 dark:hover:bg-stone-800/70 font-medium';
+        });
+
+      modal
+        .querySelectorAll(`.exp-section-pane[data-project-id="${projectId}"][data-parent-exp="${expId}"]`)
+        .forEach((pane) => {
+          if (pane.getAttribute('data-exp-section-pane') === sectionId) {
+            pane.classList.remove('hidden');
+          } else {
+            pane.classList.add('hidden');
+          }
+        });
+
+      const scrollPane = modal.querySelector(
+        `[data-exp-modal-item="${expId}"] [data-exp-scroll-pane]`
+      ) as HTMLElement | null;
+      if (scrollPane) {
+        if (typeof scrollPane.scrollTo === 'function') {
+          scrollPane.scrollTo({ top: 0, behavior: scrollBehavior });
+        } else {
+          scrollPane.scrollTop = 0;
+        }
+      }
+    }
+
+    function selectExperienceProject(
+      expId: string,
+      projectId: string,
+      scrollBehavior: ScrollBehavior = 'smooth'
+    ) {
+      if (!modal) return;
+      let firstSectionId = '';
+
+      modal
+        .querySelectorAll(`[data-exp-select-project][data-parent-exp="${expId}"]`)
+        .forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-exp-select-project') === projectId;
+          btn.setAttribute('aria-expanded', isCurrent ? 'true' : 'false');
+          btn.className = isCurrent
+            ? 'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm transition-all cursor-pointer text-left bg-amber-500 text-stone-950 font-bold shadow-xs'
+            : 'w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm transition-all cursor-pointer text-left bg-white dark:bg-stone-900 text-stone-800 dark:text-amber-200 font-semibold border border-stone-200 dark:border-amber-500/20 hover:border-amber-400';
+
+          const chevron = btn.querySelector('[data-exp-project-chevron]');
+          if (chevron) {
+            chevron.classList.toggle('rotate-90', isCurrent);
+          }
+
+          if (isCurrent) {
+            firstSectionId = btn.getAttribute('data-first-section') || '';
+          }
+        });
+
+      modal
+        .querySelectorAll(`[data-exp-project-sections][data-parent-exp="${expId}"]`)
+        .forEach((secList) => {
+          if (secList.getAttribute('data-exp-project-sections') === projectId) {
+            secList.classList.remove('hidden');
+          } else {
+            secList.classList.add('hidden');
+          }
+        });
+
+      modal
+        .querySelectorAll(`.exp-project-pane[data-parent-exp="${expId}"]`)
+        .forEach((pane) => {
+          if (pane.getAttribute('data-exp-project-content') === projectId) {
+            pane.classList.remove('hidden');
+          } else {
+            pane.classList.add('hidden');
+          }
+        });
+
+      if (firstSectionId) {
+        selectExperienceSection(expId, projectId, firstSectionId, scrollBehavior);
+      }
+    }
+
+    function openExpModal(expId: string) {
+      if (!modal) return;
+      modal.querySelectorAll('.exp-modal-item').forEach((item) => {
+        item.classList.add('hidden');
+        item.classList.remove('flex');
+      });
+      const target = modal.querySelector(`[data-exp-modal-item="${expId}"]`) as HTMLElement | null;
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+        activeExpTarget = target;
+        syncExpAriaTitle();
+        const firstProj = target.getAttribute('data-first-project');
+        if (firstProj) {
+          selectExperienceProject(expId, firstProj, 'auto');
+        }
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      setSiteHeaderDisabled(true);
+    }
+
+    function closeExpModal() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      setSiteHeaderDisabled(false);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!(e.target instanceof Element)) return;
+      const target = e.target;
+      const trigger = target.closest('[data-open-exp-modal]') as HTMLElement | null;
+      if (trigger) {
+        const expId = trigger.getAttribute('data-open-exp-modal');
+        if (expId) openExpModal(expId);
+        return;
+      }
+
+      const projBtn = target.closest('[data-exp-select-project]') as HTMLElement | null;
+      if (projBtn) {
+        const projectId = projBtn.getAttribute('data-exp-select-project');
+        const parentExp = projBtn.getAttribute('data-parent-exp');
+        if (projectId && parentExp) selectExperienceProject(parentExp, projectId);
+        return;
+      }
+
+      const secBtn = target.closest('[data-exp-select-section]') as HTMLElement | null;
+      if (secBtn) {
+        const sectionId = secBtn.getAttribute('data-exp-select-section');
+        const projectId = secBtn.getAttribute('data-project-id');
+        const parentExp = secBtn.getAttribute('data-parent-exp');
+        if (sectionId && projectId && parentExp) {
+          selectExperienceSection(parentExp, projectId, sectionId);
+        }
+      }
+    });
+
+    window.addEventListener('portfolio:locale-change', syncExpAriaTitle);
+    backdrop?.addEventListener('click', closeExpModal);
+    closeBtn?.addEventListener('click', closeExpModal);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeExpModal();
+      }
+    });
+  }
+
+  setupExperienceModal();
+  document.addEventListener('astro:page-load', setupExperienceModal);
+</script>

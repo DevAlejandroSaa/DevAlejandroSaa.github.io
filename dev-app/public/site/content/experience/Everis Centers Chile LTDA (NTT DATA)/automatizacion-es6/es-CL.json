@@ -1,0 +1,40 @@
+{
+  "id": "everis-p1-automation",
+  "periodId": "2021-2022",
+  "order": 1,
+  "tabLabel": "Automatización ES6",
+  "title": "Proyectos de automatización interna con JavaScript ES6",
+  "roleContext": "Automatización · JavaScript ES6",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Detalles",
+      "kind": "details",
+      "title": "Detalles del Proyecto",
+      "summary": "Implementar soluciones de automatización para tareas y procesos operativos internos dentro de la compañía.",
+      "bullets": [
+        "Participación en iniciativas de automatización interna desarrolladas con JavaScript ES6.",
+        "Implementación de scripts orientados a automatizar flujos operativos y reducir la carga manual."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Logros & Métricas",
+      "kind": "achievements",
+      "title": "Resultados",
+      "metrics": [
+        { "label": "Tecnología", "value": "JavaScript ES6", "context": "Automatización interna" }
+      ],
+      "bullets": [
+        "Automatización de procesos operativos internos mediante JavaScript ES6."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Stack Tecnológico",
+      "technologies": ["JavaScript ES6", "Automatización de procesos"]
+    }
+  ]
+}

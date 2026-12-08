@@ -1,0 +1,8 @@
+{
+  "id": "angular",
+  "name": "Angular",
+  "category": "frontend",
+  "categoryLabel": "Frontend Framework",
+  "icon": "fa-brands fa-angular",
+  "iconColor": "#DD0031"
+}

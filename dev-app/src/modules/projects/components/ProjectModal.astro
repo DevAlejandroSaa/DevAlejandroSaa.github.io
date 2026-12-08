@@ -1,0 +1,576 @@
+---
+import { PROJECTS_LOCALE } from '@core/locales/projects';
+import { getStackSectionIconMeta } from '@core/locales/tech-icon';
+import TechBadge from '@shared/components/TechBadge.astro';
+import ProjectMediaList from './ProjectMediaList.astro';
+
+const projLocaleEs = PROJECTS_LOCALE['es-CL'];
+const projLocaleEn = PROJECTS_LOCALE['en-US'];
+
+const projectsEs = projLocaleEs.items;
+const projectsEn = projLocaleEn.items;
+const mediaTitleEs = projLocaleEs.modalUI.multimediaTitle ?? 'Imágenes, Esquemas & Multimedia';
+const mediaTitleEn = projLocaleEn.modalUI.multimediaTitle ?? 'Images, Schemas & Multimedia';
+const allStackLabelEs = projLocaleEs.modalUI.allStackSectionsLabel ?? 'Todas';
+const allStackLabelEn = projLocaleEn.modalUI.allStackSectionsLabel ?? 'All';
+---
+
+<div
+  id="project-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="project-modal-title"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 overflow-y-auto"
+>
+  <!-- Backdrop -->
+  <div
+    id="project-modal-backdrop"
+    class="fixed inset-0 bg-stone-950/75 backdrop-blur-xs transition-opacity duration-200"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Modal Surface (Tamaño fijo para no alterarse al cambiar de vista; solo el lado izquierdo hace scroll) -->
+  <div
+    class="relative w-full max-w-5xl my-auto bg-white dark:bg-stone-900 border border-stone-200 dark:border-amber-500/30 rounded-2xl shadow-2xl z-10 overflow-hidden text-stone-900 dark:text-stone-100 flex flex-col h-[88vh] sm:h-[82vh] max-h-[780px] min-h-[480px]"
+  >
+    <!-- Modal Header -->
+    <div class="flex items-start justify-between p-5 sm:p-6 border-b border-stone-100 dark:border-stone-800 shrink-0 bg-stone-50/70 dark:bg-stone-900/70">
+      <div>
+        <h3
+          id="project-modal-title"
+          class="text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-amber-300 font-heading"
+        >
+          {projLocaleEs.modalUI.defaultTitle}
+        </h3>
+        <p id="proj-modal-header-desc" class="mt-1 text-xs sm:text-sm text-stone-600 dark:text-amber-200/80">
+          {projLocaleEs.modalUI.defaultDescription}
+        </p>
+      </div>
+      <button
+        type="button"
+        id="project-modal-close-btn"
+        aria-label={projLocaleEs.modalUI.closeAriaLabel}
+        class="p-2.5 -mr-2 text-stone-500 hover:text-stone-800 dark:text-amber-400/70 dark:hover:text-amber-300 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors cursor-pointer"
+      >
+        <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Modal Body (sin scroll global; solo el panel izquierdo se desplaza) -->
+    <div id="project-modal-body" class="p-4 sm:p-6 flex-1 min-h-0 overflow-hidden flex flex-col">
+      {projectsEs.map((project, idx) => {
+        const projectEn = projectsEn[idx] ?? project;
+        const isInDev = project.status === 'in-development';
+        const canOpenDemo = !isInDev && Boolean(project.liveUrl && project.liveUrl.trim().length > 0);
+
+        return (
+          <div
+            data-project-modal-item={project.id}
+            data-title-es={project.title}
+            data-title-en={projectEn.title}
+            data-desc-es={project.categoryLabel || project.category}
+            data-desc-en={projectEn.categoryLabel || projectEn.category}
+            class="project-modal-item hidden h-full min-h-0"
+          >
+            <div class="flex flex-col lg:grid lg:grid-cols-12 gap-4 lg:gap-7 h-full min-h-0">
+              <!-- LADO IZQUIERDO: Único contenedor con desplazamiento vertical suave -->
+              <div data-proj-scroll-pane class="order-1 flex-1 min-h-0 lg:col-span-8 lg:h-full overflow-y-auto scroll-smooth pr-1 sm:pr-3 space-y-6">
+                <!-- Vista 1 (Seleccionada por defecto): DETALLES (Plantilla 1: Imagen + Nombre + Descripción completa + Multimedia) -->
+                <div data-proj-modal-pane="details" data-parent-project={project.id} class="proj-modal-pane space-y-5">
+                  <div class="relative w-full aspect-16/9 rounded-xl overflow-hidden border border-stone-200 dark:border-amber-500/20 bg-stone-100 dark:bg-stone-950">
+                    <img
+                      src={project.details.heroImage || project.image}
+                      alt={project.details.title || project.title}
+                      referrerpolicy="no-referrer"
+                      class="w-full h-full object-cover"
+                    />
+                    {isInDev && (
+                      <div class="pointer-events-none absolute top-6 -right-11 z-20 w-44 rotate-45 bg-amber-500 dark:bg-amber-400 text-stone-950 text-center py-1.5 shadow-lg border-y border-stone-950/20">
+                        <span class="text-xs font-extrabold uppercase tracking-wider">
+                          <span data-i18n-es>{projLocaleEs.sectionUI.card.inDevelopmentRibbon}</span>
+                          <span data-i18n-en>{projLocaleEn.sectionUI.card.inDevelopmentRibbon}</span>
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div class="space-y-3">
+                    <h4 class="text-xl sm:text-2xl font-bold text-stone-900 dark:text-amber-300 font-heading">
+                      <span data-i18n-es>{project.details.title || project.title}</span>
+                      <span data-i18n-en>{projectEn.details.title || projectEn.title}</span>
+                    </h4>
+                    <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                      <span data-i18n-es>{projLocaleEs.modalUI.fullDescriptionTitle}</span>
+                      <span data-i18n-en>{projLocaleEn.modalUI.fullDescriptionTitle}</span>
+                    </p>
+                    <p class="text-sm sm:text-base leading-relaxed text-stone-700 dark:text-stone-200 bg-stone-50 dark:bg-stone-950 p-4 sm:p-5 rounded-xl border border-stone-200 dark:border-stone-800">
+                      <span data-i18n-es>{project.details.fullDescription}</span>
+                      <span data-i18n-en>{projectEn.details.fullDescription}</span>
+                    </p>
+                  </div>
+
+                  <ProjectMediaList
+                    mediaEs={project.details.multimedia}
+                    mediaEn={projectEn.details.multimedia}
+                    sectionTitleEs={mediaTitleEs}
+                    sectionTitleEn={mediaTitleEn}
+                    typeLabelsEs={projLocaleEs.modalUI.mediaTypeLabels}
+                    typeLabelsEn={projLocaleEn.modalUI.mediaTypeLabels}
+                    fallbackAlt={project.title}
+                  />
+                </div>
+
+                <!-- Vista 2: DESGLOSE TÉCNICO (Plantilla 2: Párrafos explicativos + Diagramas + Multimedia) -->
+                <div data-proj-modal-pane="technical" data-parent-project={project.id} class="proj-modal-pane hidden space-y-6">
+                  {project.technicalBreakdown.paragraphs.length > 0 && (
+                    <div class="space-y-3">
+                      <h4 class="text-sm font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-2">
+                        <i class="fa-solid fa-microchip text-base" aria-hidden="true"></i>
+                        <span data-i18n-es>{projLocaleEs.modalUI.technicalParagraphsTitle}</span>
+                        <span data-i18n-en>{projLocaleEn.modalUI.technicalParagraphsTitle}</span>
+                      </h4>
+                      <div class="space-y-3">
+                        {project.technicalBreakdown.paragraphs.map((para, pIdx) => (
+                          <p class="text-sm sm:text-[15px] leading-relaxed text-stone-700 dark:text-stone-200 bg-stone-50 dark:bg-stone-950 p-4 rounded-xl border border-stone-200 dark:border-stone-800">
+                            <span data-i18n-es>{para}</span>
+                            <span data-i18n-en>{projectEn.technicalBreakdown.paragraphs[pIdx] ?? para}</span>
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {project.technicalBreakdown.diagrams.length > 0 && (
+                    <div class="space-y-4">
+                      <h4 class="text-sm font-bold uppercase tracking-wider text-stone-800 dark:text-amber-300 flex items-center gap-2">
+                        <i class="fa-solid fa-diagram-project text-[#8B5CF6] text-base" aria-hidden="true"></i>
+                        <span data-i18n-es>{projLocaleEs.modalUI.diagramsTitle}</span>
+                        <span data-i18n-en>{projLocaleEn.modalUI.diagramsTitle}</span>
+                      </h4>
+                      <div class="space-y-4">
+                        {project.technicalBreakdown.diagrams.map((diagram, dIdx) => {
+                          const diagramEn = projectEn.technicalBreakdown.diagrams[dIdx] ?? diagram;
+                          const nodesEs = diagram.nodes ?? [];
+                          const nodesEn = diagramEn.nodes ?? nodesEs;
+                          return (
+                            <div class="p-4 sm:p-5 rounded-xl bg-stone-100/80 dark:bg-stone-950 border border-stone-200 dark:border-amber-500/20 space-y-3">
+                              <div class="text-sm font-bold text-stone-900 dark:text-amber-300 font-heading">
+                                <span data-i18n-es>{diagram.title}</span>
+                                <span data-i18n-en>{diagramEn.title}</span>
+                              </div>
+                              {diagram.image && (
+                                <div class="rounded-lg overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+                                  <img
+                                    src={diagram.image}
+                                    alt={diagram.imageAlt || diagram.title}
+                                    referrerpolicy="no-referrer"
+                                    loading="lazy"
+                                    class="w-full max-h-[380px] object-contain mx-auto"
+                                  />
+                                </div>
+                              )}
+                              {nodesEs.length > 0 && (
+                                <div class="flex flex-wrap items-center gap-2">
+                                  {nodesEs.map((node, nIdx) => (
+                                    <>
+                                      <span class="px-3 py-2 rounded-lg bg-white dark:bg-stone-900 border border-stone-300 dark:border-amber-500/30 text-xs sm:text-sm font-mono font-semibold text-stone-800 dark:text-amber-200 shadow-2xs">
+                                        <span data-i18n-es>{node}</span>
+                                        <span data-i18n-en>{nodesEn[nIdx] ?? node}</span>
+                                      </span>
+                                      {nIdx < nodesEs.length - 1 && (
+                                        <i class="fa-solid fa-arrow-right text-amber-500 text-sm" aria-hidden="true"></i>
+                                      )}
+                                    </>
+                                  ))}
+                                </div>
+                              )}
+                              {diagram.caption && (
+                                <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+                                  <span data-i18n-es>{diagram.caption}</span>
+                                  <span data-i18n-en>{diagramEn.caption ?? diagram.caption}</span>
+                                </p>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  <ProjectMediaList
+                    mediaEs={project.technicalBreakdown.multimedia}
+                    mediaEn={projectEn.technicalBreakdown.multimedia}
+                    sectionTitleEs={mediaTitleEs}
+                    sectionTitleEn={mediaTitleEn}
+                    typeLabelsEs={projLocaleEs.modalUI.mediaTypeLabels}
+                    typeLabelsEn={projLocaleEn.modalUI.mediaTypeLabels}
+                    fallbackAlt={project.title}
+                  />
+                </div>
+
+                <!-- Vista 3: STACK COMPLETO (Plantilla 3: Escalable para Backend, Cloud, Monitoreo, Seguridad, etc.) -->
+                <div data-proj-modal-pane="stack" data-parent-project={project.id} class="proj-modal-pane hidden space-y-5">
+                  <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="text-sm font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-[#8B5CF6] text-base" aria-hidden="true"></i>
+                        <span data-i18n-es>{projLocaleEs.modalUI.stackSectionsTitle}</span>
+                        <span data-i18n-en>{projLocaleEn.modalUI.stackSectionsTitle}</span>
+                      </h4>
+                      <span class="text-xs font-mono text-stone-500 dark:text-amber-300/75">
+                        {project.stackTemplate.sections.length}
+                      </span>
+                    </div>
+
+                    {project.stackTemplate.sections.length > 4 && (
+                      <div class="flex flex-wrap items-center gap-1.5 pb-1" role="tablist">
+                        <button
+                          type="button"
+                          data-proj-stack-filter="all"
+                          data-parent-project={project.id}
+                          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-stone-950 shadow-2xs transition-colors cursor-pointer"
+                        >
+                          <span data-i18n-es>{allStackLabelEs}</span>
+                          <span data-i18n-en>{allStackLabelEn}</span>
+                        </button>
+                        {project.stackTemplate.sections.map((group, gIdx) => {
+                          const groupEn = projectEn.stackTemplate.sections[gIdx] ?? group;
+                          const secIcon = getStackSectionIconMeta(group.section, group.icon);
+                          return (
+                            <button
+                              type="button"
+                              data-proj-stack-filter={String(gIdx)}
+                              data-parent-project={project.id}
+                              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 dark:bg-stone-950 text-stone-700 dark:text-amber-200 border border-stone-200 dark:border-amber-500/20 hover:border-amber-400 transition-colors cursor-pointer"
+                            >
+                              <i class={`${secIcon.icon} ${secIcon.color} text-xs`} aria-hidden="true"></i>
+                              <span data-i18n-es>{group.section}</span>
+                              <span data-i18n-en>{groupEn.section}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      {project.stackTemplate.sections.map((group, gIdx) => {
+                        const groupEn = projectEn.stackTemplate.sections[gIdx] ?? group;
+                        const secIcon = getStackSectionIconMeta(group.section, group.icon);
+                        const isOddLast =
+                          project.stackTemplate.sections.length % 2 === 1 &&
+                          gIdx === project.stackTemplate.sections.length - 1;
+                        return (
+                          <div
+                            data-proj-stack-card={String(gIdx)}
+                            data-parent-project={project.id}
+                            data-odd-last={isOddLast ? '1' : '0'}
+                            class={`p-3.5 sm:p-4 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-amber-500/20 space-y-2.5 ${
+                              isOddLast ? 'sm:col-span-2' : ''
+                            }`}
+                          >
+                            <div class="flex items-center justify-between gap-2 text-sm font-bold text-stone-900 dark:text-amber-300 font-heading border-b border-stone-200 dark:border-stone-800 pb-2">
+                              <span class="flex items-center gap-2 min-w-0">
+                                <i class={`${secIcon.icon} ${secIcon.color} text-sm shrink-0`} aria-hidden="true"></i>
+                                <span class="truncate" data-i18n-es>{group.section}</span>
+                                <span class="truncate" data-i18n-en>{groupEn.section}</span>
+                              </span>
+                              <span class="text-[11px] font-mono text-stone-400 dark:text-amber-300/60 shrink-0">
+                                {group.technologies.length}
+                              </span>
+                            </div>
+                            {(group.description || groupEn.description) && (
+                              <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                                <span data-i18n-es>{group.description ?? groupEn.description}</span>
+                                <span data-i18n-en>{groupEn.description ?? group.description}</span>
+                              </p>
+                            )}
+                            <div class="flex flex-wrap gap-1.5">
+                              {group.technologies.map((tech, tIdx) => (
+                                <TechBadge name={tech} nameEn={groupEn.technologies[tIdx]} size="sm" />
+                              ))}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <ProjectMediaList
+                    mediaEs={project.stackTemplate.multimedia}
+                    mediaEn={projectEn.stackTemplate.multimedia}
+                    sectionTitleEs={mediaTitleEs}
+                    sectionTitleEn={mediaTitleEn}
+                    typeLabelsEs={projLocaleEs.modalUI.mediaTypeLabels}
+                    typeLabelsEn={projLocaleEn.modalUI.mediaTypeLabels}
+                    fallbackAlt={project.title}
+                  />
+                </div>
+              </div>
+
+              <!-- LADO DERECHO: Alto fijo, siempre visible, botones de navegación arriba + Repo y Demo abajo -->
+              <aside class="order-2 shrink-0 lg:col-span-4 lg:h-full flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-stone-50 dark:bg-stone-950/90 border border-stone-200 dark:border-amber-500/20 gap-3 lg:gap-6">
+                <div class="space-y-2.5 lg:space-y-3">
+                  <p class="hidden lg:block text-xs sm:text-sm font-bold uppercase tracking-wider text-stone-500 dark:text-amber-400/80 px-1">
+                    <span data-i18n-es>{projLocaleEs.modalUI.navTitle}</span>
+                    <span data-i18n-en>{projLocaleEn.modalUI.navTitle}</span>
+                  </p>
+                  <div class="grid grid-cols-3 lg:flex lg:flex-col gap-2 lg:gap-2.5">
+                    <button
+                      type="button"
+                      data-proj-modal-tab="details"
+                      data-parent-project={project.id}
+                      class="w-full flex items-center justify-center lg:justify-start gap-2 lg:gap-3 px-2.5 lg:px-4 py-2.5 lg:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-amber-500 text-stone-950 shadow-xs text-center lg:text-left"
+                    >
+                      <i class="fa-solid fa-circle-info text-sm sm:text-base shrink-0" aria-hidden="true"></i>
+                      <span class="truncate" data-i18n-es>{projLocaleEs.modalUI.tabs.details}</span>
+                      <span class="truncate" data-i18n-en>{projLocaleEn.modalUI.tabs.details}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-proj-modal-tab="technical"
+                      data-parent-project={project.id}
+                      class="w-full flex items-center justify-center lg:justify-start gap-2 lg:gap-3 px-2.5 lg:px-4 py-2.5 lg:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white dark:bg-stone-900 text-stone-700 dark:text-amber-200 border border-stone-200 dark:border-amber-500/20 hover:border-amber-400 text-center lg:text-left"
+                    >
+                      <i class="fa-solid fa-diagram-project text-sm sm:text-base text-[#8B5CF6] shrink-0" aria-hidden="true"></i>
+                      <span class="truncate" data-i18n-es>{projLocaleEs.modalUI.tabs.technical}</span>
+                      <span class="truncate" data-i18n-en>{projLocaleEn.modalUI.tabs.technical}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-proj-modal-tab="stack"
+                      data-parent-project={project.id}
+                      class="w-full flex items-center justify-center lg:justify-start gap-2 lg:gap-3 px-2.5 lg:px-4 py-2.5 lg:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white dark:bg-stone-900 text-stone-700 dark:text-amber-200 border border-stone-200 dark:border-amber-500/20 hover:border-amber-400 text-center lg:text-left"
+                    >
+                      <i class="fa-solid fa-layer-group text-sm sm:text-base text-[#10B981] shrink-0" aria-hidden="true"></i>
+                      <span class="truncate" data-i18n-es>{projLocaleEs.modalUI.tabs.stack}</span>
+                      <span class="truncate" data-i18n-en>{projLocaleEn.modalUI.tabs.stack}</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Botones Repo & Demo siempre visibles abajo con buena separación -->
+                <div class="lg:mt-auto pt-3 lg:pt-6 border-t border-stone-200 dark:border-stone-800 space-y-2.5 lg:space-y-3.5">
+                  <p class="hidden lg:block text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-amber-400/75 px-1">
+                    <span data-i18n-es>{projLocaleEs.modalUI.linksTitle}</span>
+                    <span data-i18n-en>{projLocaleEn.modalUI.linksTitle}</span>
+                  </p>
+                  <div class="grid grid-cols-2 lg:flex lg:flex-col gap-2.5 lg:gap-3.5">
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 lg:gap-2.5 px-3 lg:px-4 py-2.5 lg:py-3 min-h-[42px] lg:min-h-[46px] rounded-xl border border-stone-300 dark:border-amber-500/35 bg-white dark:bg-stone-900 text-stone-800 dark:text-amber-200 hover:border-stone-500 dark:hover:border-amber-400 text-xs sm:text-sm font-bold transition-colors"
+                      >
+                        <i class="fa-brands fa-github text-[#24292E] dark:text-[#F3F4F6] text-base lg:text-lg" aria-hidden="true"></i>
+                        <span data-i18n-es>{projLocaleEs.modalUI.repoButton}</span>
+                        <span data-i18n-en>{projLocaleEn.modalUI.repoButton}</span>
+                      </a>
+                    )}
+
+                    {canOpenDemo ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2 lg:gap-2.5 px-3 lg:px-4 py-2.5 lg:py-3 min-h-[42px] lg:min-h-[46px] rounded-xl bg-amber-500 hover:bg-amber-600 dark:bg-amber-400 dark:hover:bg-amber-300 text-stone-950 text-xs sm:text-sm font-bold transition-colors shadow-xs"
+                      >
+                        <i class="fa-solid fa-arrow-up-right-from-square text-sm lg:text-base" aria-hidden="true"></i>
+                        <span data-i18n-es>{projLocaleEs.modalUI.demoButton}</span>
+                        <span data-i18n-en>{projLocaleEn.modalUI.demoButton}</span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        aria-disabled="true"
+                        title={projLocaleEs.modalUI.demoUnavailable}
+                        class="w-full inline-flex items-center justify-center gap-2 lg:gap-2.5 px-3 lg:px-4 py-2.5 lg:py-3 min-h-[42px] lg:min-h-[46px] rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800/70 text-stone-400 dark:text-stone-500 text-xs sm:text-sm font-semibold opacity-65 cursor-not-allowed"
+                      >
+                        <i class="fa-solid fa-lock text-sm lg:text-base" aria-hidden="true"></i>
+                        <span data-i18n-es>{projLocaleEs.modalUI.demoButton}</span>
+                        <span data-i18n-en>{projLocaleEn.modalUI.demoButton}</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</div>
+
+<script>
+  function setupProjectModal() {
+    const modal = document.getElementById('project-modal');
+    if (!modal || modal.dataset.projModalBound === '1') return;
+    modal.dataset.projModalBound = '1';
+
+    const backdrop = document.getElementById('project-modal-backdrop');
+    const closeBtn = document.getElementById('project-modal-close-btn');
+    const headerTitle = document.getElementById('project-modal-title');
+    const headerDesc = document.getElementById('proj-modal-header-desc');
+
+    let activeProjTarget: HTMLElement | null = null;
+
+    function syncProjectModalHeader() {
+      if (!activeProjTarget) return;
+      const isEs = document.documentElement.getAttribute('data-locale') !== 'en-US';
+      if (headerTitle) {
+        headerTitle.textContent = isEs
+          ? activeProjTarget.getAttribute('data-title-es') || ''
+          : activeProjTarget.getAttribute('data-title-en') || '';
+      }
+      if (headerDesc) {
+        headerDesc.textContent = isEs
+          ? activeProjTarget.getAttribute('data-desc-es') || ''
+          : activeProjTarget.getAttribute('data-desc-en') || '';
+      }
+    }
+
+    function activateProjectTab(projectId: string, tabId: string, scrollBehavior: ScrollBehavior = 'smooth') {
+      modal?.querySelectorAll(`[data-proj-modal-tab][data-parent-project="${projectId}"]`).forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-proj-modal-tab') === tabId;
+        btn.className = isCurrent
+          ? 'w-full flex items-center justify-center lg:justify-start gap-2 lg:gap-3 px-2.5 lg:px-4 py-2.5 lg:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-amber-500 text-stone-950 shadow-xs text-center lg:text-left'
+          : 'w-full flex items-center justify-center lg:justify-start gap-2 lg:gap-3 px-2.5 lg:px-4 py-2.5 lg:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white dark:bg-stone-900 text-stone-700 dark:text-amber-200 border border-stone-200 dark:border-amber-500/20 hover:border-amber-400 text-center lg:text-left';
+      });
+
+      modal?.querySelectorAll(`.proj-modal-pane[data-parent-project="${projectId}"]`).forEach((pane) => {
+        if (pane.getAttribute('data-proj-modal-pane') === tabId) {
+          pane.classList.remove('hidden');
+        } else {
+          pane.classList.add('hidden');
+        }
+      });
+
+      const scrollPane = modal?.querySelector(`[data-project-modal-item="${projectId}"] [data-proj-scroll-pane]`) as HTMLElement | null;
+      if (scrollPane) {
+        if (typeof scrollPane.scrollTo === 'function') {
+          scrollPane.scrollTo({ top: 0, behavior: scrollBehavior });
+        } else {
+          scrollPane.scrollTop = 0;
+        }
+      }
+    }
+
+    function setSiteHeaderDisabled(disabled: boolean) {
+      const siteHeader = document.getElementById('site-header');
+      if (!siteHeader) return;
+      if (disabled) {
+        siteHeader.setAttribute('inert', '');
+        siteHeader.setAttribute('aria-hidden', 'true');
+        siteHeader.classList.add('pointer-events-none', 'opacity-45', 'select-none');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburger = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          hamburger?.classList.remove('hidden');
+          closeIcon?.classList.add('hidden');
+        }
+      } else {
+        siteHeader.removeAttribute('inert');
+        siteHeader.removeAttribute('aria-hidden');
+        siteHeader.classList.remove('pointer-events-none', 'opacity-45', 'select-none');
+      }
+    }
+
+    function filterProjectStackGroup(projectId: string, stackKey: string) {
+      modal?.querySelectorAll(`[data-proj-stack-filter][data-parent-project="${projectId}"]`).forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-proj-stack-filter') === stackKey;
+        btn.className = isCurrent
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-stone-950 shadow-2xs transition-colors cursor-pointer'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 dark:bg-stone-950 text-stone-700 dark:text-amber-200 border border-stone-200 dark:border-amber-500/20 hover:border-amber-400 transition-colors cursor-pointer';
+      });
+
+      modal?.querySelectorAll(`[data-proj-stack-card][data-parent-project="${projectId}"]`).forEach((card) => {
+        const cardKey = card.getAttribute('data-proj-stack-card');
+        const isOddLast = card.getAttribute('data-odd-last') === '1';
+        if (stackKey === 'all') {
+          card.classList.remove('hidden');
+          if (isOddLast) card.classList.add('sm:col-span-2');
+          else card.classList.remove('sm:col-span-2');
+        } else if (cardKey === stackKey) {
+          card.classList.remove('hidden');
+          card.classList.add('sm:col-span-2');
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('sm:col-span-2');
+        }
+      });
+    }
+
+    function openProjectModal(projectId: string) {
+      if (!modal) return;
+      modal.querySelectorAll('.project-modal-item').forEach((item) => {
+        item.classList.add('hidden');
+      });
+      const target = modal.querySelector(`[data-project-modal-item="${projectId}"]`) as HTMLElement | null;
+      if (target) {
+        target.classList.remove('hidden');
+        activeProjTarget = target;
+        syncProjectModalHeader();
+        filterProjectStackGroup(projectId, 'all');
+        activateProjectTab(projectId, 'details', 'auto'); // Detalles seleccionado por defecto
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      setSiteHeaderDisabled(true);
+    }
+
+    function closeProjectModal() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      setSiteHeaderDisabled(false);
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('[data-stop-card-click]')) return;
+
+      const trigger = target.closest('[data-open-project-modal]') as HTMLElement | null;
+      if (trigger) {
+        const projId = trigger.getAttribute('data-open-project-modal');
+        if (projId) openProjectModal(projId);
+        return;
+      }
+
+      const tabBtn = target.closest('[data-proj-modal-tab]') as HTMLElement | null;
+      if (tabBtn) {
+        const tabId = tabBtn.getAttribute('data-proj-modal-tab');
+        const projectId = tabBtn.getAttribute('data-parent-project');
+        if (tabId && projectId) activateProjectTab(projectId, tabId);
+        return;
+      }
+
+      const stackFilterBtn = target.closest('[data-proj-stack-filter]') as HTMLElement | null;
+      if (stackFilterBtn) {
+        const stackKey = stackFilterBtn.getAttribute('data-proj-stack-filter');
+        const projectId = stackFilterBtn.getAttribute('data-parent-project');
+        if (stackKey && projectId) filterProjectStackGroup(projectId, stackKey);
+      }
+    });
+
+    window.addEventListener('portfolio:locale-change', syncProjectModalHeader);
+    backdrop?.addEventListener('click', closeProjectModal);
+    closeBtn?.addEventListener('click', closeProjectModal);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+  }
+
+  setupProjectModal();
+  document.addEventListener('astro:page-load', setupProjectModal);
+</script>

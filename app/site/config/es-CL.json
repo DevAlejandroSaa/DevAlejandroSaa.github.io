@@ -1,0 +1,67 @@
+{
+  "seo": {
+    "title": "Alejandro Saa - Desarrollador Fullstack Java | Spring Boot",
+    "description": "Portafolio profesional de Alejandro Saa, Desarrollador Fullstack Java con enfoque en backend con Spring Boot, microservicios, migraciones JBoss y Screaming Architecture."
+  },
+  "identity": {
+    "brandName": "Alejandro Saa",
+    "fullName": "Alejandro Saa Silva",
+    "greeting": "Hola, soy",
+    "initials": "AS",
+    "location": "Temuco, Chile | Disponibilidad para reubicación"
+  },
+  "social": {
+    "linkedinLabel": "LinkedIn",
+    "linkedinAriaLabel": "Perfil de LinkedIn",
+    "githubLabel": "GitHub",
+    "githubAriaLabel": "Perfil de GitHub",
+    "downloadCvLabel": "Descargar CV",
+    "downloadCvAriaLabel": "Descargar CV"
+  },
+  "header": {
+    "mobileMenuAriaLabel": "Abrir menú",
+    "contactButtonLabel": "Contacto",
+    "nav": {
+      "about": "Acerca de mí",
+      "experience": "Experiencia",
+      "education": "Educación",
+      "projects": "Proyectos",
+      "stack": "Stack",
+      "moreAboutMe": "Más sobre mí"
+    }
+  },
+  "sections": {
+    "experience": {
+      "kicker": "Trayectoria Profesional",
+      "title": "Experiencia"
+    },
+    "education": {
+      "kicker": "Formación Académica & Certificaciones",
+      "title": "Educación"
+    },
+    "projects": {
+      "kicker": "Desarrollo de Software",
+      "title": "Proyectos"
+    },
+    "stack": {
+      "kicker": "Tecnologías & Herramientas",
+      "title": "Stack"
+    },
+    "moreAboutMe": {
+      "kicker": "Criterio, Filosofía & Principios",
+      "title": "Más Sobre Mí"
+    },
+    "contact": {
+      "kicker": "Disponibilidad Profesional",
+      "title": "Contacto"
+    }
+  },
+  "footer": {
+    "brandTitle": "Alejandro Saa · Portafolio Profesional",
+    "tagline": "Construido con Astro, Screaming Architecture y Tailwind CSS",
+    "clockLabel": "Chile (Santiago):",
+    "copyrightOwner": "Alejandro Saa.",
+    "copyrightSuffix": "Todos los derechos reservados.",
+    "scrollToTopAriaLabel": "Volver arriba / Scroll to top"
+  }
+}

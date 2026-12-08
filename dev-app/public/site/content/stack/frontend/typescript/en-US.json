@@ -1,0 +1,8 @@
+{
+  "id": "typescript",
+  "name": "TypeScript",
+  "category": "frontend",
+  "categoryLabel": "Typed Language",
+  "icon": "fa-solid fa-code",
+  "iconColor": "#3178C6"
+}

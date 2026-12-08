@@ -1,0 +1,97 @@
+{
+  "id": "actis-p1-sii",
+  "periodId": "2022-2023",
+  "order": 1,
+  "tabLabel": "Microservicio SII",
+  "title": "Microservicio de devolución de impuestos del SII",
+  "roleContext": "Backend · Java 11 & Spring Boot",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Detalles",
+      "kind": "details",
+      "title": "Detalles del Proyecto",
+      "summary": "Desarrollar un microservicio orientado al procesamiento de devoluciones de impuestos del SII, aplicando las reglas de negocio vigentes y generando reportes para su consumo por otro sistema.",
+      "bullets": [
+        "Desarrollo del microservicio utilizando Java 11 y Spring Boot.",
+        "Integración con dos APIs internas mediante OpenFeign: consumo de un servicio para la obtención de reglas de devolución y de otro para la consulta de beneficiarios y montos.",
+        "Implementación de la lógica de negocio para el procesamiento de datos y la ejecución de cálculos monetarios.",
+        "Implementación de la generación de reportes estructurados consumidos por un proyecto dependiente.",
+        "Participación en el despliegue y puesta en marcha del microservicio en ambiente de producción."
+      ]
+    },
+    {
+      "id": "blockers",
+      "label": "Problemas & Bloqueos",
+      "kind": "blockers",
+      "title": "Restricciones, Carga Operativa y Puntos Críticos",
+      "bullets": [
+        "Operación sin base de datos propia en el microservicio, obligando a obtener toda la información desde dos APIs internas independientes.",
+        "Riesgo de imprecisión financiera en cálculos monetarios al operar con tipos flotantes tradicionales (float y double).",
+        "Ausencia repentina de un integrante del equipo tras sufrir un accidente, dejando más de 60 tickets e incidencias acumuladas."
+      ],
+      "callout": {
+        "title": "Contexto sobre la resolución de más de 60 tickets",
+        "description": "Además del desarrollo de nuevas funcionalidades, asumí la totalidad de las tareas pendientes del integrante ausente. Absorber esa carga operativa adicional y priorizar el cierre de los pendientes permitió completar el proyecto en 1 mes frente a los 6 meses planificados.",
+        "tone": "amber"
+      }
+    },
+    {
+      "id": "solutions",
+      "label": "Soluciones",
+      "kind": "solutions",
+      "title": "Soluciones Técnicas Aplicadas",
+      "bullets": [
+        "Uso estricto de BigDecimal en operaciones aritméticas financieras (incluyendo gestión de valores en cero con BigDecimal.ZERO) para garantizar exactitud decimal.",
+        "Orquestación limpia de llamadas hacia ambas APIs internas utilizando clientes declarativos con OpenFeign.",
+        "Análisis sistemático, corrección de código y pruebas internas previas al despliegue para cerrar más de 60 tickets reportados por el cliente."
+      ],
+      "diagrams": [
+        {
+          "title": "Flujo de Integración y Reportes (Sin BD Propia)",
+          "nodes": [
+            "API Reglas de Devolución",
+            "OpenFeign",
+            "Microservicio SII (Java 11 / BigDecimal)",
+            "API Beneficiarios y Montos",
+            "Reportes para Proyecto Dependiente"
+          ],
+          "caption": "Integración sin persistencia local consumiendo reglas y beneficiarios para emitir reportes estructurados."
+        }
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Logros & Métricas",
+      "kind": "achievements",
+      "title": "Logros & Métricas Destacadas",
+      "metrics": [
+        { "label": "Plazo de Ejecución", "value": "1 mes vs 6", "context": "Completado en 1 mes frente a 6 planificados" },
+        { "label": "Tickets Resueltos", "value": "+60 tickets", "context": "Incidencias del proyecto y carga asumida" },
+        { "label": "Despliegue", "value": "Producción", "context": "Microservicio desplegado y operativo" }
+      ],
+      "bullets": [
+        "Resolución de más de 60 tickets correspondientes a incidencias y requerimientos reportados por el cliente.",
+        "Cumplimiento de la entrega en 1 mes frente a una planificación inicial de 6 meses.",
+        "Despliegue y puesta en operación de la solución en ambiente de producción.",
+        "Precisión en cálculos financieros mediante BigDecimal e integración con dos APIs internas a través de OpenFeign."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Stack Tecnológico",
+      "stackGroups": [
+        {
+          "section": "Backend & Integración",
+          "technologies": ["Java 11", "Spring Boot", "OpenFeign", "APIs REST internas", "BigDecimal"]
+        },
+        {
+          "section": "Calidad & Salida",
+          "technologies": ["Pruebas internas", "Generación de reportes"]
+        }
+      ]
+    }
+  ]
+}

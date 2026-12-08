@@ -1,0 +1,14 @@
+{
+  "id": "linux-bash",
+  "name": "Linux & Bash Scripting",
+  "category": "devops",
+  "categoryLabel": "Operating Systems & Automation",
+  "icon": "fa-brands fa-linux",
+  "iconColor": "#FCC624",
+  "complements": [
+    "Linux",
+    "Bash scripting",
+    "NPM",
+    "PNPM"
+  ]
+}

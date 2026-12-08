@@ -1,0 +1,13 @@
+{
+  "id": "cloud",
+  "name": "AWS & Cloud Privada",
+  "category": "devops",
+  "categoryLabel": "Cloud & Sistemas",
+  "icon": "fa-solid fa-cloud",
+  "iconColor": "#F59E0B",
+  "complements": [
+    "AWS",
+    "Infraestructura Cloud privada",
+    "Configuración por ambientes"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "more-collaboration",
+  "category": "collaboration",
+  "tabLabel": "Trato con Clientes",
+  "title": "Trato con Clientes & Soluciones en Terreno",
+  "subtitle": "Reuniones directas, levantamiento claro y respuesta frente a bloqueos de entrega.",
+  "image": "/assets/images/more-about-me/collaboration.jpg",
+  "imageAlt": "Puente iluminado conectando requerimientos de clientes con ambientes listos para producción",
+  "description": "Participo con comodidad en reuniones directas con clientes, escuchando con atención sus necesidades para convertir conversaciones de negocio en requerimientos claros, precisos y viables.\n\nEn la práctica también me ha correspondido resolver situaciones que trascienden el código, como coordinar y destrabar el despliegue cuando una aplicación ya está desarrollada pero los ambientes aún no se encuentran levantados.\n\nComunicar con transparencia, asumir responsabilidad hasta ver el sistema operando y responder en momentos críticos explica por qué los clientes suelen solicitar nuevamente mi participación en sus proyectos.",
+  "bulletPoints": [
+    "Comunicación directa, clara y profesional para alinear expectativas desde el inicio.",
+    "Criterio resolutivo para destrabar problemas de ambientes y puesta en marcha.",
+    "Confianza sostenida que se refleja en clientes que vuelven a pedir mi apoyo."
+  ]
+}

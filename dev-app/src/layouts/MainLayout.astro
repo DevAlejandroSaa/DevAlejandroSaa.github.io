@@ -1,0 +1,85 @@
+---
+import Header from '@shared/components/Header.astro';
+import Footer from '@shared/components/Footer.astro';
+import ToastContainer from '@shared/components/ToastContainer.astro';
+import { SITE_LOCALE } from '@core/locales/site';
+import '../index.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteEs = SITE_LOCALE['es-CL'];
+
+const {
+  title = siteEs.seo.title,
+  description = siteEs.seo.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" data-locale="es-CL" data-theme="dark" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome Kit CDN -->
+    <script src="https://kit.fontawesome.com/afc3eba033.js" crossorigin="anonymous"></script>
+    <script is:inline>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('portfolio_theme');
+          var theme = savedTheme === 'light' ? 'light' : 'dark';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+          var savedLocale = localStorage.getItem('portfolio_locale') || 'es-CL';
+          document.documentElement.setAttribute('data-locale', savedLocale);
+          document.documentElement.lang = savedLocale.startsWith('es') ? 'es' : 'en';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col transition-colors duration-200 antialiased selection:bg-amber-400 selection:text-stone-950">
+    <!-- Malla decorativa ambiental: luz de luna plateada en light mode, destellos ámbar en dark mode -->
+    <div
+      class="fixed inset-0 pointer-events-none opacity-35 dark:opacity-20 z-0 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] dark:bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:24px_24px]"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Header navegación superior sticky -->
+    <Header />
+
+    <!-- Contenido principal de la página -->
+    <main class="flex-1 relative z-10">
+      <slot />
+    </main>
+
+    <!-- Footer inferior -->
+    <Footer />
+
+    <!-- Notificaciones globales tipo Toast -->
+    <ToastContainer />
+
+    <script>
+      import { hydrateRuntimeContent } from '@core/locales/runtime-content';
+      hydrateRuntimeContent();
+    </script>
+  </body>
+</html>

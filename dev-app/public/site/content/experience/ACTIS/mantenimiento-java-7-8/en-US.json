@@ -1,0 +1,42 @@
+{
+  "id": "actis-p4-legacy-maintenance",
+  "periodId": "2022-2023",
+  "order": 4,
+  "tabLabel": "Java 7/8 Maintenance",
+  "title": "Maintenance and Corrective Fixes on Java 7 & Java 8 Systems",
+  "roleContext": "Backend · Legacy Systems",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Details",
+      "kind": "details",
+      "title": "Maintenance Details",
+      "summary": "Ensure operational continuity of production applications through corrective maintenance of modules built in Java 7 and Java 8.",
+      "bullets": [
+        "Analyzed and diagnosed failing methods within legacy Java 7 and Java 8 codebases.",
+        "Applied targeted code corrections to resolve client-reported production defects.",
+        "Maintained existing legacy systems while preserving their underlying architecture without requiring full rewrites."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements & Metrics",
+      "kind": "achievements",
+      "title": "Outcomes",
+      "metrics": [
+        { "label": "Java Versions", "value": "Java 7 & 8", "context": "Legacy systems maintained" },
+        { "label": "Scope", "value": "Corrective", "context": "Maintenance & defect resolution" }
+      ],
+      "bullets": [
+        "Resolved production defects across legacy Java 7 and Java 8 applications while maintaining business continuity."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Technology Stack",
+      "technologies": ["Java 7", "Java 8", "Corrective Maintenance"]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "security",
+  "name": "Spring Security & JWT",
+  "category": "backend",
+  "categoryLabel": "Security & Identity",
+  "icon": "fa-solid fa-shield-halved",
+  "iconColor": "#10B981",
+  "complements": [
+    "Spring Security",
+    "JWT",
+    "Authentication & Authorization"
+  ]
+}

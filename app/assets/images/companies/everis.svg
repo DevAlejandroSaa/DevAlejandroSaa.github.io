@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <!-- Fondo transparente, la forma orgánica icónica de everis en verde lima -->
+  <path
+    d="M 60 170 
+       C 40 110, 80 50, 150 40 
+       C 220 30, 310 40, 345 35 
+       C 365 32, 385 60, 375 110 
+       C 365 160, 360 210, 340 245 
+       C 320 275, 270 260, 240 225 
+       C 200 200, 140 220, 95 225 
+       C 70 228, 55 200, 60 170 Z"
+    fill="#85BC00"
+  />
+  
+  <!-- Tipografía blanca serif oficial 'everis' -->
+  <text
+    x="228"
+    y="142"
+    text-anchor="middle"
+    dominant-baseline="central"
+    fill="#FFFFFF"
+    font-family="Georgia, 'Times New Roman', 'Playfair Display', serif"
+    font-size="64"
+    font-weight="400"
+    letter-spacing="-1.5"
+  >
+    everis
+  </text>
+</svg>

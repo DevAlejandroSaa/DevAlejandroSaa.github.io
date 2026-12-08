@@ -1,0 +1,14 @@
+{
+  "id": "advanced-sql",
+  "name": "Advanced SQL",
+  "category": "databases",
+  "categoryLabel": "SQL Querying & Optimization",
+  "icon": "fa-solid fa-table",
+  "iconColor": "#0EA5E9",
+  "complements": [
+    "CTE",
+    "Triggers",
+    "Indexes",
+    "Stored Procedures"
+  ]
+}

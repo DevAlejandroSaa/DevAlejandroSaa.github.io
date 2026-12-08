@@ -3,18 +3,38 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": "22.12.0"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --port 3000 --host 0.0.0.0",
     "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "preview": "astro preview --port 3000 --host 0.0.0.0",
+    "astro": "astro",
+    "storybook": "storybook dev -p 6006",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
-    "astro": "7.3.5"
+    "@tailwindcss/vite": "4.3.3",
+    "astro": "7.3.5",
+    "nanostores": "1.5.4",
+    "tailwindcss": "4.3.3"
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "@storybook-astro/framework": "1.12.0",
+    "@storybook/builder-vite": "10.6.1",
+    "@types/node": "26.6.3",
+    "happy-dom": "21.0.4",
+    "storybook": "10.6.1",
+    "typescript": "5.8.2",
+    "vitest": "5.0.5"
+  },
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
   }
 }

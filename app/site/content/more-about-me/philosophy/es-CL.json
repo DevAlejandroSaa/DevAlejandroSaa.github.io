@@ -1,0 +1,15 @@
+{
+  "id": "more-philosophy",
+  "category": "philosophy",
+  "tabLabel": "Equipos & Colegas",
+  "title": "Ayudar a Equipos & Capacitar Colegas",
+  "subtitle": "Transferencia práctica de conocimiento y colaboración entre proyectos paralelos.",
+  "image": "/assets/images/more-about-me/philosophy.jpg",
+  "imageAlt": "Tres pistas paralelas conectadas por puentes ámbar y engranajes sincronizados",
+  "description": "En todos mis trabajos y proyectos he tenido la oportunidad de capacitar y apoyar tanto a mis colegas directos como a integrantes de otros equipos. Entiendo el desarrollo como un trabajo compartido donde el avance de cada persona fortalece al conjunto.\n\nComparto lo que aprendo de forma abierta y práctica. Cuando alguien enfrenta un bloqueo técnico o una lógica compleja, conversamos el razonamiento paso a paso hasta que logre resolverlo con autonomía.\n\nTambién he participado en varios proyectos en paralelo, organizando mis prioridades con claridad para cumplir mis compromisos sin dejar de respaldar a otros equipos cuando requieren apoyo.",
+  "bulletPoints": [
+    "Capacitación cercana y práctica que acelera la autonomía técnica de los colegas.",
+    "Disposición constante para colaborar y destrabar avances entre distintos equipos.",
+    "Organización y cumplimiento confiable al trabajar en múltiples proyectos simultáneos."
+  ]
+}

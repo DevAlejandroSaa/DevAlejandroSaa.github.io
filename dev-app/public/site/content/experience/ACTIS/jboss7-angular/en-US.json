@@ -1,0 +1,43 @@
+{
+  "id": "actis-p2-jboss7-angular",
+  "periodId": "2022-2023",
+  "order": 2,
+  "tabLabel": "JBoss 7 / Angular",
+  "title": "Application Migration from JBoss 7 to Spring Boot with Angular",
+  "roleContext": "Fullstack · Spring Boot & Angular",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Details",
+      "kind": "details",
+      "title": "Migration Details",
+      "summary": "Migrate an existing application from JBoss 7 to Spring Boot in a Cloud environment while preserving full functionality alongside an Angular frontend.",
+      "bullets": [
+        "Contributed to migrating the application off legacy JBoss 7 servers.",
+        "Adapted the Java backend to Spring Boot within a Cloud environment.",
+        "Delivered fullstack features across both backend services and the Angular frontend during modernization.",
+        "Transitioned existing capabilities to the target architecture with zero loss of functionality."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements & Metrics",
+      "kind": "achievements",
+      "title": "Outcomes",
+      "metrics": [
+        { "label": "Source Server", "value": "JBoss 7", "context": "Migrated to Spring Boot & Cloud" },
+        { "label": "Frontend", "value": "Angular", "context": "Fullstack delivery" }
+      ],
+      "bullets": [
+        "Completed fullstack migration from JBoss 7 to Spring Boot and Angular in Cloud."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Technology Stack",
+      "technologies": ["Java", "JBoss 7", "Spring Boot", "Angular", "REST APIs"]
+    }
+  ]
+}

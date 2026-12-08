@@ -1,0 +1,99 @@
+{
+  "id": "actis-p5-api-recovery",
+  "periodId": "2022-2023",
+  "order": 5,
+  "tabLabel": "API Recovery",
+  "title": "Recovery of Delayed Spring Boot & Angular Project",
+  "roleContext": "Fullstack & Architecture · Codebase Recovery",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Details",
+      "kind": "details",
+      "title": "Context & Objective",
+      "summary": "Recover a Spring Boot and Angular project running approximately 3 months behind schedule and facing cancellation risk.",
+      "bullets": [
+        "Resolved 11 pending tickets on the initial day of onboarding to the project.",
+        "Conducted a comprehensive codebase audit to assess system status, pinpoint structural defects, and establish requirements for a working release."
+      ]
+    },
+    {
+      "id": "problems",
+      "label": "Problems",
+      "kind": "problems",
+      "title": "Identified Problems & Technical Debt",
+      "bullets": [
+        "The project had accumulated ~3 months of schedule delay and faced direct risk of cancellation.",
+        "Lack of domain-driven organization, tight module coupling, and missing dependency injection patterns.",
+        "Missing standardization across DTOs, input validation, centralized exception handling, logging, and environment configuration."
+      ]
+    },
+    {
+      "id": "blockers",
+      "label": "Blockers",
+      "kind": "blockers",
+      "title": "Technical & Operational Blockers",
+      "bullets": [
+        "Isolated ticket patching proved insufficient due to foundational structural defects across the codebase.",
+        "Architectural refactoring had to be executed without disrupting ongoing team workflows.",
+        "Business requirement to operate simultaneously across 2 PostgreSQL databases."
+      ],
+      "callout": {
+        "title": "Aligned technical decision",
+        "description": "Requested and led a technical review session to present underlying technical debt and justify architectural restructuring on an isolated branch.",
+        "tone": "blue"
+      }
+    },
+    {
+      "id": "solutions",
+      "label": "Solutions",
+      "kind": "solutions",
+      "title": "Applied Solutions & Restructuring",
+      "bullets": [
+        "Created an isolated branch to execute structural refactoring without disrupting ongoing team workflows.",
+        "Reorganized the backend under Screaming Architecture, structuring components around core business domains.",
+        "Introduced dependency injection to decouple modules and enhance maintainability.",
+        "Implemented DTOs, input validation, centralized exception handling, and structured logging.",
+        "Configured environment-specific properties through Spring Profiles.",
+        "Adapted the backend to connect simultaneously to 2 PostgreSQL databases."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements & Metrics",
+      "kind": "achievements",
+      "title": "Key Achievements & Metrics",
+      "metrics": [
+        { "label": "Recovery Time", "value": "< 2 weeks", "context": "After ~3 months of prior delay" },
+        { "label": "Day One", "value": "11 tickets", "context": "Resolved upon onboarding" },
+        { "label": "Databases", "value": "2 PostgreSQL", "context": "Simultaneous backend connections" }
+      ],
+      "bullets": [
+        "11 pending tickets resolved on the first day of onboarding.",
+        "API brought operational in under 2 weeks after ~3 months of prior delay and cancellation risk.",
+        "Simultaneous integration with 2 PostgreSQL databases.",
+        "Eliminated structural technical debt via Screaming Architecture, dependency injection, DTOs, validation, exception handling, logging, and environment-based configuration."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Technology Stack",
+      "stackGroups": [
+        {
+          "section": "Backend & Architecture",
+          "technologies": ["Java", "Spring Boot", "Screaming Architecture", "Dependency Injection", "DTO", "Validation", "Exception Handling"]
+        },
+        {
+          "section": "Configuration, Logging & Data",
+          "technologies": ["Logging", "Environment Configuration", "PostgreSQL"]
+        },
+        {
+          "section": "Frontend",
+          "technologies": ["Angular"]
+        }
+      ]
+    }
+  ]
+}

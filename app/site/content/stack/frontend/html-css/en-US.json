@@ -1,0 +1,14 @@
+{
+  "id": "html-css",
+  "name": "HTML & CSS",
+  "category": "frontend",
+  "categoryLabel": "Web Standards & UI",
+  "icon": "fa-brands fa-html5",
+  "iconColor": "#E34F26",
+  "complements": [
+    "HTML",
+    "CSS",
+    "Tailwind CSS",
+    "Astro"
+  ]
+}

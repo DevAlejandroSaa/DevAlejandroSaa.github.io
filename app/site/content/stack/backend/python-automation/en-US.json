@@ -1,0 +1,16 @@
+{
+  "id": "python-automation",
+  "name": "Python",
+  "category": "backend",
+  "categoryLabel": "Scripting & Automation",
+  "icon": "fa-brands fa-python",
+  "iconColor": "#3776AB",
+  "versions": [
+    "Python 2.7"
+  ],
+  "complements": [
+    "Report automation",
+    "Email dispatch",
+    "Linux"
+  ]
+}

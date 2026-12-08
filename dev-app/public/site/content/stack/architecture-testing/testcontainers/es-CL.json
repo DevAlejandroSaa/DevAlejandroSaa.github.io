@@ -1,0 +1,13 @@
+{
+  "id": "testcontainers",
+  "name": "Testcontainers",
+  "category": "architecture-testing",
+  "categoryLabel": "Testing de Integración",
+  "icon": "fa-brands fa-docker",
+  "iconColor": "#2496ED",
+  "complements": [
+    "Testcontainers",
+    "Docker",
+    "PostgreSQL"
+  ]
+}

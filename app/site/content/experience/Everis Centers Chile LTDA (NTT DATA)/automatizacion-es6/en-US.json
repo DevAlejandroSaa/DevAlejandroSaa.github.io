@@ -1,0 +1,40 @@
+{
+  "id": "everis-p1-automation",
+  "periodId": "2021-2022",
+  "order": 1,
+  "tabLabel": "ES6 Automation",
+  "title": "Internal Automation Projects with JavaScript ES6",
+  "roleContext": "Automation · JavaScript ES6",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Details",
+      "kind": "details",
+      "title": "Project Details",
+      "summary": "Implement automation solutions for internal operational tasks and workflows within the organization.",
+      "bullets": [
+        "Contributed to internal automation initiatives built with JavaScript ES6.",
+        "Developed scripts to automate recurring operational tasks and reduce manual effort."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Achievements & Metrics",
+      "kind": "achievements",
+      "title": "Outcomes",
+      "metrics": [
+        { "label": "Technology", "value": "JavaScript ES6", "context": "Internal automation" }
+      ],
+      "bullets": [
+        "Automated internal operational workflows using JavaScript ES6."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Technology Stack",
+      "technologies": ["JavaScript ES6", "Process Automation"]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "more-collaboration",
+  "category": "collaboration",
+  "tabLabel": "Client Relations",
+  "title": "Working With Clients & Field Solutions",
+  "subtitle": "Direct meetings, clear requirements, and resolving delivery blockers.",
+  "image": "/assets/images/more-about-me/collaboration.jpg",
+  "imageAlt": "Illuminated amber bridge linking client requirements and production environment platforms",
+  "description": "I work comfortably in direct meetings with clients, listening carefully to their priorities and turning open discussions into clear, practical, well-defined requirements.\n\nIn practice, I have also stepped in to solve challenges beyond writing code—such as coordinating and unblocking delivery when an application is already built while target environments have yet to be provisioned.\n\nCommunicating transparently, taking ownership until everything runs reliably, and responding calmly under pressure is why clients repeatedly ask for me on their follow-up projects.",
+  "bulletPoints": [
+    "Clear, composed client communication that aligns expectations right from the start.",
+    "Practical ownership to resolve environment and rollout blockers outside the code.",
+    "Consistent client trust reflected in repeat requests across new projects."
+  ]
+}

@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html,
+.scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+html {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* Light mode defaults (Paisaje bajo la luz de la luna: niebla plateada, pizarra nocturna y destellos etéreos) */
+body {
+  background-color: #f4f7fb;
+  color: #1e293b;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4 {
+  color: #0f172a;
+}
+
+/* Dark mode typography and background */
+.dark body {
+  background-color: #0c0a09;
+  color: #fef3c7;
+}
+
+.dark h1, .dark h2, .dark h3, .dark h4 {
+  color: #fbbf24;
+}
+
+/* Reglas de visualización bilingüe (i18n) instantánea sin recarga */
+html[data-locale="es-CL"] [data-i18n-en] {
+  display: none !important;
+}
+html[data-locale="en-US"] [data-i18n-es] {
+  display: none !important;
+}
+
+/* Oculta la barra visual de scroll manteniendo el desplazamiento activo */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

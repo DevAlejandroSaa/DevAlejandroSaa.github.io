@@ -1,0 +1,12 @@
+{
+  "sectionUI": {
+    "filterAriaLabel": "Filtrar pilares de Más Sobre Mí",
+    "tabs": [
+      { "id": "learning", "label": "Estudio Autónomo" },
+      { "id": "problem-solving", "label": "Resolución de Problemas" },
+      { "id": "philosophy", "label": "Equipos & Colegas" },
+      { "id": "collaboration", "label": "Trato con Clientes" },
+      { "id": "ai-rag", "label": "AI & RAG Personalizado" }
+    ]
+  }
+}

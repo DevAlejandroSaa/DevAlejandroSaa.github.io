@@ -1,0 +1,15 @@
+{
+  "id": "more-ai-rag",
+  "category": "ai-rag",
+  "tabLabel": "AI & RAG Personalizado",
+  "title": "AI & RAG Personalizado para Modelos 3B",
+  "subtitle": "Herramientas propias, skills modulares y recuperación precisa para modelos compactos.",
+  "image": "/assets/images/more-about-me/ai-rag.jpg",
+  "imageAlt": "Núcleo neuronal compacto conectado a documentos indexados y bloques modulares de herramientas",
+  "description": "Actualmente desarrollo herramientas propias y flujos basados en RAG (Retrieval-Augmented Generation) personalizado diseñados para trabajar en conjunto con modelos de 3B parámetros.\n\nMi enfoque parte de una idea muy concreta: no siempre es necesario depender de modelos masivos y costosos. Cuando se diseñan con criterio la recuperación de contexto, las herramientas y las skills modulares, un modelo 3B ofrece respuestas rápidas, precisas y controlables.\n\nEste trabajo reúne aspectos que valoro especialmente en la ingeniería: investigar nuevas tecnologías con profundidad, aprovechar los recursos con eficiencia y construir piezas claras pensadas para durar.",
+  "bulletPoints": [
+    "Diseño de herramientas y skills específicas para guiar modelos 3B en tareas concretas.",
+    "Flujos RAG ajustados a medida para lograr alta precisión con bajo consumo de cómputo.",
+    "Enfoque práctico orientado a soluciones locales, predecibles y eficientes en recursos."
+  ]
+}

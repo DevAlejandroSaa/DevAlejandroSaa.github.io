@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350" width="100%" height="100%">
+  <!-- Símbolo ACTIS (Delta facetado tricolor + estructura de la letra A) -->
+  <g id="actis-symbol">
+    <!-- Faceta superior roja -->
+    <polygon points="156,48 45,118 122,118" fill="#E30613" />
+    <!-- Faceta central gris plateado -->
+    <polygon points="45,118 152,118 112,160" fill="#9FA1A4" />
+    <!-- Faceta inferior rojo oscuro -->
+    <polygon points="45,118 112,160 72,234" fill="#B81B24" />
+
+    <!-- Trazo derecho de la A y barra transversal en rojo -->
+    <path
+      d="M 156 48 L 168 76 L 195 150 L 222 234 L 205 234 L 188 178 L 116 178 L 92 234 L 75 234 L 105 160 L 148 160 L 156 48 Z"
+      fill="#E30613"
+    />
+  </g>
+
+  <!-- Letras CTIS en gris corporativo limpio -->
+  <g id="actis-letters" fill="#717274" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="300">
+    <!-- C -->
+    <text x="210" y="235" font-size="190" font-weight="300" letter-spacing="-10">C</text>
+    <!-- T -->
+    <text x="340" y="235" font-size="190" font-weight="300" letter-spacing="-5">T</text>
+    <!-- I -->
+    <text x="440" y="235" font-size="190" font-weight="300">I</text>
+    <!-- S -->
+    <text x="465" y="235" font-size="190" font-weight="300">S</text>
+  </g>
+
+  <!-- Lema inferior: DESARROLLAMOS TUS IDEAS -->
+  <text
+    x="300"
+    y="266"
+    text-anchor="middle"
+    fill="#4A4B4D"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-size="23"
+    font-weight="500"
+    letter-spacing="9"
+  >
+    DESARROLLAMOS TUS IDEAS
+  </text>
+</svg>

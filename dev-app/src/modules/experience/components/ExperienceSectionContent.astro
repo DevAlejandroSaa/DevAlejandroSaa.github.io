@@ -1,0 +1,278 @@
+---
+import type { ExperienceProjectSection, ExperienceProjectSectionKind } from '@core/locales/experience/experience.interface';
+import type { ProjectMediaType } from '@core/locales/projects/projects.interface';
+import { getExperienceSectionIconMeta, getStackSectionIconMeta } from '@core/locales/tech-icon';
+import TechBadge from '@shared/components/TechBadge.astro';
+import ProjectMediaList from '@modules/projects/components/ProjectMediaList.astro';
+
+interface Props {
+  sectionEs: ExperienceProjectSection;
+  sectionEn: ExperienceProjectSection;
+  multimediaTitleEs: string;
+  multimediaTitleEn: string;
+  fallbackAlt: string;
+}
+
+const {
+  sectionEs,
+  sectionEn,
+  multimediaTitleEs,
+  multimediaTitleEn,
+  fallbackAlt,
+} = Astro.props;
+
+const secIcon = getExperienceSectionIconMeta(sectionEs.kind, sectionEs.icon);
+const mediaLabelsEs: Record<ProjectMediaType, string> = {
+  image: 'Imagen',
+  diagram: 'Diagrama',
+  schema: 'Esquema',
+  video: 'Video',
+};
+const mediaLabelsEn: Record<ProjectMediaType, string> = {
+  image: 'Image',
+  diagram: 'Diagram',
+  schema: 'Schema',
+  video: 'Video',
+};
+
+function getBulletIcon(kind: ExperienceProjectSectionKind): string {
+  switch (kind) {
+    case 'problems':
+      return 'fa-solid fa-triangle-exclamation text-[#F97316]';
+    case 'blockers':
+      return 'fa-solid fa-ban text-[#EF4444]';
+    case 'achievements':
+      return 'fa-solid fa-award text-[#F59E0B]';
+    case 'architecture':
+      return 'fa-solid fa-diagram-project text-[#8B5CF6]';
+    default:
+      return 'fa-solid fa-circle-check text-[#10B981]';
+  }
+}
+
+function getCalloutClasses(tone?: string): { box: string; title: string; icon: string } {
+  switch (tone) {
+    case 'rose':
+      return {
+        box: 'bg-rose-50/80 dark:bg-rose-950/35 border border-rose-300/80 dark:border-rose-500/35',
+        title: 'text-rose-900 dark:text-rose-300',
+        icon: 'fa-solid fa-circle-exclamation text-rose-500',
+      };
+    case 'emerald':
+      return {
+        box: 'bg-emerald-50/80 dark:bg-emerald-950/35 border border-emerald-300/80 dark:border-emerald-500/35',
+        title: 'text-emerald-900 dark:text-emerald-300',
+        icon: 'fa-solid fa-lightbulb text-emerald-500',
+      };
+    case 'blue':
+      return {
+        box: 'bg-sky-50/80 dark:bg-sky-950/35 border border-sky-300/80 dark:border-sky-500/35',
+        title: 'text-sky-900 dark:text-sky-300',
+        icon: 'fa-solid fa-circle-info text-sky-500',
+      };
+    default:
+      return {
+        box: 'bg-amber-50/90 dark:bg-amber-950/35 border border-amber-300/80 dark:border-amber-500/35',
+        title: 'text-amber-900 dark:text-amber-300',
+        icon: 'fa-solid fa-hand-holding-heart text-[#EA580C]',
+      };
+  }
+}
+
+const titleEs = sectionEs.title || sectionEs.label;
+const titleEn = sectionEn.title || sectionEn.label;
+const calloutStyle = getCalloutClasses(sectionEs.callout?.tone);
+const bulletIcon = getBulletIcon(sectionEs.kind);
+---
+
+<div class="space-y-5">
+  <div class="flex items-center gap-2.5 pb-2.5 border-b border-stone-200 dark:border-stone-800">
+    <i class={`${secIcon.icon} ${secIcon.color} text-base sm:text-lg shrink-0`} aria-hidden="true"></i>
+    <h4 class="text-base sm:text-lg font-bold text-stone-900 dark:text-amber-300 font-heading">
+      <span data-i18n-es>{titleEs}</span>
+      <span data-i18n-en>{titleEn}</span>
+    </h4>
+  </div>
+
+  {(sectionEs.summary || sectionEn.summary) && (
+    <p class="text-sm sm:text-[15px] leading-relaxed font-medium text-stone-700 dark:text-stone-200 bg-amber-500/5 dark:bg-amber-400/5 border border-amber-500/20 dark:border-amber-400/20 p-4 rounded-xl">
+      <span data-i18n-es>{sectionEs.summary ?? sectionEn.summary}</span>
+      <span data-i18n-en>{sectionEn.summary ?? sectionEs.summary}</span>
+    </p>
+  )}
+
+  {sectionEs.paragraphs && sectionEs.paragraphs.length > 0 && (
+    <div class="space-y-3">
+      {sectionEs.paragraphs.map((para, pIdx) => (
+        <p class="text-sm sm:text-[15px] leading-relaxed text-stone-700 dark:text-stone-200 bg-stone-50 dark:bg-stone-950 p-4 rounded-xl border border-stone-200 dark:border-stone-800">
+          <span data-i18n-es>{para}</span>
+          <span data-i18n-en>{sectionEn.paragraphs?.[pIdx] ?? para}</span>
+        </p>
+      ))}
+    </div>
+  )}
+
+  {sectionEs.bullets && sectionEs.bullets.length > 0 && (
+    <ul class="space-y-2.5">
+      {sectionEs.bullets.map((bullet, bIdx) => (
+        <li class="flex items-start gap-3 text-sm sm:text-[15px] text-stone-700 dark:text-stone-200 leading-relaxed bg-stone-50/70 dark:bg-stone-950/70 p-3.5 rounded-xl border border-stone-200/80 dark:border-stone-800/80">
+          <i class={`${bulletIcon} text-sm sm:text-base shrink-0 mt-1`} aria-hidden="true"></i>
+          <span data-i18n-es>{bullet}</span>
+          <span data-i18n-en>{sectionEn.bullets?.[bIdx] ?? bullet}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {sectionEs.callout && (
+    <div class={`p-4 sm:p-5 rounded-xl space-y-2 ${calloutStyle.box}`}>
+      <div class={`flex items-center gap-2.5 text-sm font-bold ${calloutStyle.title}`}>
+        <i class={`${calloutStyle.icon} text-base shrink-0`} aria-hidden="true"></i>
+        <span data-i18n-es>{sectionEs.callout.title}</span>
+        <span data-i18n-en>{sectionEn.callout?.title ?? sectionEs.callout.title}</span>
+      </div>
+      <p class="text-sm sm:text-[15px] text-stone-800 dark:text-stone-200 leading-relaxed">
+        <span data-i18n-es>{sectionEs.callout.description}</span>
+        <span data-i18n-en>{sectionEn.callout?.description ?? sectionEs.callout.description}</span>
+      </p>
+    </div>
+  )}
+
+  {sectionEs.metrics && sectionEs.metrics.length > 0 && (
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      {sectionEs.metrics.map((metric, mIdx) => {
+        const mEn = sectionEn.metrics?.[mIdx] ?? metric;
+        return (
+          <div class="p-4 rounded-xl bg-stone-100/90 dark:bg-stone-950 border border-stone-200 dark:border-amber-500/20">
+            <div class="text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-300 font-heading tabular-nums">
+              <span data-i18n-es>{metric.value}</span>
+              <span data-i18n-en>{mEn.value}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-stone-900 dark:text-amber-200 mt-0.5">
+              <span data-i18n-es>{metric.label}</span>
+              <span data-i18n-en>{mEn.label}</span>
+            </div>
+            {(metric.context || mEn.context) && (
+              <div class="text-xs text-stone-600 dark:text-stone-300 mt-1 leading-snug">
+                <span data-i18n-es>{metric.context ?? mEn.context}</span>
+                <span data-i18n-en>{mEn.context ?? metric.context}</span>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  )}
+
+  {sectionEs.diagrams && sectionEs.diagrams.length > 0 && (
+    <div class="space-y-4">
+      {sectionEs.diagrams.map((diagram, dIdx) => {
+        const diagramEn = sectionEn.diagrams?.[dIdx] ?? diagram;
+        const nodesEs = diagram.nodes ?? [];
+        const nodesEn = diagramEn.nodes ?? nodesEs;
+        return (
+          <div class="p-4 sm:p-5 rounded-xl bg-stone-100/80 dark:bg-stone-950 border border-stone-200 dark:border-amber-500/20 space-y-3">
+            <div class="text-sm font-bold text-stone-900 dark:text-amber-300 font-heading">
+              <span data-i18n-es>{diagram.title}</span>
+              <span data-i18n-en>{diagramEn.title}</span>
+            </div>
+            {diagram.image && (
+              <div class="rounded-lg overflow-hidden bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+                <img
+                  src={diagram.image}
+                  alt={diagram.imageAlt || diagram.title}
+                  referrerpolicy="no-referrer"
+                  loading="lazy"
+                  class="w-full max-h-[380px] object-contain mx-auto"
+                />
+              </div>
+            )}
+            {nodesEs.length > 0 && (
+              <div class="flex flex-wrap items-center gap-2">
+                {nodesEs.map((node, nIdx) => (
+                  <>
+                    <span class="px-3 py-2 rounded-lg bg-white dark:bg-stone-900 border border-stone-300 dark:border-amber-500/30 text-xs sm:text-sm font-mono font-semibold text-stone-800 dark:text-amber-200 shadow-2xs">
+                      <span data-i18n-es>{node}</span>
+                      <span data-i18n-en>{nodesEn[nIdx] ?? node}</span>
+                    </span>
+                    {nIdx < nodesEs.length - 1 && (
+                      <i class="fa-solid fa-arrow-right text-amber-500 text-sm" aria-hidden="true"></i>
+                    )}
+                  </>
+                ))}
+              </div>
+            )}
+            {(diagram.caption || diagramEn.caption) && (
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+                <span data-i18n-es>{diagram.caption ?? diagramEn.caption}</span>
+                <span data-i18n-en>{diagramEn.caption ?? diagram.caption}</span>
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  )}
+
+  {sectionEs.stackGroups && sectionEs.stackGroups.length > 0 && (
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      {sectionEs.stackGroups.map((group, gIdx) => {
+        const groupEn = sectionEn.stackGroups?.[gIdx] ?? group;
+        const groupIcon = getStackSectionIconMeta(group.section, group.icon);
+        const isOddLast =
+          sectionEs.stackGroups!.length % 2 === 1 && gIdx === sectionEs.stackGroups!.length - 1;
+        return (
+          <div
+            class={`p-3.5 sm:p-4 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-amber-500/20 space-y-2.5 ${
+              isOddLast ? 'sm:col-span-2' : ''
+            }`}
+          >
+            <div class="flex items-center justify-between gap-2 text-sm font-bold text-stone-900 dark:text-amber-300 font-heading border-b border-stone-200 dark:border-stone-800 pb-2">
+              <span class="flex items-center gap-2 min-w-0">
+                <i class={`${groupIcon.icon} ${groupIcon.color} text-sm shrink-0`} aria-hidden="true"></i>
+                <span class="truncate" data-i18n-es>{group.section}</span>
+                <span class="truncate" data-i18n-en>{groupEn.section}</span>
+              </span>
+              <span class="text-[11px] font-mono tabular-nums text-stone-400 dark:text-amber-300/60 shrink-0">
+                {group.technologies.length}
+              </span>
+            </div>
+            {(group.description || groupEn.description) && (
+              <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+                <span data-i18n-es>{group.description ?? groupEn.description}</span>
+                <span data-i18n-en>{groupEn.description ?? group.description}</span>
+              </p>
+            )}
+            <div class="flex flex-wrap gap-1.5">
+              {group.technologies.map((tech, tIdx) => (
+                <TechBadge name={tech} nameEn={groupEn.technologies[tIdx]} size="sm" />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  )}
+
+  {sectionEs.technologies && sectionEs.technologies.length > 0 && (
+    <div class="p-4 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-amber-500/20">
+      <div class="flex flex-wrap gap-2">
+        {sectionEs.technologies.map((tech, tIdx) => (
+          <TechBadge name={tech} nameEn={sectionEn.technologies?.[tIdx]} size="sm" />
+        ))}
+      </div>
+    </div>
+  )}
+
+  {sectionEs.multimedia && sectionEs.multimedia.length > 0 && (
+    <ProjectMediaList
+      mediaEs={sectionEs.multimedia}
+      mediaEn={sectionEn.multimedia}
+      sectionTitleEs={multimediaTitleEs}
+      sectionTitleEn={multimediaTitleEn}
+      typeLabelsEs={mediaLabelsEs}
+      typeLabelsEn={mediaLabelsEn}
+      fallbackAlt={fallbackAlt}
+    />
+  )}
+</div>

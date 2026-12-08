@@ -1,0 +1,42 @@
+---
+import { getTechIconMeta } from '@core/locales/tech-icon';
+
+interface Props {
+  name: string;
+  nameEn?: string;
+  className?: string;
+  iconClassName?: string;
+  size?: 'xs' | 'sm' | 'md';
+}
+
+const { name, nameEn, className = '', iconClassName = '', size = 'sm' } = Astro.props;
+const tech = getTechIconMeta(name);
+
+const sizeClasses = {
+  xs: 'text-xs px-2.5 py-1 gap-1.5',
+  sm: 'text-xs sm:text-sm px-3 py-1 gap-2',
+  md: 'text-sm px-3.5 py-1.5 gap-2',
+}[size];
+
+const iconSizes = {
+  xs: 'text-xs sm:text-sm',
+  sm: 'text-sm sm:text-base',
+  md: 'text-base',
+}[size];
+
+const hasLocalizedLabel = Boolean(nameEn && nameEn !== name);
+---
+
+<span
+  class={`inline-flex items-center rounded-lg font-mono font-medium bg-stone-100 dark:bg-stone-800/95 text-stone-700 dark:text-stone-100 border border-stone-200/90 dark:border-amber-500/25 shadow-2xs hover:border-amber-400 dark:hover:border-amber-400/50 transition-colors ${sizeClasses} ${className}`}
+>
+  <i class={`${tech.icon} ${tech.color} ${iconSizes} ${iconClassName}`} aria-hidden="true"></i>
+  {hasLocalizedLabel ? (
+    <>
+      <span data-i18n-es>{name}</span>
+      <span data-i18n-en>{nameEn}</span>
+    </>
+  ) : (
+    <span>{name}</span>
+  )}
+</span>

@@ -1,0 +1,11 @@
+{
+  "id": "oracle",
+  "name": "Oracle Database",
+  "category": "databases",
+  "categoryLabel": "Relational SQL Database",
+  "icon": "fa-solid fa-database",
+  "iconColor": "#F80000",
+  "versions": [
+    "11g XE"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "sections": [
+    {
+      "section": "Backend & API",
+      "technologies": ["Java", "Spring Boot", "JPA / Hibernate", "DTOs", "Validation", "REST APIs"]
+    },
+    {
+      "section": "Frontend",
+      "technologies": ["React", "TypeScript", "Tailwind CSS"]
+    },
+    {
+      "section": "Database",
+      "technologies": ["PostgreSQL", "Advanced SQL"]
+    },
+    {
+      "section": "Infrastructure & DevOps",
+      "technologies": ["Docker", "Docker Compose", "Git", "GitHub"]
+    }
+  ],
+  "multimedia": []
+}

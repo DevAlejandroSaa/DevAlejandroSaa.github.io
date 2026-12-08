@@ -1,0 +1,54 @@
+{
+  "id": "internship-p1-linux-automation",
+  "periodId": "2020-2021",
+  "order": 1,
+  "tabLabel": "Reportes y Python 2.7",
+  "title": "Automatización de generación y envío de reportes diarios",
+  "roleContext": "Práctica Profesional · Automatización Linux",
+  "sections": [
+    {
+      "id": "details",
+      "label": "Detalles",
+      "kind": "details",
+      "title": "Detalles del Proyecto",
+      "summary": "Automatizar la generación diaria de reportes consolidando el flujo en un único script y automatizar su distribución por correo electrónico conforme a las restricciones del servidor.",
+      "bullets": [
+        "Automatización de la generación de reportes diarios, consolidando en un único script un proceso que anteriormente requería dos scripts independientes.",
+        "Desarrollo de un script en Python 2.7 orientado a automatizar el envío de los reportes mediante correo electrónico."
+      ]
+    },
+    {
+      "id": "blockers",
+      "label": "Restricciones & Soluciones",
+      "kind": "blockers",
+      "title": "Restricción del Servidor & Solución Aplicada",
+      "bullets": [
+        "El servidor corporativo contaba con restricciones de versión que impedían ejecutar versiones modernas de Python.",
+        "Implementación ajustada específicamente a Python 2.7 para garantizar compatibilidad directa con el entorno productivo.",
+        "Unificación de los dos scripts independientes en un único flujo consolidado para simplificar la ejecución diaria."
+      ]
+    },
+    {
+      "id": "achievements",
+      "label": "Logros & Métricas",
+      "kind": "achievements",
+      "title": "Resultados",
+      "metrics": [
+        { "label": "Consolidación", "value": "2 ➔ 1", "context": "De dos scripts a un único script" },
+        { "label": "Envío de Reportes", "value": "Python 2.7", "context": "Por limitaciones del servidor" },
+        { "label": "Entorno", "value": "Linux", "context": "Servidor corporativo" }
+      ],
+      "bullets": [
+        "Simplificación operativa de dos scripts previos a un único script consolidado para la generación diaria de reportes.",
+        "Automatización del envío por correo electrónico en Python 2.7 conforme a las limitaciones del servidor."
+      ]
+    },
+    {
+      "id": "stack",
+      "label": "Stack",
+      "kind": "stack",
+      "title": "Stack Tecnológico",
+      "technologies": ["Python 2.7", "Linux", "Bash Scripting"]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "junit",
+  "name": "JUnit 5 & Mockito",
+  "category": "architecture-testing",
+  "categoryLabel": "Unit & Integration Testing",
+  "icon": "fa-solid fa-vial-circle-check",
+  "iconColor": "#2563EB",
+  "complements": [
+    "JUnit 5",
+    "Mockito",
+    "Vitest"
+  ]
+}

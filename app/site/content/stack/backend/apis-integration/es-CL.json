@@ -1,0 +1,15 @@
+{
+  "id": "apis-integration",
+  "name": "APIs & Integración",
+  "category": "backend",
+  "categoryLabel": "REST, SOAP & OpenFeign",
+  "icon": "fa-solid fa-network-wired",
+  "iconColor": "#0EA5E9",
+  "complements": [
+    "REST",
+    "OpenFeign",
+    "SOAP",
+    "Swagger",
+    "JSON"
+  ]
+}

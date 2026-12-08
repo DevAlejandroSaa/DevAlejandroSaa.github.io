@@ -1,0 +1,191 @@
+---
+import SectionLayout from '@layouts/SectionLayout.astro';
+import TechBadge from '@shared/components/TechBadge.astro';
+import { STACK_LOCALE } from '@core/locales/stack';
+import { SITE_LOCALE } from '@core/locales/site';
+
+const stackEs = STACK_LOCALE['es-CL'];
+const stackEn = STACK_LOCALE['en-US'];
+const siteEs = SITE_LOCALE['es-CL'];
+const siteEn = SITE_LOCALE['en-US'];
+
+const tabs = stackEs.sectionUI.tabs.map((tab, idx) => ({
+  id: tab.id,
+  es: tab.label,
+  en: stackEn.sectionUI.tabs[idx]?.label ?? tab.label,
+  count:
+    tab.id === 'all'
+      ? stackEs.items.length
+      : stackEs.items.filter((item) => item.category === tab.id).length,
+}));
+---
+
+<SectionLayout
+  id="stack"
+  sectionKey="stack"
+  kicker={siteEs.sections.stack.kicker}
+  kickerEn={siteEn.sections.stack.kicker}
+  title={siteEs.sections.stack.title}
+  titleEn={siteEn.sections.stack.title}
+>
+  <div id="stack-section-content">
+    {stackEs.items.length === 0 ? (
+      <div class="rounded-2xl border border-dashed border-stone-300 dark:border-amber-500/30 bg-white/60 dark:bg-stone-900/60 p-10 text-center space-y-2">
+        <i class="fa-solid fa-layer-group text-3xl text-amber-500 dark:text-amber-400" aria-hidden="true"></i>
+        <h3 class="text-lg font-bold text-stone-900 dark:text-amber-300 font-heading">
+          <span data-i18n-es>{stackEs.sectionUI.emptyState.title}</span>
+          <span data-i18n-en>{stackEn.sectionUI.emptyState.title}</span>
+        </h3>
+        <p class="text-sm text-stone-600 dark:text-stone-200 max-w-md mx-auto">
+          <span data-i18n-es>{stackEs.sectionUI.emptyState.description}</span>
+          <span data-i18n-en>{stackEn.sectionUI.emptyState.description}</span>
+        </p>
+      </div>
+    ) : (
+      <>
+        <!-- Navegación por Tabs principales -->
+        <div id="stack-tabs-list" class="mb-8 flex flex-wrap items-center gap-2.5">
+          {tabs.map((tab, idx) => (
+            <button
+              type="button"
+              data-stack-filter={tab.id}
+              class={`px-4 py-2.5 min-h-[42px] rounded-xl text-sm font-semibold flex items-center gap-2 transition-all cursor-pointer stack-tab-btn ${
+                idx === 0
+                  ? 'bg-amber-500 text-stone-950 font-bold shadow-xs'
+                  : 'bg-stone-100/90 dark:bg-stone-900/90 text-stone-700 dark:text-amber-200/85 border border-stone-200/90 dark:border-amber-500/20 hover:border-amber-400 hover:text-stone-900 dark:hover:text-amber-100'
+              }`}
+            >
+              <span data-i18n-es>{tab.es}</span>
+              <span data-i18n-en>{tab.en}</span>
+              <span
+                class={`text-xs font-mono px-2 py-0.5 rounded-full stack-badge-count ${
+                  idx === 0
+                    ? 'bg-stone-950/20 text-stone-950 font-bold'
+                    : 'bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-amber-300/85'
+                }`}
+              >
+                {tab.count}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Grid de Cards por Tecnología -->
+        <div id="stack-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {stackEs.items.map((tech, idx) => {
+            const techEn = stackEn.items[idx] ?? tech;
+            const hasLocalizedName = techEn.name !== tech.name;
+            return (
+              <div
+                data-stack-card
+                data-category={tech.category}
+                class="p-5 sm:p-6 rounded-2xl border border-stone-200/90 dark:border-amber-500/20 bg-white/95 dark:bg-stone-900/95 hover:border-amber-400 dark:hover:border-amber-400/50 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+              >
+                <div class="space-y-4">
+                  <!-- Cabecera: Icono oficial + Nombre -->
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-13 h-13 rounded-xl bg-stone-100 dark:bg-stone-950 border border-stone-200 dark:border-amber-500/30 flex items-center justify-center shrink-0 shadow-inner">
+                      <i class={`${tech.icon} text-2xl sm:text-3xl`} style={{ color: tech.iconColor }} aria-hidden="true"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="text-base sm:text-lg font-bold text-stone-900 dark:text-amber-200 font-heading leading-tight">
+                        {hasLocalizedName ? (
+                          <>
+                            <span data-i18n-es>{tech.name}</span>
+                            <span data-i18n-en>{techEn.name}</span>
+                          </>
+                        ) : (
+                          tech.name
+                        )}
+                      </h3>
+                      <div class="text-xs sm:text-sm font-mono text-stone-600 dark:text-amber-300/80 mt-1">
+                        <span data-i18n-es>{tech.categoryLabel}</span>
+                        <span data-i18n-en>{techEn.categoryLabel}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Versiones -->
+                  {tech.versions && tech.versions.length > 0 && (
+                    <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 space-y-2">
+                      <span class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-amber-400/85 flex items-center gap-1.5 font-mono">
+                        <i class="fa-solid fa-code-branch text-[#F59E0B] text-sm" aria-hidden="true"></i>
+                        <span data-i18n-es>{stackEs.sectionUI.labels.masteredVersions}</span>
+                        <span data-i18n-en>{stackEn.sectionUI.labels.masteredVersions}</span>
+                      </span>
+                      <div class="flex flex-wrap gap-2">
+                        {tech.versions.map((version) => (
+                          <span class="px-3 py-1 text-xs sm:text-sm font-mono font-semibold rounded-lg bg-amber-500/10 dark:bg-amber-400/10 text-amber-800 dark:text-amber-300 border border-amber-500/30 dark:border-amber-400/30 shadow-2xs">
+                            {version}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <!-- Complementos / Ecosistema -->
+                  {tech.complements && tech.complements.length > 0 && (
+                    <div class="pt-3 border-t border-stone-100 dark:border-stone-800/80 space-y-2">
+                      <span class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-amber-400/85 flex items-center gap-1.5 font-mono">
+                        <i class="fa-solid fa-puzzle-piece text-[#3B82F6] text-sm" aria-hidden="true"></i>
+                        <span data-i18n-es>{stackEs.sectionUI.labels.complementsEcosystem}</span>
+                        <span data-i18n-en>{stackEn.sectionUI.labels.complementsEcosystem}</span>
+                      </span>
+                      <div class="flex flex-wrap gap-2">
+                        {tech.complements.map((comp, compIdx) => (
+                          <TechBadge name={comp} nameEn={techEn.complements?.[compIdx]} size="sm" />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </>
+    )}
+  </div>
+</SectionLayout>
+
+<script>
+  function setupStackFiltering() {
+    const root = document.getElementById('stack-section-content');
+    if (!root || root.dataset.stackBound === '1') return;
+    root.dataset.stackBound = '1';
+
+    root.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('[data-stack-filter]') as HTMLElement | null;
+      if (!btn) return;
+      const cat = btn.getAttribute('data-stack-filter');
+
+      root.querySelectorAll('[data-stack-filter]').forEach((b) => {
+        b.className =
+          'px-4 py-2.5 min-h-[42px] rounded-xl text-sm font-semibold flex items-center gap-2 transition-all cursor-pointer stack-tab-btn bg-stone-100/90 dark:bg-stone-900/90 text-stone-700 dark:text-amber-200/85 border border-stone-200/90 dark:border-amber-500/20 hover:border-amber-400 hover:text-stone-900 dark:hover:text-amber-100';
+        const badge = b.querySelector('.stack-badge-count');
+        if (badge) {
+          badge.className = 'text-xs font-mono px-2 py-0.5 rounded-full stack-badge-count bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-amber-300/85';
+        }
+      });
+
+      btn.className =
+        'px-4 py-2.5 min-h-[42px] rounded-xl text-sm font-bold flex items-center gap-2 transition-all cursor-pointer stack-tab-btn bg-amber-500 text-stone-950 shadow-xs';
+      const activeBadge = btn.querySelector('.stack-badge-count');
+      if (activeBadge) {
+        activeBadge.className = 'text-xs font-mono px-2 py-0.5 rounded-full stack-badge-count bg-stone-950/20 text-stone-950 font-bold';
+      }
+
+      root.querySelectorAll('[data-stack-card]').forEach((card) => {
+        const cardCat = card.getAttribute('data-category');
+        if (cat === 'all' || cardCat === cat) {
+          (card as HTMLElement).classList.remove('hidden');
+        } else {
+          (card as HTMLElement).classList.add('hidden');
+        }
+      });
+    });
+  }
+
+  setupStackFiltering();
+  document.addEventListener('astro:page-load', setupStackFiltering);
+</script>

@@ -1,0 +1,30 @@
+{
+  "sectionUI": {
+    "filterAriaLabel": "Filtrar experiencia por período",
+    "allPeriodsLabel": "Todos los Períodos",
+    "card": {
+      "roleLabel": "Puesto",
+      "mainLaborLabel": "Resumen",
+      "mainAchievementLabel": "Principal Logro",
+      "mainStackLabel": "Stack Principal",
+      "projectSingular": "proyecto",
+      "projectPlural": "proyectos",
+      "viewDetails": "Ver desglose"
+    }
+  },
+  "modalUI": {
+    "defaultTitle": "Desglose de Experiencia",
+    "defaultSubtitle": "Selecciona un proyecto para explorar sus secciones",
+    "closeAriaLabel": "Cerrar modal",
+    "projectsNavTitle": "Proyectos",
+    "selectProjectHint": "Al elegir un proyecto se despliegan sus secciones debajo.",
+    "emptySectionsTitle": "Este proyecto no tiene secciones configuradas.",
+    "projectSingular": "proyecto",
+    "projectPlural": "proyectos",
+    "objectiveTitle": "Objetivo",
+    "activitiesTitle": "Actividades",
+    "achievementsTitle": "Logros & Métricas",
+    "stackTitle": "Stack Tecnológico",
+    "multimediaTitle": "Imágenes, Esquemas & Multimedia"
+  }
+}
