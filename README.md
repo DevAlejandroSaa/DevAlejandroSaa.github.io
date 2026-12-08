@@ -65,7 +65,7 @@ Desarrollador Fullstack Java con enfoque en backend con Spring Boot, arquitectur
 
 ## Requisitos y comandos
 
-- **Node.js:** `>= 22.12.0`
+- **Node.js:** `22.12.0`
 - **Gestor de paquetes:** `pnpm` (o `npm`)
 
 | Comando | Descripción |
